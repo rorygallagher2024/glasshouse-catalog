@@ -14,6 +14,28 @@
       "path": "packages/screensavers/music-highway"
     },
     {
+      "kind": "screensaver",
+      "id": "toasers",
+      "repo": "mios01/Toasers",
+      "tag": "v1.0.1",
+      "downloadUrl": "https://github.com/mios01/Toasers/releases/download/v1.0.1/Toasers-1.0.1.zip",
+      "sha256": "c7af4efac6556dce0c74152e740f948987da8183bd091e89dab6590057adef15",
+      "author": "Mikael Österlund",
+      "license": "MIT",
+      "version": "1.0.1",
+      "name": {
+        "en": "Toasers"
+      },
+      "description": {
+        "en": "Flying chrome toasters with flapping wings cross a starry night sky. Pick 2-12 toasters and slow, normal or fast speed."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/mios01/Toasers/v1.0.1/preview.png",
+      "requires": {
+        "webos": 4
+      },
+      "size": 7625
+    },
+    {
       "kind": "nosignal",
       "id": "dvd",
       "path": "packages/nosignals/dvd"
