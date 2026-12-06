@@ -1,0 +1,39 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "author": "rorygallagher2024",
+  "license": "MIT",
+  "main": "main.qml",
+  "name": {
+    "en": "Unplugged",
+    "ar": "غير موصول",
+    "de": "Ausgesteckt",
+    "es": "Desenchufado",
+    "fi": "Irrotettu",
+    "fr": "Débranché",
+    "hu": "Kihúzva",
+    "it": "Scollegato",
+    "pl": "Odłączony",
+    "pt": "Desligado",
+    "pt-br": "Desconectado",
+    "ru": "Отключён",
+    "sv": "Urkopplad",
+    "vi": "Đã rút cáp"
+  },
+  "description": {
+    "en": "An HDMI cable sways from the top of the screen, its plug sparking now and then.",
+    "ar": "كابل HDMI يتأرجح من أعلى الشاشة، ويطلق قابسه شرارات بين حين وآخر.",
+    "de": "Ein HDMI-Kabel schwingt vom oberen Bildschirmrand, und sein Stecker sprüht ab und zu Funken.",
+    "es": "Un cable HDMI se balancea desde la parte superior de la pantalla y su conector suelta chispas de vez en cuando.",
+    "fi": "HDMI-kaapeli heiluu näytön yläreunasta, ja sen liittimestä sinkoaa välillä kipinöitä.",
+    "fr": "Un câble HDMI se balance depuis le haut de l’écran, et sa fiche lance parfois des étincelles.",
+    "hu": "Egy HDMI-kábel leng a képernyő tetejéről, a csatlakozója időnként szikrázik.",
+    "it": "Un cavo HDMI oscilla dalla parte alta dello schermo e ogni tanto la spina fa scintille.",
+    "pl": "Kabel HDMI kołysze się u góry ekranu, a jego wtyczka co jakiś czas iskrzy.",
+    "pt": "Um cabo HDMI baloiça a partir do topo do ecrã e a ficha solta faíscas de vez em quando.",
+    "pt-br": "Um cabo HDMI balança no alto da tela, e o conector solta faíscas de vez em quando.",
+    "ru": "HDMI-кабель раскачивается сверху экрана, а его разъём время от времени искрит.",
+    "sv": "En HDMI-kabel svajar från skärmens överkant, och kontakten slår gnistor då och då.",
+    "vi": "Một sợi cáp HDMI đung đưa từ mép trên màn hình, đầu cắm thỉnh thoảng lại tóe lửa."
+  }
+}

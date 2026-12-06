@@ -44,6 +44,16 @@
       "kind": "launcher",
       "id": "example",
       "path": "packages/launchers/example"
+    },
+    {
+      "kind": "nosignal",
+      "id": "unplugged",
+      "path": "packages/nosignals/unplugged"
+    },
+    {
+      "kind": "nosignal",
+      "id": "sleepy-cat",
+      "path": "packages/nosignals/sleepy-cat"
     }
   ]
 }

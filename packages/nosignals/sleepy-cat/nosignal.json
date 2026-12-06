@@ -1,0 +1,39 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "author": "rorygallagher2024",
+  "license": "MIT",
+  "main": "main.qml",
+  "name": {
+    "en": "Sleepy cat",
+    "ar": "قطة نعسانة",
+    "de": "Schläfrige Katze",
+    "es": "Gato dormilón",
+    "fi": "Uninen kissa",
+    "fr": "Chat endormi",
+    "hu": "Álmos macska",
+    "it": "Gatto assonnato",
+    "pl": "Śpiący kot",
+    "pt": "Gato dorminhoco",
+    "pt-br": "Gato dorminhoco",
+    "ru": "Сонный кот",
+    "sv": "Sömnig katt",
+    "vi": "Mèo ngái ngủ"
+  },
+  "description": {
+    "en": "A cat curled up asleep, breathing and flicking an ear, while z's drift up from it.",
+    "ar": "قطة ملتفة نائمة تتنفس وتحرّك أذنها، بينما تتصاعد منها حروف z.",
+    "de": "Eine zusammengerollte Katze schläft, atmet ruhig und zuckt mit einem Ohr, während Zs von ihr aufsteigen.",
+    "es": "Un gato acurrucado duerme, respira y mueve una oreja mientras unas zetas suben flotando.",
+    "fi": "Kerälle käpertynyt kissa nukkuu, hengittää ja värisyttää korvaansa, kun z-kirjaimet leijuvat ylös.",
+    "fr": "Un chat roulé en boule dort, respire et agite une oreille, tandis que des z s’envolent au-dessus de lui.",
+    "hu": "Egy összegömbölyödött macska alszik, lélegzik és meg-megrebbenti a fülét, miközben z betűk szállnak fel belőle.",
+    "it": "Un gatto acciambellato dorme, respira e muove un orecchio mentre delle z salgono fluttuando.",
+    "pl": "Zwinięty w kłębek kot śpi, oddycha i strzyże uchem, a nad nim unoszą się literki z.",
+    "pt": "Um gato enroscado dorme, respira e mexe uma orelha, enquanto uns z sobem a flutuar.",
+    "pt-br": "Um gato enrolado dorme, respira e mexe uma orelha enquanto alguns z sobem flutuando.",
+    "ru": "Свернувшийся клубком кот спит, дышит и подёргивает ухом, а над ним всплывают буквы z.",
+    "sv": "En hoprullad katt sover, andas och vickar på ena örat medan z:n svävar upp från den.",
+    "vi": "Một chú mèo cuộn tròn ngủ say, thở đều và giật giật tai, trong khi những chữ z bay lên."
+  }
+}
