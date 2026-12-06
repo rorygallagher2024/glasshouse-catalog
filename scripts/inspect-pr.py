@@ -671,6 +671,15 @@ def inspect_entry(old_raw: dict | None, raw: dict, allow_http_localhost: bool) -
             finally:
                 shutil.rmtree(tmp_root, ignore_errors=True)
 
+    # Glasshouse shows a picture of each screen saver and No Signal screen on
+    # its card, so a submission needs one: preview.png in its folder, or an
+    # https:// previewUrl.
+    if is_qml_pkg:
+        has_local = 'path' in raw and (ROOT / str(raw['path']) / 'preview.png').is_file()
+        if not has_local and not is_allowed_url(raw.get('previewUrl'), allow_http_localhost):
+            errors.append('a preview picture is required: add preview.png to the folder, or an https:// previewUrl '
+                          '(16:9, at least 640x360; a 1920x1080 capture of the TV is ideal)')
+
     return {
         'kind': kind,
         'id': item_id,

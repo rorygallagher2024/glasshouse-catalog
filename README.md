@@ -14,6 +14,7 @@ See [Writing a screen saver](https://rorygallagher2024.github.io/glasshouse/deve
 
 - Keep all files at the root of the archive (or inside one top-level folder) with a valid `saver.json` (`"manifest": 1`, `"name"`, `"description"`, `"version"`, `"author"`, `"license"`).
 - QML screen savers must use `QtQuick 2.4` and `Eos.Window 0.1` so they run cleanly on webOS 4 through 10 (max 200 files, 5 MB total, no symlinks).
+- A preview picture is required: `preview.png` in an in-repo package's folder, or an `https://` `previewUrl` in the registry entry. Glasshouse shows it on the screen saver's card. Use 16:9, at least 640×360; a 1920×1080 capture of the TV is ideal.
 - No server-side Node code is executed. Community screen savers cannot declare `"stats"`, `"art"`, or `"news"` in `uses` (those carry dashboard credentials).
 
 ### Custom launcher requirements
@@ -29,6 +30,7 @@ See [Writing a No Signal screen](https://rorygallagher2024.github.io/glasshouse/
 
 - Keep all files at the root of the archive (or inside one top-level folder) with a valid `nosignal.json` (`"manifest": 1`, `"name"`, `"description"`, `"version"`, `"author"`, `"license"`).
 - Use `import QtQuick 2.4` (max 200 files, 5 MB total, no symlinks).
+- A preview picture is required, as for screen savers: `preview.png` in an in-repo package's folder, or an `https://` `previewUrl`. Glasshouse shows it on the screen's card on the Inputs tab.
 
 ### Entry format in `registry.json`
 
