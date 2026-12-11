@@ -73,6 +73,25 @@
       },
       "previewUrl": "https://raw.githubusercontent.com/jubilant-slips/mantel/4f2ef4ade7afa0a41836479cebcfc859261865b1/docs/images/hero.jpg",
       "size": 37992646
+    },
+    {
+      "kind": "launcher",
+      "id": "ink",
+      "repo": "alharethh/glasshouse-ink",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-ink/releases/download/v1.0.0/ink.zip",
+      "sha256": "928a9042fa23ccb398da8274b195e6401bee5cef6e3e3cf1f1e7ce1217eb612d",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Ink"
+      },
+      "description": {
+        "en": "Ink in the colours of the app you are on, poured into dark water: a real fluid, worked out live, so it never moves the same way twice. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-ink/v1.0.0/preview.jpg",
+      "size": 59691
     }
   ]
 }
