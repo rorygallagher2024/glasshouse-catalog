@@ -73,6 +73,25 @@
       },
       "previewUrl": "https://raw.githubusercontent.com/jubilant-slips/mantel/4f2ef4ade7afa0a41836479cebcfc859261865b1/docs/images/hero.jpg",
       "size": 37992646
+    },
+    {
+      "kind": "launcher",
+      "id": "capsule",
+      "repo": "alharethh/glasshouse-capsule",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-capsule/releases/download/v1.0.0/capsule.zip",
+      "sha256": "99a1aa065523503080736b1cc9d10e6f517e11bcdfb3d0ba35f2d60b99f5fc32",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Capsule"
+      },
+      "description": {
+        "en": "A capsule, half solid with the clock on it, half glass, with the app you are on floating in a cloud of its colour. Opening an app splits it apart. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-capsule/v1.0.0/preview.jpg",
+      "size": 280542
     }
   ]
 }
