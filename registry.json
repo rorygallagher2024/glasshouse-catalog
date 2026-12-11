@@ -73,6 +73,25 @@
       },
       "previewUrl": "https://raw.githubusercontent.com/jubilant-slips/mantel/4f2ef4ade7afa0a41836479cebcfc859261865b1/docs/images/hero.jpg",
       "size": 37992646
+    },
+    {
+      "kind": "launcher",
+      "id": "iris",
+      "repo": "alharethh/glasshouse-iris",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-iris/releases/download/v1.0.0/iris.zip",
+      "sha256": "6a643f73c00d0e132edf2f9acc467d368ceed826eff97d3522f3a377ed279570",
+      "author": "alharethh",
+      "license": "MIT (code); artwork by Eyes Of Power, used with permission",
+      "version": "1.0.0",
+      "name": {
+        "en": "Iris"
+      },
+      "description": {
+        "en": "An anime eye that glows in the colours of the app you are on, and blinks now and then; it closes as an app opens. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-iris/v1.0.0/preview.jpg",
+      "size": 427134
     }
   ]
 }
