@@ -73,6 +73,25 @@
       },
       "previewUrl": "https://raw.githubusercontent.com/jubilant-slips/mantel/4f2ef4ade7afa0a41836479cebcfc859261865b1/docs/images/hero.jpg",
       "size": 37992646
+    },
+    {
+      "kind": "launcher",
+      "id": "horizon",
+      "repo": "alharethh/glasshouse-horizon",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-horizon/releases/download/v1.0.0/horizon.zip",
+      "sha256": "071b3f38ad6066170752db3fffd96b71d39222374990624ac266f17fab853b17",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Horizon"
+      },
+      "description": {
+        "en": "A large clock over the glowing rim of a planet, lit in the colours of the app you are on, brightest just above it. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-horizon/v1.0.0/preview.jpg",
+      "size": 56793
     }
   ]
 }
