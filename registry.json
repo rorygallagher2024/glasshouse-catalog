@@ -73,6 +73,25 @@
       },
       "previewUrl": "https://raw.githubusercontent.com/jubilant-slips/mantel/4f2ef4ade7afa0a41836479cebcfc859261865b1/docs/images/hero.jpg",
       "size": 37992646
+    },
+    {
+      "kind": "launcher",
+      "id": "silk",
+      "repo": "alharethh/glasshouse-silk",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-silk/releases/download/v1.0.0/silk.zip",
+      "sha256": "ea29a717a560dfa178a9f5969253f1ff4d5239840d4aba249e1febe616a7479b",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Silk"
+      },
+      "description": {
+        "en": "Folds of dark silk, lit in the colours of the app you are on. Move along the row and a wave of the new colour runs through the cloth. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-silk/v1.0.0/preview.jpg",
+      "size": 57983
     }
   ]
 }
