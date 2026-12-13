@@ -1,0 +1,13 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "author": "Glasshouse",
+  "license": "MIT",
+  "main": "index.html",
+  "name": {
+    "en": "Prism 3D"
+  },
+  "description": {
+    "en": "A WebGL 1 3D curved gallery of your TV's apps and inputs over a dark perspective floor, in Glasshouse's monochrome style. Runs on webOS 4 and later, and stops rendering at rest and while covered."
+  }
+}

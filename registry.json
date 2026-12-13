@@ -212,6 +212,11 @@
       "requires": {
         "webos": 5
       }
+    },
+    {
+      "kind": "launcher",
+      "id": "prism-3d",
+      "path": "packages/launchers/prism-3d"
     }
   ]
 }

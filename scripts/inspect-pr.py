@@ -510,12 +510,34 @@ def validate_launcher_dir(pkg_dir: Path) -> tuple[list[str], list[str], list[str
     if not (pkg_dir / main_rel).is_file():
         errors.append(f'launcher missing start page {main_rel!r}')
 
+    uses_webgl2 = False
+    uses_raf = False
+    pauses_when_hidden = False
     for rel_path in pkg_dir.rglob('*'):
         rel = rel_path.relative_to(pkg_dir).as_posix()
         parts = PurePosixPath(rel).parts
         if 'services' in parts:
             errors.append(f'native service path not allowed in launcher: {rel}')
             break
+        if rel_path.is_file() and rel_path.suffix.lower() in ('.html', '.htm', '.js'):
+            txt = rel_path.read_text(encoding='utf-8', errors='replace')
+            if re.search(r'getContext\s*\(\s*[\'"]webgl2[\'"]', txt):
+                uses_webgl2 = True
+            if 'requestAnimationFrame' in txt:
+                uses_raf = True
+            if 'onCovered' in txt or 'visibilitychange' in txt or 'document.hidden' in txt:
+                pauses_when_hidden = True
+
+    if uses_webgl2:
+        warnings.append(
+            "Launcher requests a WebGL 2 context: webOS 4 only supports WebGL 1, "
+            "so set \"requires\": { \"webos\": 5 } unless it falls back cleanly to WebGL 1."
+        )
+    if uses_raf and not pauses_when_hidden:
+        warnings.append(
+            "Launcher uses requestAnimationFrame without checking Glasshouse.onCovered "
+            "or visibilitychange; pause rendering while covered so background GPU usage stays zero."
+        )
 
     return errors, warnings, notes
 
