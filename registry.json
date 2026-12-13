@@ -36,6 +36,25 @@
       "size": 7619
     },
     {
+      "kind": "screensaver",
+      "id": "winterlight",
+      "repo": "Bigdazza18/glasshouse-winterlight",
+      "tag": "v1.0.1",
+      "downloadUrl": "https://github.com/Bigdazza18/glasshouse-winterlight/releases/download/v1.0.1/Winterlight-1.0.1.zip",
+      "sha256": "274b4caf63a174efba10addd85931149258030ffed8364dd5ddc387ee27f1942",
+      "author": "Bigdazza18",
+      "license": "MIT",
+      "version": "1.0.1",
+      "name": {
+        "en": "Winterlight"
+      },
+      "description": {
+        "en": "A Christmas night in a snowy mountain village. Follow two playful penguins from the sparkling fir to the ice rink, the midnight express and a moonlit sleigh ride."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/Bigdazza18/glasshouse-winterlight/v1.0.1/winterlight/preview.jpg",
+      "size": 1538296
+    },
+    {
       "kind": "nosignal",
       "id": "dvd",
       "path": "packages/nosignals/dvd"
@@ -76,6 +95,101 @@
     },
     {
       "kind": "launcher",
+      "id": "dots",
+      "repo": "alharethh/glasshouse-dots",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-dots/releases/download/v1.0.0/dots.zip",
+      "sha256": "eb6ea34b3298aec2e70ba102cc9fee26a29ad201fbb6d35de357803c346ecd57",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Dots"
+      },
+      "description": {
+        "en": "The logo of the app you are on, drawn in thousands of glowing dots that ripple and redraw as you move. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-dots/v1.0.0/preview.jpg",
+      "size": 58880
+    },
+    {
+      "kind": "launcher",
+      "id": "silk",
+      "repo": "alharethh/glasshouse-silk",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-silk/releases/download/v1.0.0/silk.zip",
+      "sha256": "ea29a717a560dfa178a9f5969253f1ff4d5239840d4aba249e1febe616a7479b",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Silk"
+      },
+      "description": {
+        "en": "Folds of dark silk, lit in the colours of the app you are on. Move along the row and a wave of the new colour runs through the cloth. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-silk/v1.0.0/preview.jpg",
+      "size": 57983
+    },
+    {
+      "kind": "launcher",
+      "id": "capsule",
+      "repo": "alharethh/glasshouse-capsule",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-capsule/releases/download/v1.0.0/capsule.zip",
+      "sha256": "99a1aa065523503080736b1cc9d10e6f517e11bcdfb3d0ba35f2d60b99f5fc32",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Capsule"
+      },
+      "description": {
+        "en": "A capsule, half solid with the clock on it, half glass, with the app you are on floating in a cloud of its colour. Opening an app splits it apart. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-capsule/v1.0.0/preview.jpg",
+      "size": 280542
+    },
+    {
+      "kind": "launcher",
+      "id": "iris",
+      "repo": "alharethh/glasshouse-iris",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-iris/releases/download/v1.0.0/iris.zip",
+      "sha256": "6a643f73c00d0e132edf2f9acc467d368ceed826eff97d3522f3a377ed279570",
+      "author": "alharethh",
+      "license": "MIT (code); artwork by Eyes Of Power, used with permission",
+      "version": "1.0.0",
+      "name": {
+        "en": "Iris"
+      },
+      "description": {
+        "en": "An anime eye that glows in the colours of the app you are on, and blinks now and then; it closes as an app opens. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-iris/v1.0.0/preview.jpg",
+      "size": 427134
+    },
+    {
+      "kind": "launcher",
+      "id": "horizon",
+      "repo": "alharethh/glasshouse-horizon",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/alharethh/glasshouse-horizon/releases/download/v1.0.0/horizon.zip",
+      "sha256": "071b3f38ad6066170752db3fffd96b71d39222374990624ac266f17fab853b17",
+      "author": "alharethh",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Horizon"
+      },
+      "description": {
+        "en": "A large clock over the glowing rim of a planet, lit in the colours of the app you are on, brightest just above it. Works out every app's logo and colours by itself, so there is nothing to set up."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-horizon/v1.0.0/preview.jpg",
+      "size": 56793
+    },
+    {
+      "kind": "launcher",
       "id": "ink",
       "repo": "alharethh/glasshouse-ink",
       "tag": "v1.0.0",
@@ -91,7 +205,10 @@
         "en": "Ink in the colours of the app you are on, poured into dark water: a real fluid, worked out live, so it never moves the same way twice. Works out every app's logo and colours by itself, so there is nothing to set up."
       },
       "previewUrl": "https://raw.githubusercontent.com/alharethh/glasshouse-ink/v1.0.0/preview.jpg",
-      "size": 59691
+      "size": 59691,
+      "requires": {
+        "webos": 5
+      }
     }
   ]
 }
