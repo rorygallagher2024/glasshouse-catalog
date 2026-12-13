@@ -216,6 +216,8 @@ def validate_local_launcher(pkg_dir: Path, entry_id: str) -> tuple[dict, list[tu
         'license': license_id.strip(),
         'version': version.strip(),
     }
+    if isinstance(m.get('requires'), dict):
+        meta['requires'] = m['requires']
     return meta, files
 
 

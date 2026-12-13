@@ -96,5 +96,8 @@
       }
     ]
   },
-  "order": 141
+  "order": 141,
+  "requires": {
+    "audio": true
+  }
 }
