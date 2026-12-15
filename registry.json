@@ -214,6 +214,11 @@
       "kind": "launcher",
       "id": "prism-3d",
       "path": "packages/launchers/prism-3d"
+    },
+    {
+      "kind": "launcher",
+      "id": "solstice",
+      "path": "packages/launchers/solstice"
     }
   ]
 }

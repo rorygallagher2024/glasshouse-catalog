@@ -24,6 +24,12 @@ See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/developm
 - Package your web app as a `.zip` (with `index.html` at root or inside one wrapper directory; max 5,000 files, 50 MB download / 100 MB unpacked) or an `.ipk` containing a web app.
 - Pure HTML/JS/CSS only; avoid native services or binaries.
 
+#### Solstice
+
+[Solstice](packages/launchers/solstice) renders just the dock in WebGL 1 and falls back to a 2D canvas. Left and right move between tiles. Up and down switch between Apps, Inputs, Live TV and Home Assistant, remembering the last tile in each. OK opens the selection. Back returns to the first tile. The wheel follows the direction set on the Home tab with launcher kit 4. Earlier kits use horizontal browser wheel events when available.
+
+To compare scrolling on a TV, hide the pointer and use the same app and input lists for both launchers. Send 160 wheel notches at 65 ms intervals, reversing every four notches horizontally or every two vertically. In a test copy, sample browser animation callbacks from the first notch until 300 ms after the last. Count gaps over 33.4 ms. A callback measures the browser's opportunity to draw a frame, not what reached the panel.
+
 ### No Signal screen requirements
 
 See [Writing a No Signal screen](https://rorygallagher2024.github.io/glasshouse/development/WRITING-NOSIGNAL/) for the QML API (`hidesLg`, `headingText`, relative assets) and packaging rules.
