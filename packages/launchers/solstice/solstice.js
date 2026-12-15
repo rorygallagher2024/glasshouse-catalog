@@ -66,6 +66,7 @@
   function title() {
     var item = current.items[current.index];
     el('h1').textContent = item.title;
+    el('#hint').textContent = dimmer(item) ? 'Hold OK to adjust' : '';
     el('#position span').textContent = pad(current.index + 1);
     el('#position b').textContent = pad(current.items.length);
     el('#position').style.display = '';
@@ -92,6 +93,8 @@
   }
   function step(delta, direction) {
     if (paused() || !current) return;
+    cancelHold();
+    if (card) return adjust(delta);
     wheelFocus = true;
     if (direction !== 'vertical') return choose(current.index + delta, false);
     for (var i = groups.indexOf(current) + delta; groups[i]; i += delta) {
@@ -99,6 +102,7 @@
     }
   }
   function home() {
+    closeCard();
     for (var i = 0; i < groups.length; i++) {
       if (groups[i].items.length) {
         groups[i].index = groups[i].start = 0;
@@ -106,19 +110,114 @@
       }
     }
   }
+  var panel = el('#panel'), card = null, holdTimer = 0, keyHeld = false, suppressClick = false;
+  function selected() { return current && current.items[current.index]; }
+  function dimmer(item) {
+    return item && item.domain === 'light' && !item.readOnly && (item.adjustable || item.hasTemp);
+  }
+  function cancelHold() {
+    clearTimeout(holdTimer);
+    holdTimer = 0;
+  }
+  function startHold(item) {
+    cancelHold();
+    if (!dimmer(item) || opening) return;
+    holdTimer = setTimeout(function () {
+      holdTimer = 0;
+      if (!paused() && selected() && selected().id === item.id) {
+        suppressClick = true;
+        showCard(selected());
+      }
+    }, 450);
+  }
+  function closeCard() {
+    cancelHold();
+    card = null;
+    panel.style.display = 'none';
+  }
+  function showCard(item) {
+    var fields = [];
+    function field(label, action, value, min, max, step, unit) {
+      fields.push({ label: label, action: action, value: value, original: value, min: min, max: max, step: step, unit: unit });
+    }
+    if (dimmer(item)) {
+      if (item.adjustable) field('Brightness', 'brightness', item.pct || 0, 0, 100, 5, '%');
+      if (item.hasTemp) field('Colour temperature', 'color_temp', item.kelvin || null,
+        item.minKelvin || 2000, item.maxKelvin || 6500, 100, ' K');
+    } else if (!item.readOnly && item.domain === 'climate' && typeof item.targetTemp === 'number') {
+      field('Target temperature', 'temperature', item.targetTemp, item.minTemp, item.maxTemp,
+        item.step > 0 ? item.step : 0.5, item.tempUnit || '°');
+    }
+    card = { id: item.id, fields: fields, index: 0 };
+    el('#device').textContent = item.title;
+    el('#reading').textContent = item.error || item.value || item.state;
+    el('#detail').textContent = item.subText || '';
+    panel.style.display = 'block';
+    paintCard();
+  }
+  function paintCard() {
+    var field = card.fields[card.index];
+    el('#adjust').style.display = field ? '' : 'none';
+    el('#alternate').style.display = card.fields.length > 1 ? '' : 'none';
+    var changed = card.fields.some(function (f) { return f.original !== f.value; });
+    el('#confirm').textContent = changed ? 'OK   Apply' : 'OK   Close';
+    if (!field) return;
+    el('#field').textContent = field.label;
+    el('#setting').textContent = field.value === null ? 'Auto' : field.value + field.unit;
+    if (card.fields.length > 1) el('#alternate').textContent = '↕   ' + card.fields[1 - card.index].label;
+  }
+  function adjust(delta, vertical) {
+    if (!card || !card.fields.length || opening) return;
+    if (vertical && card.fields.length > 1) {
+      card.index = 1 - card.index;
+    } else {
+      var f = card.fields[card.index];
+      var base = f.value === null ? (f.min + f.max) / 2 : f.value;
+      f.value = Math.max(f.min, Math.min(f.max, Math.round((base + f.step * delta) * 100) / 100));
+    }
+    paintCard();
+  }
+  function confirm() {
+    if (!card || opening) return;
+    var changes = card.fields.filter(function (f) { return f.original !== f.value; });
+    var id = card.id;
+    closeCard();
+    // Colour temperature turns the bulb on. A final brightness of zero wins.
+    if (changes.length && changes[0].action === 'brightness' && changes[0].value === 0) changes.length = 1;
+    if (changes.length) act(id, changes);
+  }
+  function act(id, changes) {
+    opening = true;
+    function next(error) {
+      if (!error && changes.length) {
+        var change = changes.pop();
+        return kit.ha.act(id, change.action, change.value, next);
+      }
+      opening = false;
+      if (error && !paused()) message(error.message || 'Home Assistant did not respond');
+      // Home Assistant may still return the old state as the service completes.
+      setTimeout(function () { if (!paused()) refreshHome(generation); }, 350);
+    }
+    next();
+  }
+  el('#less').onclick = function () { adjust(-1); };
+  el('#more').onclick = function () { adjust(1); };
+  el('#alternate').onclick = function () { adjust(1, true); };
+  el('#confirm').onclick = confirm;
+  el('#dismiss').onclick = closeCard;
+  panel.onclick = function (e) { if (e.target === panel) closeCard(); };
   function open() {
     if (!current || paused() || opening) return;
     var item = current.items[current.index];
-    function finish(error) {
-      opening = false;
-      if (error) message(error.message || 'Could not open ' + item.title);
+    if (item.kind === 'ha') {
+      if (item.domain !== 'camera' && (item.error || item.readOnly || item.domain === 'climate')) return showCard(item);
+      return act(item.id, [{ action: 'toggle' }]);
     }
     opening = true;
-    if (item.kind === 'ha') {
-      if (item.readOnly || item.adjustable) return kit.ha.openBar(finish);
-      return kit.ha.act(item.id, function (error) { finish(error); refreshHome(generation); });
-    }
-    kit.open(item.kind, item.id, finish);
+    kit.open(item.kind, item.id, function (error) {
+      opening = false;
+      if (error) message(error.message || 'Could not open ' + item.title);
+    });
   }
 
   function makeGroup(row, index) {
@@ -148,6 +247,8 @@
     }
     if (items.length && items.length === row.items.length &&
         items.every(function (entry, i) { return entry === row.items[i]; })) return;
+    if (row === groups[3] && (!items[index] || !previous || previous.id !== items[index].id ||
+        previous.readOnly !== items[index].readOnly)) closeCard();
     row.items = items;
     row.index = index;
     row.start = Math.max(0, Math.min(index - 3, items.length - 8));
@@ -220,7 +321,8 @@
     settle();
     if (paused()) {
       dirty = true;
-      opening = false;
+      opening = keyHeld = false;
+      closeCard();
       message('');
     } else {
       clock();
@@ -231,12 +333,29 @@
 
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode;
-    if (k === 13) open();
-    else if (k === 461 || k === 27 || k === 8) home();
+    if (k === 13) {
+      e.preventDefault();
+      if (keyHeld || e.repeat || paused()) return;
+      keyHeld = true;
+      if (card) confirm();
+      else if (dimmer(selected())) startHold(selected());
+      else open();
+      return;
+    }
+    if (k === 461 || k === 27 || k === 8) {
+      if (card) closeCard();
+      else home();
+    } else if (card && (k === 38 || k === 40)) adjust(k === 38 ? -1 : 1, true);
     else if (k >= 37 && k <= 40) step(k < 39 ? -1 : 1, k % 2 ? 'horizontal' : 'vertical');
     else return;
     e.preventDefault();
   });
+  document.addEventListener('keyup', function (e) {
+    if (e.keyCode !== 13) return;
+    keyHeld = false;
+    if (holdTimer) { cancelHold(); open(); }
+  });
+  window.addEventListener('blur', function () { cancelHold(); keyHeld = false; });
   if (kit.onWheel) kit.onWheel(step);
   else document.addEventListener('onwheel' in document ? 'wheel' : 'mousewheel', function (e) {
     e.preventDefault();
@@ -252,6 +371,7 @@
     return index;
   }
   document.addEventListener('mousemove', function (e) {
+    if (card || holdTimer) return;
     if (mouseX === e.clientX && mouseY === e.clientY) return;
     mouseX = e.clientX;
     mouseY = e.clientY;
@@ -259,7 +379,19 @@
     var i = hit(e);
     if (i >= 0 && i !== current.index) choose(i, true);
   });
+  el('#dock').onmousedown = function (e) {
+    if (e.button !== 0 || keyHeld || paused()) return;
+    suppressClick = false;
+    if (!wheelFocus) {
+      var i = hit(e);
+      if (i < 0) return;
+      choose(i, true);
+    }
+    startHold(selected());
+  };
+  window.addEventListener('mouseup', function () { if (!keyHeld) cancelHold(); });
   el('#dock').onclick = function (e) {
+    if (card || suppressClick || keyHeld) return;
     if (!wheelFocus) {
       var i = hit(e);
       if (i < 0) return;

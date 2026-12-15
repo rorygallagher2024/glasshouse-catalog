@@ -32,6 +32,21 @@ h1{bottom:29%;font:4.85vw/1.15 Outfit,sans-serif;letter-spacing:-.13vw;max-width
 #position span{color:#ffc29e}
 #dock{position:absolute;bottom:0;left:0;width:100%;height:29.63%}
 #status{bottom:2.4vh;font:1.36vw Manrope,sans-serif;color:#ffd4b6}
+#hint{position:absolute;bottom:1.8vh;width:100%;text-align:center;font:1.4vw Manrope,sans-serif;color:#ffd4b6;pointer-events:none}
+#panel{display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,6,18,.7)}
+#card{position:absolute;left:28%;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);
+ width:44%;padding:3vw;text-align:center;background:linear-gradient(140deg,#292e49,#10152b);border:1px solid #60627b;border-radius:2vw}
+#device{font:2.6vw Outfit,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#reading{margin-top:1vh;font:3.2vw Light,sans-serif;color:#ffd2b2;overflow-wrap:break-word}
+#detail,#field{font:1.7vw Manrope,sans-serif;color:#e0e1ef}
+#adjust{margin:3vh 0 1vh;padding-top:2.5vh;border-top:1px solid #565976}
+#panel button{margin:1vh .5vw 0;padding:0 1.3vw;border-radius:1vw;background:#373e5c;text-shadow:none;font-size:1.55vw}
+#panel button:hover{background:#505a80}
+#panel #confirm{background:#ffd2b2;color:#16182a}
+#panel #confirm:hover{background:#ffead9}
+#panel #less,#panel #more{font-size:2.5vw;width:5vw}
+#setting{display:inline-block;width:16vw;font:3vw Outfit,sans-serif}
+#actions{margin-top:2.4vh}
 </style>
 </head>
 <body>
@@ -46,6 +61,20 @@ h1{bottom:29%;font:4.85vw/1.15 Outfit,sans-serif;letter-spacing:-.13vw;max-width
 <h1 dir="auto"></h1>
 <div id="position"><span></span> &nbsp;/&nbsp; <b></b></div>
 <canvas id="dock" width="1920" height="320"></canvas>
+<div id="hint"></div>
+<div id="panel">
+  <section id="card" role="dialog" aria-labelledby="device">
+    <h2 id="device"></h2>
+    <div id="reading"></div>
+    <div id="detail"></div>
+    <div id="adjust">
+      <div id="field"></div>
+      <button id="less">−</button><span id="setting"></span><button id="more">+</button>
+      <div><button id="alternate"></button></div>
+    </div>
+    <div id="actions"><button id="dismiss">Back</button><button id="confirm"></button></div>
+  </section>
+</div>
 <div id="status" role="status"></div>
 <script src="dock.js"></script>
 <script src="solstice.js"></script>
