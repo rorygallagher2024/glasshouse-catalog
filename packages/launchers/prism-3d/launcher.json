@@ -1,6 +1,6 @@
 {
   "manifest": 1,
-  "version": "1.1.2",
+  "version": "1.2.0",
   "author": "Glasshouse",
   "license": "MIT",
   "main": "index.html",
@@ -8,6 +8,6 @@
     "en": "Prism 3D"
   },
   "description": {
-    "en": "A WebGL 1 3D curved gallery of your TV's apps, inputs and Home Assistant entities over a dark perspective floor, in Glasshouse's monochrome style. Runs on webOS 4 and later, and stops rendering at rest and while covered."
+    "en": "A curved WebGL gallery with iridescent glass tiles, floor reflections and a sweep of coloured light. Browse apps and inputs or adjust Home Assistant devices. Drawing stops at rest and while covered. Requires WebGL 1."
   }
 }

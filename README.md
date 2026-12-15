@@ -24,6 +24,14 @@ See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/developm
 - Package your web app as a `.zip` (with `index.html` at root or inside one wrapper directory; max 5,000 files, 50 MB download / 100 MB unpacked) or an `.ipk` containing a web app.
 - Pure HTML/JS/CSS only; avoid native services or binaries.
 
+#### Prism 3D
+
+[Prism 3D](packages/launchers/prism-3d) arranges apps, inputs and Home Assistant devices in a curved WebGL gallery. Use left and right to move along the gallery and up and down to change rows. The Magic Remote wheel follows the direction selected on the Home tab with launcher kit 4. With the pointer, click a side tile to centre it, then click the centre tile to open it.
+
+In Home, press OK to toggle a light or switch, read a sensor, view a camera or adjust a thermostat with a single target temperature. Hold OK on a dimmable light to adjust it. Use up and down to switch between brightness and colour temperature where available. Use left and right or the wheel to change the value. OK applies the changes and Back cancels them.
+
+![Prism 3D light controls on an LG OLED65B8SLC with an example lamp](docs/prism-light.jpg)
+
 #### Solstice
 
 [Solstice](packages/launchers/solstice) renders just the dock in WebGL 1 and falls back to a 2D canvas. Left and right move between tiles. Up and down switch between Apps, Inputs, Live TV and Home Assistant, remembering the last tile in each. OK opens the selection. Back returns to the first tile. The wheel follows the direction set on the Home tab with launcher kit 4. Earlier kits use horizontal browser wheel events when available.

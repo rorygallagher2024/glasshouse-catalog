@@ -5,38 +5,59 @@
 <title>Prism 3D</title>
 <!--
   Prism 3D: a WebGL 1 3D launcher for Glasshouse.
-  - Monochrome white-on-black opacity hierarchy (no accent hue), Outfit + Manrope
+  - Static spectrum backdrop behind the moving WebGL gallery
   - Compact 1:1 3D glass tiles sized near native webOS icon resolution (130x130)
     so icons stay razor-sharp, backed by 256x256 power-of-two mipmapped textures
   - Subtle 3D architectural perspective floor plane with real parallax motion
-  - Strict ES5 for webOS 4+, zero per-frame allocations, 0% GPU at rest/covered
+  - Strict ES5 for webOS 4+, zero per-frame allocations, no animation loop at rest or while covered
 -->
 <style>
-@font-face{font-family:'Outfit';src:url('/assets/fonts/Outfit.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Manrope';src:url('/assets/fonts/Manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:Outfit;src:url('/assets/fonts/Outfit-Regular.ttf')}
+@font-face{font-family:Light;src:url('/assets/fonts/Outfit-Light.ttf')}
+@font-face{font-family:Manrope;src:url('/assets/fonts/Manrope-SemiBold.ttf')}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);font-family:'Manrope',sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
-#gl{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
-#hud{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none}
-
-#top{position:absolute;left:4.5vw;right:4.5vw;top:4.5vh;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:flex-start;align-items:flex-start}
-#tabs{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:0.6vh}
-.tab{font-size:2.8vh;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.46);padding:1.0vh 1.7vw;border-radius:999px;border:1px solid transparent}
-.tab.on{color:rgba(255,255,255,0.96);background:rgba(255,255,255,0.11);border-color:rgba(255,255,255,0.22)}
-
+html,body{width:100%;height:100%;overflow:hidden;color:#f7fbff;font-family:Manrope,sans-serif;-webkit-user-select:none;user-select:none}
+body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
+#gl{position:absolute;left:0;top:26%;width:100%;height:58%;display:block}
+#hud{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+#top{position:absolute;left:5.5vw;right:5.5vw;top:6.4vh}
+#tabs{position:absolute;top:1vh;pointer-events:auto;white-space:nowrap}
+.tab{display:inline-block;margin-right:2.5vw;padding:.85vh .12vw 1.5vh;color:#bdc6de;font-size:3.15vh;cursor:pointer}
+.tab svg{width:3.35vh;height:3.35vh;margin-right:.7vw;vertical-align:-.55vh;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.on,.tab:hover{color:white}
+.tab.on{position:relative}
+.tab.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.38vh;border-radius:1vh;background:linear-gradient(90deg,#67edff,#aaacff,#f8b9fc);box-shadow:0 0 1.5vh #669dff}
 #clock-box{text-align:right}
-#clock{font-family:'Outfit',sans-serif;font-size:9.4vh;line-height:0.9;font-weight:200;letter-spacing:-0.03em;color:rgba(255,255,255,0.94)}
-#date{margin-top:1.1vh;font-size:2.7vh;font-weight:400;letter-spacing:0.02em;color:rgba(255,255,255,0.62)}
-
-#caption{position:absolute;left:6vw;right:6vw;bottom:8.2vh;text-align:center}
-#focus-title{font-family:'Outfit',sans-serif;font-size:5.8vh;line-height:1.12;font-weight:400;letter-spacing:-0.015em;color:rgba(255,255,255,0.96);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#focus-sub{margin-top:0.9vh;font-size:2.7vh;font-weight:400;letter-spacing:0.04em;color:rgba(255,255,255,0.64)}
-
-#dots{position:absolute;left:0;right:0;bottom:3.6vh;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center}
-.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.20);margin:0 6px}
-.dot.on{width:28px;border-radius:4px;background:rgba(255,255,255,0.90)}
-
-#error{position:absolute;left:4.5vw;bottom:1.6vh;font-size:2.4vh;color:rgba(255,255,255,0.72)}
+#clock{font:8.4vh/.96 Light,sans-serif;letter-spacing:-.04em}
+#date{margin-top:1.1vh;font-size:2.65vh;color:#d1d6ea}
+#caption{position:absolute;left:6vw;right:6vw;top:74%;text-align:center}
+#focus-title{font:6.7vh/1.12 Outfit,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#focus-sub{margin-top:1.2vh;font-size:2.7vh;color:#c5cee4}
+#dots{position:absolute;left:0;right:0;bottom:6.5vh;text-align:center;line-height:0}
+.dot{display:inline-block;width:.88vh;height:.88vh;border-radius:1vh;background:#525e79;margin:0 .65vh}
+.dot.on{width:3.6vh;background:#abedff;box-shadow:0 0 1.4vh rgba(89,207,255,.6)}
+#error{position:absolute;left:5vw;bottom:1.6vh;font-size:2.4vh;color:#ffcfcb}
+#panel{display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,6,18,.7)}
+.adjusting #panel{display:block}
+.adjusting #caption,.adjusting #dots{visibility:hidden}
+#level{height:.62vh;margin:2.6vh auto;width:26vw;background:#424c69;border-radius:1vh;position:relative}
+#level span{display:block;height:100%;border-radius:1vh;background:linear-gradient(90deg,#7d92fe,#92f2ff)}
+#level.warm{background:linear-gradient(90deg,#ffa459,#fff3dc,#bde3ff)}
+#level.warm span{background:transparent}
+#level span:after{content:"";float:right;width:1.6vh;height:1.6vh;margin:-.65vh -.92vh 0 0;border:.15vh solid #11203b;border-radius:50%;background:white}
+#card{position:absolute;left:28%;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);
+ width:44%;padding:3vw;text-align:center;background:linear-gradient(140deg,#292e49,#10152b);border:1px solid #7b93ba;border-radius:2vw}
+#device{font:2.6vw Outfit,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#reading{margin-top:1vh;font:3.2vw Light,sans-serif;color:#aaefff;overflow-wrap:break-word}
+#detail,#field{font:1.7vw Manrope,sans-serif;color:#e0e1ef}
+#adjust{margin:3vh 0 1vh;padding-top:2.5vh;border-top:1px solid #565976}
+#panel button{border:0;cursor:pointer;color:#fff;font:1.55vw/5.5vh Manrope,sans-serif;margin:1vh .5vw 0;padding:0 1.3vw;border-radius:1vw;background:#374366;text-shadow:none;font-size:1.55vw}
+#panel button:hover{background:#505a80}
+#panel #confirm{background:#aaefff;color:#16182a}
+#panel #confirm:hover{background:#d8f9ff}
+#panel #less,#panel #more{font-size:2.5vw;width:5vw}
+#setting{display:inline-block;width:16vw;font:3vw Outfit,sans-serif}
+#actions{margin-top:2.4vh}
 </style>
 </head>
 <body>
@@ -44,9 +65,9 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
 <div id="hud">
   <div id="top">
     <div id="tabs">
-      <div id="tab-apps" class="tab on">Apps</div>
-      <div id="tab-inputs" class="tab">Inputs</div>
-      <div id="tab-ha" class="tab" style="display:none">Home</div>
+      <div id="tab-apps" class="tab on"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Apps</div>
+      <div id="tab-inputs" class="tab"><svg viewBox="0 0 24 24"><path d="M10 4h11v16H10 M2 12h13 M10 7l5 5-5 5"/></svg>Inputs</div>
+      <div id="tab-ha" class="tab" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></svg>Home</div>
     </div>
     <div id="clock-box">
       <div id="clock"></div>
@@ -59,6 +80,20 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
   </div>
   <div id="dots"></div>
   <div id="error"></div>
+</div>
+<div id="panel">
+  <section id="card" role="dialog" aria-labelledby="device">
+    <h2 id="device"></h2>
+    <div id="reading"></div>
+    <div id="detail"></div>
+    <div id="adjust">
+      <div id="field"></div>
+      <button id="less">−</button><span id="setting"></span><button id="more">+</button>
+      <div id="level"><span></span></div>
+      <div><button id="alternate"></button></div>
+    </div>
+    <div id="actions"><button id="dismiss">Back</button><button id="confirm"></button></div>
+  </section>
 </div>
 <script>
 (function () {
@@ -73,7 +108,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
   var tabInputsEl = document.getElementById('tab-inputs');
   var tabHaEl = document.getElementById('tab-ha');
 
-  var glOpts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' };
+  var glOpts = { alpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' };
   var gl = canvas.getContext('webgl', glOpts) || canvas.getContext('experimental-webgl', glOpts);
   if (!gl) {
     errEl.textContent = 'WebGL is not available on this TV.';
@@ -192,12 +227,13 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     '  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.14;' +
     '  float mask = 1.0 - smoothstep(-0.006, 0.008, d);' +
     '  vec3 col = texture2D(uTex, vUv).rgb * uDim;' +
-    '  float edge = smoothstep(-0.016, -0.004, d) * mask;' +
-    '  col = mix(col, vec3(1.0, 1.0, 1.0), edge * mix(0.14, 0.82, uFocus));' +
-    '  float alpha = mask;' +
+    '  float edge = smoothstep(-0.021, -0.009, d) * mask;' +
+    '  vec3 rim = mix(vec3(0.42,0.91,1.0), vec3(1.0,0.74,0.99), vUv.x);' +
+    '  col = mix(col, rim, edge * mix(0.25, 1.0, uFocus));' +
+    '  float alpha = mask * smoothstep(0.32,0.58,uDim);' +
     '  if (uReflect > 0.5) {' +
-    '    float fade = smoothstep(0.34, 1.0, vUv.y);' +
-    '    alpha *= fade * fade * 0.16 * uDim;' +
+    '    float fade = smoothstep(0.56, 1.0, vUv.y);' +
+    '    alpha *= fade * fade * 0.31 * uDim;' +
     '  }' +
     '  gl_FragColor = vec4(col, alpha);' +
     '}'
@@ -443,14 +479,14 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
 
     // Sleek dark glass base (if the icon has a solid colour plate, subtly tint the card
     // with a dark muted version of it so the icon integrates seamlessly instead of looking pasted on)
-    var bg = ctx.createLinearGradient(0, 0, 0, s);
+    var bg = ctx.createLinearGradient(0, 0, 180, s);
     if (info.edgeColor) {
       var ec = info.edgeColor;
       bg.addColorStop(0, 'rgb(' + Math.round(18 + ec[0] * 0.24) + ',' + Math.round(18 + ec[1] * 0.24) + ',' + Math.round(18 + ec[2] * 0.24) + ')');
       bg.addColorStop(1, 'rgb(' + Math.round(10 + ec[0] * 0.10) + ',' + Math.round(10 + ec[1] * 0.10) + ',' + Math.round(10 + ec[2] * 0.10) + ')');
     } else {
-      bg.addColorStop(0, '#1a1a1a');
-      bg.addColorStop(1, '#0b0b0b');
+      bg.addColorStop(0, '#303958');
+      bg.addColorStop(1, '#101423');
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, s, s);
@@ -515,6 +551,15 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       ctx.textBaseline = 'middle';
       ctx.fillText(glyph, s * 0.5, s * 0.5 + 2);
     }
+
+    // Bake the reflected studio lights into each texture once.
+    var light = ctx.createLinearGradient(0, 0, s, s);
+    light.addColorStop(0, 'rgba(133,207,255,.25)');
+    light.addColorStop(.35, 'rgba(106,152,255,.02)');
+    light.addColorStop(.75, 'rgba(176,127,255,.03)');
+    light.addColorStop(1, 'rgba(231,152,255,.20)');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, s, s);
 
     // Subtle top specular glass reflection
     var sheen = ctx.createLinearGradient(0, 0, 0, 96);
@@ -582,6 +627,12 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       ctx.lineTo(cx + 6, cy + 6); ctx.lineTo(cx, cy + 24); ctx.lineTo(cx - 6, cy + 6);
       ctx.lineTo(cx - 24, cy); ctx.lineTo(cx - 6, cy - 6); ctx.closePath();
       ctx.stroke();
+    } else if (domain === 'camera') {
+      roundedRectPath(ctx, cx - 29, cy - 20, 58, 40, 8);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctx.stroke();
     } else if (domain === 'lock') {
       ctx.rect(cx - 17, cy - 3, 34, 26);
       ctx.stroke();
@@ -605,6 +656,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     if (domain === 'climate' && typeof ent.currentTemp === 'number') {
       return ent.currentTemp.toFixed(1) + (ent.tempUnit || '\u00b0');
     }
+    if (domain === 'camera') return 'View';
     var raw = ent.valueText || (ent.state ? String(ent.state) : '');
     if (domain === 'sensor') {
       raw = raw.replace(/\s+\u00b0/g, '\u00b0').replace(/\.0\s*%$/, '%').replace(/\s+%$/, '%');
@@ -619,14 +671,14 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     var isReading = !!ent.readOnly;
     var bright = on || isReading;
 
-    // Monochrome opacity hierarchy: active entities glow cleanly in light-step glass
-    var bg = ctx.createLinearGradient(0, 0, 0, s);
+    // Active devices pick up the cool light from the left.
+    var bg = ctx.createLinearGradient(0, 0, 180, s);
     if (on) {
-      bg.addColorStop(0, '#323232');
-      bg.addColorStop(1, '#161616');
+      bg.addColorStop(0, '#2c6074');
+      bg.addColorStop(1, '#162041');
     } else {
-      bg.addColorStop(0, '#181818');
-      bg.addColorStop(1, '#0a0a0a');
+      bg.addColorStop(0, '#272f4b');
+      bg.addColorStop(1, '#101423');
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, s, s);
@@ -639,11 +691,11 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       ctx.fillRect(0, 0, s, s);
     }
 
-    // Top-right monochrome state indicator dot (for controllable entities)
+    // Top-right state indicator dot (for controllable entities)
     if (!isReading) {
       ctx.beginPath();
       ctx.arc(s - 28, 28, 7, 0, Math.PI * 2);
-      ctx.fillStyle = on ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.22)';
+      ctx.fillStyle = on ? '#87faff' : 'rgba(255,255,255,0.22)';
       ctx.fill();
     }
 
@@ -686,7 +738,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
   var focusedIndex = 0;
   var scrollPos = 0;
   var scrollVel = 0;
-  var covered = false;
+  var covered = !!(window.Glasshouse && Glasshouse.isCovered && Glasshouse.isCovered());
   var rafId = 0;
   var lastTs = 0;
   var dotEls = [];
@@ -695,10 +747,9 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
 
   function rebuildDots() {
     var list = currentList();
-    while (dotsEl.firstChild) dotsEl.removeChild(dotsEl.firstChild);
-    dotEls = [];
     var n = Math.min(list.length, 24);
-    for (var i = 0; i < n; i++) {
+    while (dotEls.length > n) dotsEl.removeChild(dotEls.pop());
+    while (dotEls.length < n) {
       var d = document.createElement('div');
       d.className = 'dot';
       dotsEl.appendChild(d);
@@ -717,18 +768,20 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
   function updateHud() {
     tabAppsEl.className = activeRow === 'apps' ? 'tab on' : 'tab';
     tabInputsEl.className = activeRow === 'inputs' ? 'tab on' : 'tab';
+    tabAppsEl.style.display = rows.apps.length ? '' : 'none';
     tabInputsEl.style.display = rows.inputs.length ? '' : 'none';
     tabHaEl.className = activeRow === 'ha' ? 'tab on' : 'tab';
     tabHaEl.style.display = rows.ha.length ? '' : 'none';
     var list = currentList();
     var it = list[focusedIndex];
     titleEl.textContent = it ? it.title : '';
+    errEl.textContent = '';
     if (it && it.kind === 'ha' && it.entity) {
       var parts = [];
       var stTxt = it.entity.valueText || it.entity.state || '';
       if (stTxt) parts.push(stTxt);
       if (it.entity.subText) parts.push(it.entity.subText);
-      parts.push((focusedIndex + 1) + ' / ' + list.length);
+      if (dimmer(it.entity)) parts.push('Hold OK to adjust');
       subEl.textContent = parts.join(' \u00b7 ');
     } else if (it && it.kind === 'input') {
       var port = inputHdmiPort(it);
@@ -737,8 +790,10 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     } else {
       subEl.textContent = it ? ((focusedIndex + 1) + ' / ' + list.length) : '';
     }
+    var mark = Math.round(focusedIndex * (dotEls.length - 1) / Math.max(1, list.length - 1));
     for (var i = 0; i < dotEls.length; i++) {
-      dotEls[i].className = i === focusedIndex ? 'dot on' : 'dot';
+      var name = i === mark ? 'dot on' : 'dot';
+      if (dotEls[i].className !== name) dotEls[i].className = name;
     }
   }
 
@@ -757,6 +812,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
   }
 
   function switchRow(rowName) {
+    cancelPress();
     if (activeRow === rowName || !rows[rowName] || !rows[rowName].length) return;
     rowIndex[activeRow] = focusedIndex;
     activeRow = rowName;
@@ -792,15 +848,17 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     vpWidth = w;
     vpHeight = h;
     canvas.width = vpWidth;
-    canvas.height = vpHeight;
-    gl.viewport(0, 0, vpWidth, vpHeight);
+    // Keep the camera's full projection but only composite the strip
+    // occupied by the gallery and its floor reflections.
+    canvas.height = Math.round(vpHeight * 0.58);
+    gl.viewport(0, -Math.round(vpHeight * 0.16), vpWidth, vpHeight);
     updateCamera();
     wake();
   }
   window.addEventListener('resize', resize);
   resize();
 
-  // --- Render loop (0% GPU at rest, pauses when covered/hidden) ---
+  // --- Render loop (pauses at rest and when covered or hidden) ---
   function wake() {
     if (covered || document.hidden) return;
     if (!rafId) {
@@ -809,13 +867,14 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     }
   }
   function sleep() {
+    dismiss();
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
   }
 
-  var drawOrder = [];
+  var drawOrder = [], visibleCount = 0;
   for (var oi = 0; oi < 15; oi++) drawOrder.push({ idx: 0, rel: 0, dist: 0 });
 
   function frame(ts) {
@@ -842,12 +901,12 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
   }
 
   function renderScene() {
-    gl.clearColor(0.0, 0.0, 0.0, 1.0);
+    gl.clearColor(0.0, 0.0, 0.0, 0.0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
     // 1. 3D architectural perspective floor grid (gl.LINES, negligible GPU fill)
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(gridProg);
     if (cardLoc.aUv >= 0 && cardLoc.aUv !== gridLoc.aPos) {
       gl.disableVertexAttribArray(cardLoc.aUv);
@@ -862,6 +921,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
 
     // 2. Curved 3D carousel of compact 1:1 extruded glass tiles (up to 9 visible)
     var list = currentList();
+    visibleCount = 0;
     if (!list.length) return;
 
     var center = Math.round(scrollPos);
@@ -876,6 +936,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       slot.rel = rel;
       slot.dist = rel < 0 ? -rel : rel;
     }
+    visibleCount = count;
     for (var a = 1; a < count; a++) {
       var cur = drawOrder[a], b = a - 1;
       while (b >= 0 && drawOrder[b].dist < cur.dist) {
@@ -886,7 +947,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     }
 
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(cardProg);
     gl.bindBuffer(gl.ARRAY_BUFFER, cardBuf);
     gl.enableVertexAttribArray(cardLoc.aPos);
@@ -909,12 +970,12 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       focus = focus * focus * (3 - 2 * focus);
 
       // Compact 3D arc: focused tile sits forward & lifted above the floor
-      var x = r * 0.84;
-      var z = -ad * ad * 0.16 + focus * 0.58;
-      var y = 0.06 + focus * 0.07;
+      var x = r * 0.89;
+      var z = -ad * ad * 0.115 + focus * 0.58;
+      var y = 0.06 + focus * 0.10;
       var yaw = -Math.max(-0.52, Math.min(0.52, r * 0.20)) + velLean;
-      var sc = 0.88 + focus * 0.24;
-      var dim = Math.max(0.26, 1.0 - ad * 0.16);
+      var sc = 0.93 + focus * 0.33;
+      var dim = Math.max(0.26, 1.0 - ad * 0.145);
 
       gl.bindTexture(gl.TEXTURE_2D, item.tex);
       gl.uniform1f(cardLoc.uFocus, focus);
@@ -934,6 +995,11 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       mat4TRS(mCard, x, y, z, yaw, sc, sc);
       mat4Mul(mMvp, mVp, mCard);
       gl.uniformMatrix4fv(cardLoc.uMvp, false, mMvp);
+      var w = mMvp[15];
+      e.left = (mMvp[12] - hs * mMvp[0]) / (w - hs * mMvp[3]);
+      e.right = (mMvp[12] + hs * mMvp[0]) / (w + hs * mMvp[3]);
+      e.bottom = (mMvp[13] - hs * mMvp[5]) / (w - hs * mMvp[7]);
+      e.top = (mMvp[13] + hs * mMvp[5]) / (w + hs * mMvp[7]);
       gl.uniform1f(cardLoc.uReflect, 0.0);
       if (yaw > 0.02) {
         gl.uniform1f(cardLoc.uSide, 1.0);
@@ -990,9 +1056,9 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
   }
 
   function loadHa() {
-    if (!window.Glasshouse || !Glasshouse.ha || typeof Glasshouse.ha.entities !== 'function') return;
+    if (paused() || !window.Glasshouse || !Glasshouse.ha || typeof Glasshouse.ha.entities !== 'function') return;
     Glasshouse.ha.entities(function (err, entities) {
-      if (err || !entities) return;
+      if (err || !entities || paused()) return;
       // Update existing textures in place when the same entity list returns, so scrolling stays smooth
       var same = entities.length === rows.ha.length;
       if (same) {
@@ -1002,25 +1068,25 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       }
       if (same && entities.length) {
         for (var u = 0; u < entities.length; u++) {
+          var before = rows.ha[u].entity, after = entities[u];
+          if (before.readOnly !== after.readOnly && u === focusedIndex && activeRow === 'ha') dismiss();
           rows.ha[u].title = entities[u].name;
           rows.ha[u].entity = entities[u];
-          paintCardTexture(rows.ha[u], null);
+          if (before.name !== after.name || before.state !== after.state ||
+              before.valueText !== after.valueText || before.active !== after.active ||
+              before.readOnly !== after.readOnly || before.pct !== after.pct ||
+              before.currentTemp !== after.currentTemp || before.tempUnit !== after.tempUnit ||
+              before.deviceClass !== after.deviceClass) paintCardTexture(rows.ha[u], null);
         }
         if (activeRow === 'ha') updateHud();
         return;
       }
+      if (activeRow === 'ha') dismiss();
       disposeRow(rows.ha);
       var nextHa = [];
       for (var i = 0; i < entities.length; i++) {
-        (function (ent) {
-          nextHa.push(makeItem('ha', ent.id, ent.name, '', function () {
-            if (ent.readOnly) return;
-            Glasshouse.ha.act(ent.id, 'toggle', function (aErr) {
-              errEl.textContent = aErr ? aErr.message : '';
-              if (!aErr) setTimeout(loadHa, 350);
-            });
-          }, ent));
-        })(entities[i]);
+        var ent = entities[i];
+        nextHa.push(makeItem('ha', ent.id, ent.name, '', null, ent));
       }
       rows.ha = nextHa;
       if (activeRow === 'ha' && !rows.ha.length) activeRow = rows.apps.length ? 'apps' : 'inputs';
@@ -1099,9 +1165,176 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     weatherTimer = setInterval(loadWeather, 900000);
   }
 
+  function el(selector) { return document.querySelector(selector); }
+  function paused() { return covered || document.hidden; }
+  var opening = false;
+  var panel = el('#panel'), card = null, holdTimer = 0, keyHeld = false;
+  function selected() {
+    var item = currentList()[focusedIndex];
+    return item && item.kind === 'ha' ? item.entity : null;
+  }
+  function dimmer(item) {
+    return item && !item.error && item.domain === 'light' && !item.readOnly && (item.adjustable || item.hasTemp);
+  }
+  function cancelHold() {
+    clearTimeout(holdTimer);
+    holdTimer = 0;
+  }
+  function startHold(item) {
+    cancelHold();
+    if (!dimmer(item) || opening) return;
+    holdTimer = setTimeout(function () {
+      holdTimer = 0;
+      if (!paused() && selected() && selected().id === item.id) {
+        showCard(selected());
+      }
+    }, 450);
+  }
+  function closeCard() {
+    cancelHold();
+    card = null;
+    document.body.className = '';
+  }
+  function showCard(item) {
+    var fields = [];
+    function field(label, action, value, min, max, step, unit) {
+      fields.push({ label: label, action: action, value: value, original: value, min: min, max: max, step: step, unit: unit });
+    }
+    if (dimmer(item)) {
+      if (item.adjustable) field('Brightness', 'brightness', item.pct || 0, 0, 100, 5, '%');
+      if (item.hasTemp) field('Colour temperature', 'color_temp', item.kelvin || null,
+        item.minKelvin || 2000, item.maxKelvin || 6500, 100, ' K');
+    } else if (!item.error && !item.readOnly && item.domain === 'climate' && typeof item.targetTemp === 'number') {
+      field('Target temperature', 'temperature', item.targetTemp, item.minTemp, item.maxTemp,
+        item.step > 0 ? item.step : 0.5, item.tempUnit || '°');
+    }
+    card = { id: item.id, fields: fields, index: 0 };
+    el('#device').textContent = item.name;
+    el('#reading').textContent = item.error || item.valueText || item.state;
+    el('#detail').textContent = item.subText || '';
+    document.body.className = 'adjusting';
+    paintCard();
+  }
+  function paintCard() {
+    var field = card.fields[card.index];
+    el('#adjust').style.display = field ? '' : 'none';
+    el('#alternate').style.display = card.fields.length > 1 ? '' : 'none';
+    var changed = card.fields.some(function (f) { return f.original !== f.value; });
+    el('#confirm').textContent = changed ? 'OK   Apply' : 'OK   Close';
+    if (!field) return;
+    el('#field').textContent = field.label;
+    el('#level').className = field.action === 'color_temp' ? 'warm' : '';
+    var fraction = (field.value - field.min) / (field.max - field.min);
+    el('#level span').style.display = field.value === null ? 'none' : '';
+    el('#level span').style.width = Math.max(0, Math.min(100, fraction * 100)) + '%';
+    el('#setting').textContent = field.value === null ? 'Auto' : field.value + field.unit;
+    if (card.fields.length > 1) el('#alternate').textContent = '↕   ' + card.fields[1 - card.index].label;
+  }
+  function adjust(delta, vertical) {
+    if (!card || !card.fields.length || opening) return;
+    if (vertical && card.fields.length > 1) {
+      card.index = 1 - card.index;
+    } else {
+      var f = card.fields[card.index];
+      var base = f.value === null ? (f.min + f.max) / 2 : f.value;
+      f.value = Math.max(f.min, Math.min(f.max, Math.round((base + f.step * delta) * 100) / 100));
+    }
+    paintCard();
+  }
+  function confirm() {
+    if (!card || opening) return;
+    var changes = card.fields.filter(function (f) { return f.original !== f.value; });
+    var id = card.id;
+    closeCard();
+    // Colour temperature turns the bulb on. A final brightness of zero wins.
+    if (changes.length && changes[0].action === 'brightness' && changes[0].value === 0) changes.length = 1;
+    if (changes.length) act(id, changes);
+  }
+  function act(id, changes) {
+    opening = true;
+    function next(error) {
+      if (!error && changes.length) {
+        var change = changes.pop();
+        return Glasshouse.ha.act(id, change.action, change.value, next);
+      }
+      opening = false;
+      if (error && !paused()) errEl.textContent = error.message || 'Home Assistant did not respond';
+      // Home Assistant may still return the old state as the service completes.
+      setTimeout(function () { if (!paused()) loadHa(); }, 350);
+    }
+    next();
+  }
+  el('#less').onclick = function () { adjust(-1); };
+  el('#more').onclick = function () { adjust(1); };
+  el('#alternate').onclick = function () { adjust(1, true); };
+  el('#confirm').onclick = confirm;
+  el('#dismiss').onclick = closeCard;
+  panel.onclick = function (e) { if (e.target === panel) closeCard(); };
+
+  function activate() {
+    if (opening || paused()) return;
+    var tile = currentList()[focusedIndex];
+    if (!tile) return;
+    if (tile.kind !== 'ha') return tile.open();
+    var entity = tile.entity;
+    if (entity.domain !== 'camera' && (entity.error || entity.readOnly || entity.domain === 'climate')) {
+      return showCard(entity);
+    }
+    act(entity.id, [{ action: 'toggle' }]);
+  }
+  function release() {
+    if (holdTimer) { cancelHold(); activate(); }
+  }
+  function cancelPress() {
+    cancelHold();
+    keyHeld = false;
+    pressed = null;
+  }
+  function dismiss() {
+    cancelPress();
+    closeCard();
+  }
+
+  // Project the visible faces with the same camera as the gallery. The
+  // centre card is painted last and wins where two cards overlap.
+  var pressed = null;
+  function hit(ev) {
+    var x = ev.clientX / window.innerWidth * 2 - 1;
+    var y = 1 - ev.clientY / window.innerHeight * 2;
+    for (var i = visibleCount - 1; i >= 0; i--) {
+      var face = drawOrder[i];
+      if (x >= face.left && x <= face.right && y >= face.bottom && y <= face.top) return face.idx;
+    }
+    return -1;
+  }
+  canvas.addEventListener('mousedown', function (ev) {
+    if (ev.button !== 0 || paused() || card || keyHeld || opening) return;
+    var i = hit(ev);
+    if (i < 0) return;
+    ev.preventDefault();
+    if (i !== focusedIndex) return focusTo(i, false);
+    pressed = currentList()[i];
+    startHold(selected());
+  });
+  window.addEventListener('mouseup', function (ev) {
+    if (!pressed) return;
+    if (ev.target === canvas && pressed === currentList()[focusedIndex] && hit(ev) === focusedIndex && !card) {
+      cancelHold();
+      activate();
+    }
+    pressed = null;
+    cancelHold();
+  });
+  window.addEventListener('blur', cancelPress);
+  tabAppsEl.onclick = function () { switchRow('apps'); };
+  tabInputsEl.onclick = function () { switchRow('inputs'); };
+  tabHaEl.onclick = function () { switchRow('ha'); };
+
   // --- Remote & keyboard ---
   function wheelStep(step, direction) {
     if (covered || document.hidden) return;
+    cancelPress();
+    if (card) return adjust(step);
     if (direction === 'vertical') stepRow(step);
     else focusTo(focusedIndex + step, false);
   }
@@ -1120,17 +1353,30 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
 
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode;
-    if (k === 37) { focusTo(focusedIndex - 1, false); }
-    else if (k === 39) { focusTo(focusedIndex + 1, false); }
-    else if (k === 38) { stepRow(-1); }
-    else if (k === 40) { stepRow(1); }
-    else if (k === 13) {
-      var it = currentList()[focusedIndex];
-      if (it && it.open) it.open();
-    } else {
+    if (paused()) return;
+    if (k === 13) {
+      e.preventDefault();
+      if (keyHeld || e.repeat || pressed) return;
+      keyHeld = true;
+      if (card) confirm();
+      else if (dimmer(selected())) startHold(selected());
+      else activate();
       return;
     }
+    if (k >= 37 && k <= 40) {
+      cancelPress();
+      var delta = k < 39 ? -1 : 1;
+      if (card) adjust(delta, k === 38 || k === 40);
+      else if (k === 38 || k === 40) stepRow(delta);
+      else focusTo(focusedIndex + delta, false);
+    } else if (card && (k === 461 || k === 27 || k === 8)) dismiss();
+    else return;
     e.preventDefault();
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.keyCode !== 13 || !keyHeld) return;
+    keyHeld = false;
+    release();
   });
 
   document.addEventListener('visibilitychange', function () {
@@ -1139,16 +1385,17 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
       clearInterval(clockTimer);
       clearInterval(weatherTimer);
       clearInterval(haTimer);
-    } else {
+    } else if (!covered) {
       startClock();
-      loadHa();
+      if (!rows.apps.length && !rows.inputs.length) load();
+      else loadHa();
       wake();
     }
   });
 
   if (window.Glasshouse) {
     if (typeof Glasshouse.onHome === 'function') {
-      Glasshouse.onHome(function () { activeRow = 'apps'; rowIndex.apps = 0; rebuildDots(); focusTo(0, false); syncHaPolling(); });
+      Glasshouse.onHome(function () { dismiss(); activeRow = 'apps'; rowIndex.apps = 0; rebuildDots(); focusTo(0, false); syncHaPolling(); });
     }
     if (typeof Glasshouse.onChanged === 'function') {
       Glasshouse.onChanged(load);
@@ -1161,7 +1408,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
           clearInterval(clockTimer);
           clearInterval(weatherTimer);
           clearInterval(haTimer);
-        } else {
+        } else if (!document.hidden) {
           startClock();
           load();
           wake();
@@ -1182,8 +1429,7 @@ html,body{width:100%;height:100%;background:#000;color:rgba(255,255,255,0.92);fo
     });
   }
 
-  startClock();
-  load();
+  if (!paused()) { startClock(); load(); }
 })();
 </script>
 </body>
