@@ -1,6 +1,6 @@
 // An orthographic globe. The mesh carries the light calculation so the
 // fragment shader has one texture lookup and no trigonometry.
-function Globe(canvas, invalidate) {
+function Globe(canvas, invalidate, ink) {
   'use strict';
   var gl, rotation, count, ready = false, map = new Image();
   var globe, mesh, plane, rectangle, fade, quad, ring, cache = [];
@@ -37,11 +37,11 @@ function Globe(canvas, invalidate) {
     else {
       pen.font = '29px Outfit, sans-serif';
       pen.textAlign = 'center';
-      pen.fillStyle = '#ffda9f';
+      pen.fillStyle = ink;
       pen.fillText(item.number || item.port || item.title.slice(0,2).toUpperCase(),82,66,66);
     }
     pen.restore();
-    pen.fillStyle = '#fffaf3';
+    pen.fillStyle = '#fff';
     pen.font = '44px Outfit, sans-serif';
     var name = item.title;
     if (pen.measureText(name).width > 630) {
@@ -96,9 +96,9 @@ function Globe(canvas, invalidate) {
     pen.clearRect(0,0,736,112);
     outline();
     pen.lineWidth = 3;
-    pen.strokeStyle = '#ffcb82';
+    pen.strokeStyle = ink;
     pen.stroke();
-    pen.fillStyle = '#ffcb82';
+    pen.fillStyle = ink;
     pen.font = '52px Outfit, sans-serif';
     pen.fillText('›',2,71);
     ring = upload(surface);

@@ -20,7 +20,25 @@
     ['Mexico City',19.43,-99.13],['Chicago',41.88,-87.63],['New York',40.71,-74.01],
     ['Boston',42.36,-71.06],['Reykjavík',64.15,-21.94],['Dublin',53.35,-6.26],['London',51.51,-.13]
   ];
-  var globe = new Globe(el('#earth'), requestDraw);
+  var setting = el('meta[name="glasshouse-accent"]');
+  var accent = setting && /^#[0-9a-f]{6}$/i.test(setting.content) ? setting.content : '#96ddff';
+  // Keep text readable even when the owner picks a very dark accent.
+  var rgb = accent.slice(1).match(/../g).map(function (pair) { return parseInt(pair,16); });
+  var linear = rgb.map(function (value) {
+    var c = value / 255;
+    return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
+  });
+  var luminance = linear[0]*.2126 + linear[1]*.7152 + linear[2]*.0722;
+  var ink = luminance >= .45 ? accent : 'rgb(' + rgb.map(function (c) {
+    return Math.round(184 + c * 71 / 255);
+  }).join(',') + ')';
+  // webOS 4 predates CSS custom properties.
+  el('#accent').textContent =
+    'button.active,.entry span,.entry i,#position span,#status,#pin,#longitude,#reading{color:' + ink + '}' +
+    'button.active{box-shadow:0 .28vh ' + ink + '}' +
+    '#needle{background:' + ink + '}#panel #confirm{background:' + accent + ';color:' + (luminance > .18 ? '#000' : '#fff') + '}' +
+    '.entry.active span{box-shadow:0 0 0 .16vw ' + ink + ',0 0 1.4vw rgba(' + rgb.join(',') + ',.27)}';
+  var globe = new Globe(el('#earth'), requestDraw, ink);
   var lon = -22, lat = 34, city = cities[0], destination = city[2], scroll = 0;
   var listDirty = true, lastDegree, lastCity;
   var entries = [], list = el('#list'), needle = el('#needle'), pin = el('#pin');
