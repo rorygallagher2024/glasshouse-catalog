@@ -275,6 +275,25 @@
       "description": { "en": "A frosted Liquid Glass home screen with a floating dock that catches light as you move across your apps, inputs, and channels. Group similar apps together, adjust Home Assistant lights from Control Center, or let Scenic Mode fade everything softly into 11 bundled wallpapers." },
       "previewUrl": "https://raw.githubusercontent.com/BaNaNs1/glass-tv/v1.0.1/preview.png",
       "size": 10926358
+    },
+    {
+      "kind": "screensaver",
+      "id": "orbit-clock",
+      "repo": "udondondong/orbit-clock",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/udondondong/orbit-clock/releases/download/v1.0.0/orbit-clock.zip",
+      "sha256": "e19a56d651a466a7f66ab2fd2d67a41ed905fa71aa30804cf385ae44f713c59e",
+      "author": "udondondong",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Orbit Clock"
+      },
+      "description": {
+        "en": "A quiet analog clock on black with a soft arc that circles the dial every three seconds."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/udondondong/orbit-clock/v1.0.0/preview.png",
+      "size": 2016
     }
   ]
 }
