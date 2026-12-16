@@ -37,6 +37,28 @@
     },
     {
       "kind": "screensaver",
+      "id": "dvd-bounce",
+      "repo": "rutgerrrrr/dvd-bounce",
+      "tag": "v1.4.2",
+      "downloadUrl": "https://github.com/rutgerrrrr/dvd-bounce/releases/download/v1.4.2/dvd-bounce-1.4.2.zip",
+      "sha256": "77f75044d19ca483711e5c027f569c275197cc6bebc9851b71e23d974a11374d",
+      "author": "rutgerrrrr",
+      "license": "MIT",
+      "version": "1.4.2",
+      "name": {
+        "en": "DVD Bounce"
+      },
+      "description": {
+        "en": "A color-changing DVD logo bounces around a black screen, with random starts and supersampled vector artwork."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/rutgerrrrr/dvd-bounce/v1.4.2/preview.png",
+      "requires": {
+        "webos": 9
+      },
+      "size": 21889
+    },
+    {
+      "kind": "screensaver",
       "id": "winterlight",
       "repo": "Bigdazza18/glasshouse-winterlight",
       "tag": "v1.0.2",
