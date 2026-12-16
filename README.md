@@ -36,9 +36,9 @@ To offer this setting in a launcher, add `"wallpaper": "background.jpg"` to the 
 
 Use up and down to move through a list and left and right to switch between Apps, Inputs, Live TV and Home. Set the wheel direction to **Vertical** to scroll through items or **Horizontal** to change sections. Press OK to open an item or hold OK on an adjustable light for its controls. Back closes the controls or returns to the first item.
 
-Meridian uses ice blue by default. On versions of Glasshouse with launcher accent support, choose another shade under **Home → Home customisation → Colours**. Very dark accents appear lighter on text and focus rings.
+Meridian uses white by default. On versions of Glasshouse with launcher accent support, choose another shade under **Home → Home customisation → Colours**. Very dark accents appear lighter on text and focus rings.
 
-![Meridian showing the Apps list and Paris on an LG OLED65B8SLC](packages/launchers/meridian/preview.png)
+![Meridian with the optional ice blue accent showing the Apps list and Paris on an LG OLED65B8SLC](packages/launchers/meridian/preview.png)
 
 The bundled globe uses recoloured [NASA Earth Observatory Black Marble imagery from 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/). The cloud patterns are illustrative.
 

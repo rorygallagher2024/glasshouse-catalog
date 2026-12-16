@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "author": "Glasshouse",
   "license": "MIT",
-  "accent": "#96ddff",
+  "accent": "#ffffff",
   "main": "index.html",
   "name": { "en": "Meridian" },
   "description": {

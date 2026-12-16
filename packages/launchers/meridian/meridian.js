@@ -21,7 +21,7 @@
     ['Boston',42.36,-71.06],['Reykjavík',64.15,-21.94],['Dublin',53.35,-6.26],['London',51.51,-.13]
   ];
   var setting = el('meta[name="glasshouse-accent"]');
-  var accent = setting && /^#[0-9a-f]{6}$/i.test(setting.content) ? setting.content : '#96ddff';
+  var accent = setting && /^#[0-9a-f]{6}$/i.test(setting.content) ? setting.content : '#ffffff';
   // Keep text readable even when the owner picks a very dark accent.
   var rgb = accent.slice(1).match(/../g).map(function (pair) { return parseInt(pair,16); });
   var linear = rgb.map(function (value) {
