@@ -113,7 +113,7 @@
   var panel = el('#panel'), card = null, holdTimer = 0, keyHeld = false, suppressClick = false;
   function selected() { return current && current.items[current.index]; }
   function dimmer(item) {
-    return item && item.domain === 'light' && !item.readOnly && (item.adjustable || item.hasTemp);
+    return item && !item.error && item.domain === 'light' && !item.readOnly && (item.adjustable || item.hasTemp || item.hasColor);
   }
   function cancelHold() {
     clearTimeout(holdTimer);
@@ -135,6 +135,58 @@
     card = null;
     panel.style.display = 'none';
   }
+  // The ten colour presets on Glasshouse Home's light card.
+  var colours = [
+    ['Red', [255,59,48]], ['Orange', [255,138,0]], ['Amber', [255,200,36]],
+    ['Yellow', [255,240,80]], ['Green', [48,209,88]], ['Teal', [32,201,176]],
+    ['Cyan', [50,210,255]], ['Blue', [45,125,255]], ['Violet', [160,80,255]], ['Pink', [255,64,155]]
+  ];
+  function initialColour(item) {
+    if (item.colorMode === 'color_temp' || item.colorMode === 'white' ||
+        (item.hs && !item.hs[1]) || (item.rgb && item.rgb[0] === item.rgb[1] && item.rgb[1] === item.rgb[2])) return -1;
+    var best = -1, distance = Infinity;
+    for (var i = 0; i < colours.length; i++) {
+      var rgb = colours[i][1], d = 0;
+      if (item.rgb) {
+        for (var j = 0; j < 3; j++) d += Math.pow(rgb[j] - item.rgb[j], 2);
+      } else if (item.hs && item.hs[1] > 0) {
+        d = Math.abs(item.hs[0] - [3, 32, 45, 56, 135, 171, 193, 217, 267, 331][i]);
+        d = Math.min(d, 360 - d);
+      } else return -1;
+      if (d < distance) { distance = d; best = i; }
+    }
+    return best;
+  }
+  function pickColour(index) {
+    if (!card || opening) return;
+    var f = card.fields[card.index];
+    if (!f || f.action !== 'color') return;
+    f.value = index;
+    f.usePreset = f.approximate;
+    resetOtherMode('color_temp');
+    paintCard();
+  }
+  // The bulb can be in only one mode. Keep the last edit and any brightness change.
+  function resetOtherMode(action) {
+    card.fields.forEach(function (f) {
+      if (f.action === action) { f.value = f.original; f.usePreset = false; }
+    });
+  }
+  function paintColours(field) {
+    var palette = el('#palette'), active = field.action === 'color';
+    palette.style.display = active ? '' : 'none';
+    el('#setting').className = active ? 'colour' : '';
+    if (!active) return;
+    if (!palette.children.length) colours.forEach(function (entry, index) {
+      var button = document.createElement('button');
+      button.setAttribute('aria-label', entry[0]);
+      button.style.background = 'rgb(' + entry[1].join(',') + ')';
+      button.onclick = function () { pickColour(index); };
+      palette.appendChild(button);
+    });
+    for (var i = 0; i < colours.length; i++) palette.children[i].className = i === field.value ? 'chosen' : '';
+    el('#setting').textContent = field.value < 0 ? 'Choose' : colours[field.value][0];
+  }
   function showCard(item) {
     var fields = [];
     function field(label, action, value, min, max, step, unit) {
@@ -144,6 +196,13 @@
       if (item.adjustable) field('Brightness', 'brightness', item.pct || 0, 0, 100, 5, '%');
       if (item.hasTemp) field('Colour temperature', 'color_temp', item.kelvin || null,
         item.minKelvin || 2000, item.maxKelvin || 6500, 100, ' K');
+      if (item.hasColor) {
+        var index = initialColour(item);
+        field('Colour', 'color', index, 0, colours.length - 1, 1, '');
+        // A scene can be close to a preset without matching it exactly.
+        var colour = fields[fields.length - 1];
+        colour.approximate = index >= 0 && (!item.rgb || item.rgb.join(',') !== colours[index][1].join(','));
+      }
     } else if (!item.readOnly && item.domain === 'climate' && typeof item.targetTemp === 'number') {
       field('Target temperature', 'temperature', item.targetTemp, item.minTemp, item.maxTemp,
         item.step > 0 ? item.step : 0.5, item.tempUnit || '°');
@@ -159,19 +218,25 @@
     var field = card.fields[card.index];
     el('#adjust').style.display = field ? '' : 'none';
     el('#alternate').style.display = card.fields.length > 1 ? '' : 'none';
-    var changed = card.fields.some(function (f) { return f.original !== f.value; });
+    var changed = card.fields.some(function (f) { return f.original !== f.value || f.usePreset; });
     el('#confirm').textContent = changed ? 'OK   Apply' : 'OK   Close';
     if (!field) return;
     el('#field').textContent = field.label;
-    el('#setting').textContent = field.value === null ? 'Auto' : field.value + field.unit;
-    if (card.fields.length > 1) el('#alternate').textContent = '↕   ' + card.fields[1 - card.index].label;
+    paintColours(field);
+    if (field.action !== 'color') el('#setting').textContent = field.value === null ? 'Auto' : field.value + field.unit;
+    if (card.fields.length > 1) el('#alternate').textContent = '↕   ' + card.fields[(card.index + 1) % card.fields.length].label;
   }
   function adjust(delta, vertical) {
     if (!card || !card.fields.length || opening) return;
     if (vertical && card.fields.length > 1) {
-      card.index = 1 - card.index;
+      card.index = (card.index + delta + card.fields.length) % card.fields.length;
     } else {
       var f = card.fields[card.index];
+      if (f.action === 'color') {
+        var from = f.value < 0 && delta < 0 ? 0 : f.value;
+        return pickColour((from + delta + colours.length) % colours.length);
+      }
+      if (f.action === 'color_temp') resetOtherMode('color');
       var base = f.value === null ? (f.min + f.max) / 2 : f.value;
       f.value = Math.max(f.min, Math.min(f.max, Math.round((base + f.step * delta) * 100) / 100));
     }
@@ -179,10 +244,10 @@
   }
   function confirm() {
     if (!card || opening) return;
-    var changes = card.fields.filter(function (f) { return f.original !== f.value; });
+    var changes = card.fields.filter(function (f) { return f.original !== f.value || f.usePreset; });
     var id = card.id;
     closeCard();
-    // Colour temperature turns the bulb on. A final brightness of zero wins.
+    // Changing the colour turns the bulb on. A final brightness of zero wins.
     if (changes.length && changes[0].action === 'brightness' && changes[0].value === 0) changes.length = 1;
     if (changes.length) act(id, changes);
   }
@@ -191,6 +256,7 @@
     function next(error) {
       if (!error && changes.length) {
         var change = changes.pop();
+        if (change.action === 'color') change.value = colours[change.value][1];
         return kit.ha.act(id, change.action, change.value, next);
       }
       opening = false;

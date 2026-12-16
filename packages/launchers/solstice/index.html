@@ -47,6 +47,11 @@ h1{bottom:29%;font:4.85vw/1.15 Outfit,sans-serif;letter-spacing:-.13vw;max-width
 #panel #less,#panel #more{font-size:2.5vw;width:5vw}
 #setting{display:inline-block;width:16vw;font:3vw Outfit,sans-serif}
 #actions{margin-top:2.4vh}
+#palette{white-space:nowrap;margin:2vh 0}
+#panel #palette button{width:2.65vw;height:2.65vw;margin:.35vw;padding:0;border-radius:50%;border:.16vw solid transparent;vertical-align:middle}
+#panel #palette button:hover,#panel #palette button.chosen{box-shadow:0 0 0 .16vw #14182c,0 0 0 .32vw white}
+#panel #palette button.chosen{transform:scale(1.1);-webkit-transform:scale(1.1)}
+#panel #setting.colour{font-size:2.3vw}
 </style>
 </head>
 <body>
@@ -69,6 +74,7 @@ h1{bottom:29%;font:4.85vw/1.15 Outfit,sans-serif;letter-spacing:-.13vw;max-width
     <div id="detail"></div>
     <div id="adjust">
       <div id="field"></div>
+      <div id="palette"></div>
       <button id="less">−</button><span id="setting"></span><button id="more">+</button>
       <div><button id="alternate"></button></div>
     </div>
