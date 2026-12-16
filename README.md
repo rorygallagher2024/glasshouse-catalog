@@ -26,7 +26,9 @@ See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/developm
 
 #### Prism 3D
 
-[Prism 3D](packages/launchers/prism-3d) arranges apps, inputs and Home Assistant devices in a curved WebGL gallery. Use left and right to move along the gallery and up and down to change rows. The Magic Remote wheel follows the direction selected on the Home tab with launcher kit 4. With the pointer, click a side tile to centre it, then click the centre tile to open it.
+[Prism 3D](packages/launchers/prism-3d) arranges apps, inputs, live TV channels and Home Assistant devices in a curved WebGL gallery. Live TV appears when the TV has tuned channels. Press OK to tune to the selected station. Use left and right to move along the gallery and up and down to change rows. The Magic Remote wheel follows the direction selected on the Home tab with launcher kit 4. With the pointer, click a side tile to centre it, then click the centre tile to open it.
+
+![Prism 3D showing live TV channels on an LG OLED65B8SLC](docs/prism-tv.jpg)
 
 In Home, press OK to toggle a light or switch, read a sensor, view a camera or adjust a thermostat with a single target temperature. Hold OK on a dimmable light to adjust it. Use up and down to switch between brightness and colour temperature where available. Use left and right or the wheel to change the value. OK applies the changes and Back cancels them.
 

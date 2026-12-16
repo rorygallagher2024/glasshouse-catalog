@@ -67,6 +67,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     <div id="tabs">
       <div id="tab-apps" class="tab on"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Apps</div>
       <div id="tab-inputs" class="tab"><svg viewBox="0 0 24 24"><path d="M10 4h11v16H10 M2 12h13 M10 7l5 5-5 5"/></svg>Inputs</div>
+      <div id="tab-tv" class="tab" style="display:none"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Live TV</div>
       <div id="tab-ha" class="tab" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></svg>Home</div>
     </div>
     <div id="clock-box">
@@ -105,6 +106,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
   var dotsEl = document.getElementById('dots');
   var errEl = document.getElementById('error');
   var tabAppsEl = document.getElementById('tab-apps');
+  var tabTvEl = document.getElementById('tab-tv');
   var tabInputsEl = document.getElementById('tab-inputs');
   var tabHaEl = document.getElementById('tab-ha');
 
@@ -471,7 +473,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
 
   function paintCardTexture(item, img) {
     var s = 256;
-    var useHi = item.kind === 'ha' || !img;
+    var useHi = !img && item.kind !== 'channel';
     var srcCanvas = useHi ? hiCanvas : texCanvas;
     var ctx = useHi ? hctx : tctx;
     ctx.setTransform(useHi ? 2 : 1, 0, 0, useHi ? 2 : 1, 0, 0);
@@ -528,6 +530,17 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
       }
     } else if (item.kind === 'input') {
       paintInputCard(ctx, item);
+    } else if (item.kind === 'channel') {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      var number = fitText(ctx, item.number || (item.radio ? 'Radio' : 'TV'), 218, '400', 92, 32, 'Light, sans-serif');
+      ctx.font = number.px + 'px Light, sans-serif';
+      ctx.fillStyle = item.radio ? '#efbbff' : '#a9edff';
+      ctx.fillText(number.text, 128, 103);
+      var station = fitText(ctx, item.title, 220, '500', 27, 19, 'Manrope, sans-serif');
+      ctx.font = '500 ' + station.px + 'px Manrope, sans-serif';
+      ctx.fillStyle = '#fff';
+      ctx.fillText(station.text, 128, 187);
     } else if (item.kind === 'lghome') {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -576,7 +589,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcCanvas);
     gl.generateMipmap(gl.TEXTURE_2D);
-    wake();
+    if (item.kind !== 'channel') wake();
   }
 
   function drawHaGlyph(ctx, ent, bright) {
@@ -729,8 +742,8 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
   }
 
   // --- State ---
-  var rows = { apps: [], inputs: [], ha: [] };
-  var rowIndex = { apps: 0, inputs: 0, ha: 0 };
+  var rows = { apps: [], inputs: [], tv: [], ha: [] };
+  var rowIndex = { apps: 0, inputs: 0, tv: 0, ha: 0 };
   var activeRow = 'apps';
   var weatherText = '';
   var haTimer = null;
@@ -761,6 +774,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     var out = [];
     if (rows.apps.length) out.push('apps');
     if (rows.inputs.length) out.push('inputs');
+    if (rows.tv.length) out.push('tv');
     if (rows.ha.length) out.push('ha');
     return out;
   }
@@ -770,6 +784,8 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     tabInputsEl.className = activeRow === 'inputs' ? 'tab on' : 'tab';
     tabAppsEl.style.display = rows.apps.length ? '' : 'none';
     tabInputsEl.style.display = rows.inputs.length ? '' : 'none';
+    tabTvEl.className = activeRow === 'tv' ? 'tab on' : 'tab';
+    tabTvEl.style.display = rows.tv.length ? '' : 'none';
     tabHaEl.className = activeRow === 'ha' ? 'tab on' : 'tab';
     tabHaEl.style.display = rows.ha.length ? '' : 'none';
     var list = currentList();
@@ -783,6 +799,8 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
       if (it.entity.subText) parts.push(it.entity.subText);
       if (dimmer(it.entity)) parts.push('Hold OK to adjust');
       subEl.textContent = parts.join(' \u00b7 ');
+    } else if (it && it.kind === 'channel') {
+      subEl.textContent = (it.radio ? 'Radio' : 'TV') + (it.number ? ' ' + it.number : '');
     } else if (it && it.kind === 'input') {
       var port = inputHdmiPort(it);
       var showPort = port > 0 && !/hdmi/i.test(it.title || '');
@@ -900,6 +918,21 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     }
   }
 
+  // At most nine consecutive channels are visible. Reuse their textures
+  // as the gallery moves, even on TVs with thousands of tuned stations.
+  var channelSlots = [];
+  function prepareChannel(index, item) {
+    var slot = index % 9;
+    var old = channelSlots[slot];
+    if (old === item) return;
+    if (old) {
+      item.tex = old.tex;
+      old.tex = null;
+    }
+    channelSlots[slot] = item;
+    paintCardTexture(item, null);
+  }
+
   function renderScene() {
     gl.clearColor(0.0, 0.0, 0.0, 0.0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -962,6 +995,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     for (var k = 0; k < count; k++) {
       var e = drawOrder[k];
       var item = list[e.idx];
+      if (activeRow === 'tv') prepareChannel(e.idx, item);
       if (!item || !item.tex) continue;
 
       var r = e.rel;
@@ -1050,9 +1084,37 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     }
     rows.apps = nextApps;
     rows.inputs = nextInputs;
-    if (!rows[activeRow].length) activeRow = rows.apps.length ? 'apps' : 'inputs';
+    if (!rows[activeRow].length) activeRow = availableRows()[0] || 'apps';
     rebuildDots();
     focusTo(Math.min(focusedIndex, Math.max(0, currentList().length - 1)), true);
+  }
+
+  var channelRequest = 0;
+  function loadChannels() {
+    if (typeof Glasshouse.channels !== 'function') return;
+    var request = ++channelRequest;
+    Glasshouse.channels(function (err, channels) {
+      if (request !== channelRequest || err || !channels) return;
+      var index = activeRow === 'tv' ? focusedIndex : rowIndex.tv;
+      var previous = rows.tv[index];
+      var next = [];
+      for (var i = 0; i < channels.length; i++) {
+        var ch = channels[i];
+        if (previous && ch.id === previous.id) index = i;
+        next.push({ kind: 'channel', id: ch.id, title: ch.title || String(ch.number || 'TV'),
+          number: String(ch.number || ''), radio: ch.radio, open: opener('channel', ch.id) });
+      }
+      rows.tv = next;
+      rowIndex.tv = Math.max(0, Math.min(index, next.length - 1));
+      if (activeRow === 'tv' || !currentList().length) {
+        if (!currentList().length) activeRow = availableRows()[0] || 'apps';
+        rebuildDots();
+        focusTo(rowIndex[activeRow], true);
+        syncHaPolling();
+      } else {
+        tabTvEl.style.display = next.length ? '' : 'none';
+      }
+    });
   }
 
   function loadHa() {
@@ -1127,6 +1189,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
         if (err) return setTimeout(load, 2000);
         applyCatalogue(cat);
       });
+      loadChannels();
       loadHa();
       loadWeather();
     } else {
@@ -1328,6 +1391,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
   window.addEventListener('blur', cancelPress);
   tabAppsEl.onclick = function () { switchRow('apps'); };
   tabInputsEl.onclick = function () { switchRow('inputs'); };
+  tabTvEl.onclick = function () { switchRow('tv'); };
   tabHaEl.onclick = function () { switchRow('ha'); };
 
   // --- Remote & keyboard ---
@@ -1419,6 +1483,10 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
 
   if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
     document.fonts.ready.then(function () {
+      for (var c = 0; c < channelSlots.length; c++) {
+        if (channelSlots[c]) paintCardTexture(channelSlots[c], null);
+      }
+      if (activeRow === 'tv') wake();
       var keys = ['apps', 'inputs', 'ha'];
       for (var r = 0; r < keys.length; r++) {
         var list = rows[keys[r]];
