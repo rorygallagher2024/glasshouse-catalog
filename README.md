@@ -24,6 +24,12 @@ See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/developm
 - Package your web app as a `.zip` (with `index.html` at root or inside one wrapper directory; max 5,000 files, 50 MB download / 100 MB unpacked) or an `.ipk` containing a web app.
 - Pure HTML/JS/CSS only; avoid native services or binaries.
 
+Prism 3D and Solstice support **Launcher wallpaper** under **Home → Home customisation** on versions of Glasshouse with that setting. Choose a picture or solid colour for each launcher. **Restore original** brings back its bundled artwork.
+
+![Solstice with Prism 3D’s wallpaper on an LG OLED65B8SLC](docs/solstice-wallpaper.jpg)
+
+To offer this setting in a launcher, add `"wallpaper": "background.jpg"` to the root `launcher.json` and use that bundled JPEG as the background. Glasshouse serves the chosen picture at the same path. See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/development/WRITING-LAUNCHERS/#wallpaper).
+
 #### Prism 3D
 
 [Prism 3D](packages/launchers/prism-3d) arranges apps, inputs, live TV channels and Home Assistant devices in a curved WebGL gallery. Live TV appears when the TV has tuned channels. Press OK to tune to the selected station. Use left and right to move along the gallery and up and down to change rows. The Magic Remote wheel follows the direction selected on the Home tab with launcher kit 4. With the pointer, click a side tile to centre it, then click the centre tile to open it.
