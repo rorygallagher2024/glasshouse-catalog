@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian</title>
+<style>
+@font-face{font-family:Outfit;src:url('/assets/fonts/Outfit-Regular.ttf')}
+@font-face{font-family:Light;src:url('/assets/fonts/Outfit-Light.ttf')}
+@font-face{font-family:Manrope;src:url('/assets/fonts/Manrope-SemiBold.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;background:#080c1b;color:#fff9f2;font-family:Outfit,sans-serif;-webkit-user-select:none}
+#sky{position:absolute;width:100%;height:100%;background:#030912 url(sky.jpg) center/100% 100%}
+#earth,#still{position:absolute;left:47.91667%;top:9.25926%;width:52.08333%;height:90.74074%}
+#still{background:url(still.jpg) center/100% 100%}
+#earth{opacity:0;left:0;top:0;width:100%;height:100%}
+header,nav,#list,#position,#status,#hint,#empty{position:absolute;left:6vw}
+header{top:5.5vh;width:88vw;line-height:4vw}
+#mark{font:1.65vw Manrope,sans-serif;letter-spacing:.44vw;text-transform:uppercase}
+#mark svg{width:3.35vw;height:3.35vw;vertical-align:-1vw;margin-right:1.1vw;stroke:#ffce88;stroke-width:1.7;fill:none}
+#clock{float:right;text-shadow:0 2px 6px black}
+#time{font:3.2vw Light,sans-serif;letter-spacing:-.09vw;vertical-align:middle}
+#date,#weather{font:1.35vw Manrope,sans-serif;color:#e2edfa;margin-right:1.6vw;vertical-align:middle}
+#weather:empty{display:none}
+button{outline:none;background:none;color:#bacad9;font:1.6vw/5.5vh Manrope,sans-serif;cursor:pointer;border:none}
+nav{top:18.2vh;border-bottom:1px solid #34404e;white-space:nowrap}
+nav button{margin-right:2.4vw;padding-bottom:.65vh}
+nav button:last-child{margin-right:0}
+button svg{vertical-align:-.29vw;width:1.75vw;height:1.75vw;margin-right:.55vw;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+button.active{color:#ffcf86;box-shadow:0 .28vh #ffcf86}
+button:hover{color:#fff}
+#list{left:3.8vw;top:27vh;width:45vw;height:56vh;overflow:hidden}
+.entry{position:absolute;top:0;left:0;width:100%;height:20%;white-space:nowrap;cursor:pointer;
+ -webkit-transform-origin:0 center;transform-origin:0 center;font:2.25vw/11.2vh Outfit,sans-serif;color:#bdcfe0}
+.entry span{display:inline-block;vertical-align:middle;width:3.55vw;height:3.55vw;line-height:3.55vw;border-radius:.8vw;background:#183049;color:#ffda9f;text-align:center;font-size:1.45vw;overflow:hidden}
+.entry img{width:100%;height:100%;display:block}
+.entry strong{display:inline-block;vertical-align:middle;max-width:34vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:400;margin-left:1.45vw}
+.entry i{display:inline-block;width:2.2vw;vertical-align:middle;color:#ffce88;visibility:hidden;font-style:normal}
+.entry.active{color:#fff8ea}
+.entry.active span{box-shadow:0 0 0 .16vw #ffc982,0 0 1.4vw rgba(239,172,84,.27)}
+.entry.active i{visibility:visible}
+.entry.active strong{max-width:26vw}
+#position,#hint,#status{top:88.4vh;font:1.42vw Manrope,sans-serif;color:#acc3d5;white-space:nowrap}
+#position span{color:#ffd18a}
+#hint{left:16vw;max-width:32vw;overflow:hidden;text-overflow:ellipsis;color:#dae6ed}
+#status{top:94vh;color:#ffd18a}
+#empty{top:47vh;font-size:2vw}
+#pin{opacity:0;transition:opacity .15s;position:absolute;left:80.72917%;top:67.59259%;width:0;height:0;color:#ffda97;pointer-events:none}
+#pin svg{position:absolute;width:12vw;height:6vw;left:-10.5vw;top:-4.5vw}
+#place{position:absolute;right:5.2vw;bottom:4.2vw;text-align:right;white-space:nowrap;text-shadow:0 .1vw .3vw #000,0 0 .7vw #000}
+#city{font:2.6vw Outfit,sans-serif;color:white}
+#coords{font:1.28vw Manrope,sans-serif;letter-spacing:.06vw}
+#scale{position:absolute;text-shadow:0 1px 5px #000;right:6vw;width:36vw;bottom:8vh;text-align:center;color:#c4d5e4;font:1.15vw Manrope,sans-serif}
+#rule{height:1.35vw;background:repeating-linear-gradient(90deg,#849aaf 0,#849aaf 1px,transparent 1px,transparent 3.6vw) center bottom/100% 100% no-repeat,
+repeating-linear-gradient(90deg,#849aaf 0,#849aaf 1px,transparent 1px,transparent .72vw) center bottom/100% 45% no-repeat;border-right:1px solid #849aaf}
+#needle{position:absolute;bottom:0;left:50%;height:2vw;width:.16vw;background:#ffcf86}
+#longitude{display:block;margin-bottom:.95vw;color:#ffda97}
+#panel{display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,6,18,.7)}
+#card{position:absolute;left:28%;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);
+ width:44%;padding:3vw;text-align:center;background:linear-gradient(140deg,#152e45,#061221);border:1px solid #60627b;border-radius:2vw}
+#device{font:2.6vw Outfit,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#reading{margin-top:1vh;font:3.2vw Light,sans-serif;color:#ffcf86;overflow-wrap:break-word}
+#detail,#field{font:1.7vw Manrope,sans-serif;color:#e0e1ef}
+#adjust{margin:3vh 0 1vh;padding-top:2.5vh;border-top:1px solid #565976}
+#panel button{margin:1vh .5vw 0;padding:0 1.3vw;border-radius:1vw;background:#203c56;text-shadow:none;font-size:1.55vw}
+#panel button:hover{background:#505a80}
+#panel #confirm{background:#ffcf86;color:#16182a}
+#panel #confirm:hover{background:#ffead9}
+#panel #less,#panel #more{font-size:2.5vw;width:5vw}
+#setting{display:inline-block;width:16vw;font:3vw Outfit,sans-serif}
+#actions{margin-top:2.4vh}
+#palette{white-space:nowrap;margin:2vh 0}
+#panel #palette button{width:2.65vw;height:2.65vw;margin:.35vw;padding:0;border-radius:50%;border:.16vw solid transparent;vertical-align:middle}
+#panel #palette button:hover,#panel #palette button.chosen{box-shadow:0 0 0 .16vw #14182c,0 0 0 .32vw white}
+#panel #palette button.chosen{transform:scale(1.1);-webkit-transform:scale(1.1)}
+#panel #setting.colour{font-size:2.3vw}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="still"></div>
+<canvas id="earth" width="1600" height="900"></canvas>
+<div id="pin">
+  <svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M24 16H136L198 78"/><circle cx="210" cy="90" r="17"/>
+    <circle cx="210" cy="90" r="6" fill="currentColor"/>
+  </svg>
+  <div id="place"><div id="city"></div><div id="coords"></div></div>
+</div>
+<header>
+  <div id="clock"><span id="date"></span><span id="weather"></span><span id="time"></span></div>
+  <span id="mark"><svg viewBox="0 0 64 64"><g transform="rotate(30 32 32)">
+    <circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/>
+    <path d="M8 32H56M32 2V62"/><circle cx="32" cy="8" r="3" fill="#ffce88"/>
+  </g></svg>Meridian</span>
+</header>
+<nav>
+<button tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Apps</button>
+<button tabindex="-1"><svg viewBox="0 0 24 24"><path d="M10 4h11v16H10 M2 12h13 M10 7l5 5-5 5"/></svg>Inputs</button>
+<button tabindex="-1"><svg viewBox="0 0 24 24"><path d="M2 4h20v13H2z M8 21h8 M12 17v4"/></svg>Live TV</button>
+<button tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></svg>Home</button>
+</nav>
+<div id="list"></div>
+<div id="empty"></div>
+<div id="position"><span></span> &nbsp;/&nbsp; <b></b></div>
+<div id="hint"></div>
+<div id="scale"><span id="longitude"></span><div id="rule"></div><div id="needle"></div></div>
+<div id="panel">
+  <section id="card" role="dialog" aria-labelledby="device">
+    <h2 id="device"></h2>
+    <div id="reading"></div>
+    <div id="detail"></div>
+    <div id="adjust">
+      <div id="field"></div>
+      <div id="palette"></div>
+      <button id="less">−</button><span id="setting"></span><button id="more">+</button>
+      <div><button id="alternate"></button></div>
+    </div>
+    <div id="actions"><button id="dismiss">Back</button><button id="confirm"></button></div>
+  </section>
+</div>
+<div id="status" role="status"></div>
+<script src="globe.js"></script>
+<script src="meridian.js"></script>
+</body>
+</html>

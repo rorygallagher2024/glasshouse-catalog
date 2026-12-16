@@ -239,6 +239,11 @@
     },
     {
       "kind": "launcher",
+      "id": "meridian",
+      "path": "packages/launchers/meridian"
+    },
+    {
+      "kind": "launcher",
       "id": "solstice",
       "path": "packages/launchers/solstice"
     },

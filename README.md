@@ -30,6 +30,16 @@ Prism 3D and Solstice support **Launcher wallpaper** under **Home → Home custo
 
 To offer this setting in a launcher, add `"wallpaper": "background.jpg"` to the root `launcher.json` and use that bundled JPEG as the background. Glasshouse serves the chosen picture at the same path. See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/development/WRITING-LAUNCHERS/#wallpaper).
 
+#### Meridian
+
+[Meridian](packages/launchers/meridian) turns a globe of Earth at night as you move through the list. The marker lands on one of 22 cities. The cities follow the selection and use no location data. The globe stops at rest. TVs without WebGL show a still view over Paris.
+
+Use up and down to move through a list and left and right to switch between Apps, Inputs, Live TV and Home. Set the wheel direction to **Vertical** to scroll through items or **Horizontal** to change sections. Press OK to open an item or hold OK on an adjustable light for its controls. Back closes the controls or returns to the first item.
+
+![Meridian showing the Apps list and Paris on an LG OLED65B8SLC](packages/launchers/meridian/preview.png)
+
+The bundled globe uses recoloured [NASA Earth Observatory Black Marble imagery from 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/). The cloud patterns are illustrative.
+
 #### Prism 3D
 
 [Prism 3D](packages/launchers/prism-3d) arranges apps, inputs, live TV channels and Home Assistant devices in a curved WebGL gallery. Live TV appears when the TV has tuned channels. Press OK to tune to the selected station. Use left and right to move along the gallery and up and down to change rows. The Magic Remote wheel follows the direction selected on the Home tab with launcher kit 4. With the pointer, click a side tile to centre it, then click the centre tile to open it.
