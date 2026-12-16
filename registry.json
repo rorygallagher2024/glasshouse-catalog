@@ -261,7 +261,7 @@
         "en": "BespokeUI"
       },
       "description": {
-        "en": "A Home screen with a big clock, the weather, your inputs and apps, background theme packs and optional Nest and Pi-hole widgets. Plain ES5, made for webOS 3."
+        "en": "A Home screen with a large clock, weather, apps, inputs and background themes. The optional Nest and Pi-hole widgets require a separate Raspberry Pi helper and a custom launcher build. See docs/HELPER.md and docs/INSTALL.md under Source."
       },
       "previewUrl": "https://raw.githubusercontent.com/dotnetdork/BespokeUI/v0.1.0/docs/preview.png",
       "size": 4282775
