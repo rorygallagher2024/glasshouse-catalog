@@ -280,16 +280,16 @@
       "kind": "launcher",
       "id": "frost-home",
       "repo": "udondondong/frost-home",
-      "tag": "v1.0.0",
-      "downloadUrl": "https://github.com/udondondong/frost-home/releases/download/v1.0.0/frost-home-v1.0.0.zip",
-      "sha256": "68b2cc028ed49686a2ae418d87a0609fda6810b3689158e4523d368890ec6b48",
+      "tag": "v1.0.2",
+      "downloadUrl": "https://github.com/udondondong/frost-home/releases/download/v1.0.2/frost-home-v1.0.2.zip",
+      "sha256": "31dba367463afb6561849ffc6a93bcce72b6bb84cca4a2927cf7797cacedf1d0",
       "author": "udondondong",
       "license": "MIT",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "name": { "en": "Frost Home" },
-      "description": { "en": "A translucent clock, monochrome app icons and input rows over your Glasshouse wallpaper. The selected tile grows and brightens without live blur. Supports optional Home Assistant readings." },
-      "previewUrl": "https://raw.githubusercontent.com/udondondong/frost-home/v1.0.0/preview.png",
-      "size": 107530
+      "description": { "en": "A translucent clock, monochrome app icons and input rows over your Glasshouse wallpaper. Seven icons fit at rest. Apps and Inputs fade at the edges as you scroll. Supports optional Home Assistant readings." },
+      "previewUrl": "https://raw.githubusercontent.com/udondondong/frost-home/v1.0.2/preview.png",
+      "size": 107814
     }
   ]
 }
