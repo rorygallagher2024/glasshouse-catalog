@@ -110,7 +110,9 @@
     var rowNode = document.createElement('div');
     rowNode.className = 'entry';
     rowNode.style.display = 'none';
-    rowNode.innerHTML = '<i>›</i><span></span><strong dir="auto"></strong>';
+    rowNode.appendChild(document.createElement('i')).textContent = '›';
+    rowNode.appendChild(document.createElement('span'));
+    rowNode.appendChild(document.createElement('strong')).dir = 'auto';
     list.appendChild(rowNode);
     entries.push(rowNode);
   }
