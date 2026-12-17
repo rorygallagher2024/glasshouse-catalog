@@ -295,6 +295,21 @@
       "description": { "en": "A translucent clock, monochrome app icons and input rows over your Glasshouse wallpaper. Seven icons fit at rest. Apps and Inputs fade at the edges as you scroll. Supports optional Home Assistant readings." },
       "previewUrl": "https://raw.githubusercontent.com/udondondong/frost-home/v1.0.4/preview.png",
       "size": 108425
+    },
+    {
+      "kind": "launcher",
+      "id": "abyss",
+      "repo": "razas-mvp/glasshouse-abyss",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/razas-mvp/glasshouse-abyss/releases/download/v1.0.0/abyss-1.0.0.zip",
+      "sha256": "212da6ad203f4ff06fdacc1985316a5b74052d254ce8af91dcc00d8360476dc6",
+      "author": "razas-mvp",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": { "en": "Abyss" },
+      "description": { "en": "Apps and inputs as bubbles in the deep sea. The water follows the clock: near the sunlit surface at noon, down into the midnight zone at midnight, with glowing jellyfish, the weather overhead and moonlight at night." },
+      "previewUrl": "https://raw.githubusercontent.com/razas-mvp/glasshouse-abyss/v1.0.0/preview.png",
+      "size": 1859122
     }
   ]
 }
