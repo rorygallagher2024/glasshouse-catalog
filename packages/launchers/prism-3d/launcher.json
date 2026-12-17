@@ -1,10 +1,14 @@
 {
   "manifest": 1,
-  "version": "1.6.0",
+  "version": "1.7.0",
   "author": "Glasshouse",
   "license": "MIT",
   "main": "index.html",
   "wallpaper": "spectrum.jpg",
+  "settings": [
+    {"key": "showLiveTv", "type": "toggle", "label": {"en": "Live TV", "ar": "البث المباشر", "cs": "Živé vysílání", "de": "Live-TV", "es": "TV en directo", "fi": "Live TV", "fr": "TV en direct", "hu": "Élő TV", "it": "TV in diretta", "lt": "Tiesioginė TV", "pl": "Telewizja na żywo", "pt-br": "TV ao vivo", "pt": "TV em direto", "ru": "Телетрансляция", "sr": "TV uživo", "sv": "Live-TV", "tr": "Canlı TV", "vi": "TV trực tiếp"}, "default": true},
+    {"key": "showIptv", "type": "toggle", "label": "IPTV", "default": true}
+  ],
   "name": {
     "en": "Prism 3D"
   },

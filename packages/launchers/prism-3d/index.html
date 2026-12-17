@@ -1100,12 +1100,15 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     focusTo(Math.min(focusedIndex, Math.max(0, currentList().length - 1)), true);
   }
 
-  var channelRequest = 0;
-  function loadChannels() {
+  var channelRequest = 0, rowRequest = {};
+
+  // A late reply must not restore a hidden row or cancel the other row's refresh.
+  function loadChannels(settingsOnly) {
     var request = ++channelRequest;
     function received(row, tab) {
+      rowRequest[row] = request;
       return function (err, channels) {
-        if (request !== channelRequest || err || !channels) return;
+        if (request !== rowRequest[row] || err || !channels) return;
         var index = activeRow === row ? focusedIndex : rowIndex[row];
         var previous = rows[row][index];
         var next = [];
@@ -1132,8 +1135,21 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
         } else tab.style.display = next.length ? '' : 'none';
       };
     }
-    if (typeof Glasshouse.channels === 'function') Glasshouse.channels(received('tv', tabTvEl));
-    if (Glasshouse.iptv && Glasshouse.iptv.channels) Glasshouse.iptv.channels(received('iptv', tabIptvEl));
+    function apply(err, settings) {
+      if (request !== channelRequest) return;
+      if (err || !settings) settings = {};
+      if (settings.showLiveTv === false) received('tv', tabTvEl)(null, []);
+      else if ((!settingsOnly || !rows.tv.length) && Glasshouse.channels) {
+        Glasshouse.channels(received('tv', tabTvEl));
+      }
+      if (settings.showIptv === false) received('iptv', tabIptvEl)(null, []);
+      else if ((!settingsOnly || !rows.iptv.length) && Glasshouse.iptv && Glasshouse.iptv.channels) {
+        Glasshouse.iptv.channels(received('iptv', tabIptvEl));
+      }
+    }
+    var storage = Glasshouse.storage;
+    if (storage && storage.onChange && storage.all) storage.all(apply);
+    else apply(null, {});
   }
 
   function loadHa() {
@@ -1578,6 +1594,9 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
   if (window.Glasshouse) {
     if (typeof Glasshouse.onHome === 'function') {
       Glasshouse.onHome(function () { dismiss(); activeRow = 'apps'; rowIndex.apps = 0; rebuildDots(); focusTo(0, false); syncHaPolling(); });
+    }
+    if (Glasshouse.storage && Glasshouse.storage.onChange) {
+      Glasshouse.storage.onChange(function () { loadChannels(true); });
     }
     if (typeof Glasshouse.onChanged === 'function') {
       Glasshouse.onChanged(load);

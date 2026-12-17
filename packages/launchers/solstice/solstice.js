@@ -44,6 +44,10 @@
   }
   // Rasterise the first inputs and channel numbers one card at a time.
   // Doing a whole row on the first wheel event stalls older TVs.
+  function warmCards() {
+    nextCard = 0;
+    if (!warmFrame) warmFrame = requestAnimationFrame(warm);
+  }
   function warm() {
     warmFrame = 0;
     if (paused() || !current || current !== groups[0]) return;
@@ -372,6 +376,48 @@
       if (token === generation && !err && !paused()) replace(groups[4], entities || []);
     });
   }
+  var channelRequest = 0;
+  // A late reply must not restore a hidden row or cancel the other row's refresh.
+  function loadChannels(settingsOnly) {
+    var request = ++channelRequest;
+    function apply(err, settings) {
+      if (request !== channelRequest || paused()) return;
+      if (err || !settings) settings = {};
+      var tv = groups[2], iptv = groups[3];
+      if (settings.showLiveTv === false) {
+        tv.request = request;
+        replace(tv, []);
+        warmCards();
+      } else if (!settingsOnly || !tv.items.length) {
+        tv.request = request;
+        kit.channels(function (error, list) {
+          if (request !== tv.request || paused()) return;
+          if (!error) replace(tv, list || []);
+          warmCards();
+        });
+      }
+      if (settings.showIptv === false) {
+        iptv.request = request;
+        replace(iptv, []);
+      } else if ((!settingsOnly || !iptv.items.length) && kit.iptv && kit.iptv.channels) {
+        iptv.request = request;
+        kit.iptv.channels(function (error, channels) {
+          if (request !== iptv.request || paused() || error || !channels) return;
+          var items = [];
+          if (channels.length && kit.iptv.guide) {
+            items.push({ id: null, guide: true, title: 'IPTV Guide', number: 'EPG' });
+          }
+          for (var i = 0; i < channels.length; i++) {
+            var ch = channels[i];
+            if (ch.playable !== false) items.push({ id: ch.id, title: ch.title, number: ch.number });
+          }
+          replace(iptv, items);
+        });
+      }
+    }
+    if (kit.storage && kit.storage.onChange && kit.storage.all) kit.storage.all(apply);
+    else apply(null, {});
+  }
   function load() {
     if (paused()) { dirty = true; return; }
     dirty = false;
@@ -387,26 +433,7 @@
       replace(groups[0], apps.filter(function (a) { return !a.folder; })
         .concat(apps.filter(function (a) { return a.folder; })));
       replace(groups[1], data.inputs || []);
-      kit.channels(function (error, list) {
-        if (token !== generation || paused()) return;
-        if (!error) replace(groups[2], list || []);
-        nextCard = 0;
-        if (!warmFrame) warmFrame = requestAnimationFrame(warm);
-      });
-      if (kit.iptv && kit.iptv.channels) {
-        kit.iptv.channels(function (error, channels) {
-          if (token !== generation || paused() || error || !channels) return;
-          var items = [];
-          if (channels.length && kit.iptv.guide) {
-            items.push({ id: null, guide: true, title: 'IPTV Guide', number: 'EPG' });
-          }
-          for (var i = 0; i < channels.length; i++) {
-            var ch = channels[i];
-            if (ch.playable !== false) items.push({ id: ch.id, title: ch.title, number: ch.number });
-          }
-          replace(groups[3], items);
-        });
-      }
+      loadChannels(false);
       refreshHome(token);
     });
   }
@@ -513,6 +540,9 @@
     }
     open();
   };
+  if (kit.storage && kit.storage.onChange) {
+    kit.storage.onChange(function () { loadChannels(true); });
+  }
   kit.onChanged(load);
   kit.onHome(home);
   kit.onCovered(function (covered) { hidden = covered; visibility(); });

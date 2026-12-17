@@ -24,6 +24,8 @@ See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/developm
 - Package your web app as a `.zip` (with `index.html` at root or inside one wrapper directory; max 5,000 files, 50 MB download / 100 MB unpacked) or an `.ipk` containing a web app.
 - Pure HTML/JS/CSS only; avoid native services or binaries.
 
+Under **Home → Home customisation → Launcher settings**, switch **Live TV** and **IPTV** on or off independently in Prism 3D, Solstice and Meridian. Meridian also lets you hide the **Glasshouse logo** while keeping the date, weather and clock. Each launcher remembers its own choices. All switches start on.
+
 Prism 3D, Solstice and Meridian show **IPTV** beside **Live TV** when Glasshouse provides an IPTV lineup. Open **IPTV Guide** or select a playable channel in lineup order. Glasshouse handles playback and asks for the PIN on locked channels. Older Glasshouse versions skip the tab.
 
 <details>
@@ -32,6 +34,7 @@ Prism 3D, Solstice and Meridian show **IPTV** beside **Live TV** when Glasshouse
 ![Meridian showing the IPTV guide and channel list](docs/meridian-iptv.jpg)
 ![Prism 3D with an IPTV channel selected](docs/prism-3d-iptv.jpg)
 ![Solstice with an IPTV channel selected](docs/solstice-iptv.jpg)
+![Meridian with the Glasshouse logo and Live TV hidden, leaving IPTV available](docs/meridian-settings.jpg)
 
 </details>
 

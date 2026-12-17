@@ -1,10 +1,15 @@
 {
   "manifest": 1,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Glasshouse",
   "license": "MIT",
   "accent": "#ffffff",
   "main": "index.html",
+  "settings": [
+    {"key": "showLogo", "type": "toggle", "label": {"en": "Glasshouse logo", "ar": "شعار Glasshouse", "cs": "Logo Glasshouse", "de": "Glasshouse-Logo", "es": "Logotipo de Glasshouse", "fi": "Glasshouse-logo", "fr": "Logo Glasshouse", "hu": "Glasshouse-logó", "it": "Logo Glasshouse", "lt": "„Glasshouse“ logotipas", "pl": "Logo Glasshouse", "pt-br": "Logotipo do Glasshouse", "pt": "Logótipo do Glasshouse", "ru": "Логотип Glasshouse", "sr": "Glasshouse logotip", "sv": "Glasshouse-logotyp", "tr": "Glasshouse logosu", "vi": "Logo Glasshouse"}, "default": true},
+    {"key": "showLiveTv", "type": "toggle", "label": {"en": "Live TV", "ar": "البث المباشر", "cs": "Živé vysílání", "de": "Live-TV", "es": "TV en directo", "fi": "Live TV", "fr": "TV en direct", "hu": "Élő TV", "it": "TV in diretta", "lt": "Tiesioginė TV", "pl": "Telewizja na żywo", "pt-br": "TV ao vivo", "pt": "TV em direto", "ru": "Телетрансляция", "sr": "TV uživo", "sv": "Live-TV", "tr": "Canlı TV", "vi": "TV trực tiếp"}, "default": true},
+    {"key": "showIptv", "type": "toggle", "label": "IPTV", "default": true}
+  ],
   "name": { "en": "Meridian" },
   "description": {
     "en": "Travel across Earth at night as you scroll through apps, inputs, live TV, IPTV and Home Assistant. A rotating WebGL globe with NASA city lights and a still view on older TVs."

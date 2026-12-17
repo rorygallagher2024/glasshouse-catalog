@@ -1,10 +1,14 @@
 {
   "manifest": 1,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "Glasshouse",
   "license": "MIT",
   "main": "index.html",
   "wallpaper": "dusk.jpg",
+  "settings": [
+    {"key": "showLiveTv", "type": "toggle", "label": {"en": "Live TV", "ar": "البث المباشر", "cs": "Živé vysílání", "de": "Live-TV", "es": "TV en directo", "fi": "Live TV", "fr": "TV en direct", "hu": "Élő TV", "it": "TV in diretta", "lt": "Tiesioginė TV", "pl": "Telewizja na żywo", "pt-br": "TV ao vivo", "pt": "TV em direto", "ru": "Телетрансляция", "sr": "TV uživo", "sv": "Live-TV", "tr": "Canlı TV", "vi": "TV trực tiếp"}, "default": true},
+    {"key": "showIptv", "type": "toggle", "label": "IPTV", "default": true}
+  ],
   "name": { "en": "Solstice" },
   "description": {
     "en": "A ringed planet sets over an alpine lake. Glide through apps, inputs, live TV, IPTV and Home Assistant with the arrows, pointer or Magic Remote wheel. WebGL 1 with a canvas fallback. Drawing stops at rest."
