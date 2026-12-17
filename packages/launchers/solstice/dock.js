@@ -136,7 +136,7 @@ function Dock(canvas, invalidate) {
       pen.closePath(); pen.stroke();
       pen.fillStyle = '#ffcfaf'; pen.fillRect(91, 87, 74, 7);
       label(item.port ? 'HDMI ' + item.port : item.title.slice(0, 10), 175, 38, '#fffaf3');
-    } else if (item.kind === 'channel') {
+    } else if (item.kind === 'channel' || item.kind === 'iptv') {
       label(item.number || 'TV', 102, 72, '#ffd3b2');
       label(item.title.slice(0, 11), 175, 32, 'white');
     } else if (item.kind === 'ha') {

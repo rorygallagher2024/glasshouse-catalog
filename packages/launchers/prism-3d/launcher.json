@@ -1,6 +1,6 @@
 {
   "manifest": 1,
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": "Glasshouse",
   "license": "MIT",
   "main": "index.html",
@@ -9,6 +9,6 @@
     "en": "Prism 3D"
   },
   "description": {
-    "en": "A curved WebGL gallery with iridescent glass tiles, floor reflections and a sweep of coloured light. Browse apps, inputs and live TV channels or adjust Home Assistant devices. Drawing stops at rest and while covered. Requires WebGL 1."
+    "en": "A curved WebGL gallery with iridescent glass tiles, floor reflections and a sweep of coloured light. Browse apps, inputs, live TV and IPTV channels or adjust Home Assistant devices. Drawing stops at rest and while covered. Requires WebGL 1."
   }
 }

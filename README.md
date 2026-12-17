@@ -24,6 +24,17 @@ See [Writing a launcher](https://rorygallagher2024.github.io/glasshouse/developm
 - Package your web app as a `.zip` (with `index.html` at root or inside one wrapper directory; max 5,000 files, 50 MB download / 100 MB unpacked) or an `.ipk` containing a web app.
 - Pure HTML/JS/CSS only; avoid native services or binaries.
 
+Prism 3D, Solstice and Meridian show **IPTV** beside **Live TV** when Glasshouse provides an IPTV lineup. Open **IPTV Guide** or select a playable channel in lineup order. Glasshouse handles playback and asks for the PIN on locked channels. Older Glasshouse versions skip the tab.
+
+<details>
+<summary>IPTV in the three launchers</summary>
+
+![Meridian showing the IPTV guide and channel list](docs/meridian-iptv.jpg)
+![Prism 3D with an IPTV channel selected](docs/prism-3d-iptv.jpg)
+![Solstice with an IPTV channel selected](docs/solstice-iptv.jpg)
+
+</details>
+
 Prism 3D and Solstice support **Launcher wallpaper** under **Home → Home customisation** on versions of Glasshouse with that setting. Choose a picture or solid colour for each launcher. **Restore original** brings back its bundled artwork.
 
 ![Solstice with Prism 3D’s wallpaper on an LG OLED65B8SLC](docs/solstice-wallpaper.jpg)

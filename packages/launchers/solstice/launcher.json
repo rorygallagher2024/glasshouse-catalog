@@ -1,12 +1,12 @@
 {
   "manifest": 1,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "Glasshouse",
   "license": "MIT",
   "main": "index.html",
   "wallpaper": "dusk.jpg",
   "name": { "en": "Solstice" },
   "description": {
-    "en": "A ringed planet sets over an alpine lake. Glide through apps, inputs, channels and Home Assistant with the arrows, pointer or Magic Remote wheel. WebGL 1 with a canvas fallback. Drawing stops at rest."
+    "en": "A ringed planet sets over an alpine lake. Glide through apps, inputs, live TV, IPTV and Home Assistant with the arrows, pointer or Magic Remote wheel. WebGL 1 with a canvas fallback. Drawing stops at rest."
   }
 }

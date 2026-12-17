@@ -73,6 +73,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
       <div id="tab-apps" class="tab on"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Apps</div>
       <div id="tab-inputs" class="tab"><svg viewBox="0 0 24 24"><path d="M10 4h11v16H10 M2 12h13 M10 7l5 5-5 5"/></svg>Inputs</div>
       <div id="tab-tv" class="tab" style="display:none"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Live TV</div>
+      <div id="tab-iptv" class="tab" style="display:none"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8l6 4-6 4z"/></svg>IPTV</div>
       <div id="tab-ha" class="tab" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></svg>Home</div>
     </div>
     <div id="clock-box">
@@ -112,6 +113,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
   var dotsEl = document.getElementById('dots');
   var errEl = document.getElementById('error');
   var tabAppsEl = document.getElementById('tab-apps');
+  var tabIptvEl = document.getElementById('tab-iptv');
   var tabTvEl = document.getElementById('tab-tv');
   var tabInputsEl = document.getElementById('tab-inputs');
   var tabHaEl = document.getElementById('tab-ha');
@@ -748,8 +750,8 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
   }
 
   // --- State ---
-  var rows = { apps: [], inputs: [], tv: [], ha: [] };
-  var rowIndex = { apps: 0, inputs: 0, tv: 0, ha: 0 };
+  var rows = { apps: [], inputs: [], tv: [], iptv: [], ha: [] };
+  var rowIndex = { apps: 0, inputs: 0, tv: 0, iptv: 0, ha: 0 };
   var activeRow = 'apps';
   var weatherText = '';
   var haTimer = null;
@@ -781,6 +783,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     if (rows.apps.length) out.push('apps');
     if (rows.inputs.length) out.push('inputs');
     if (rows.tv.length) out.push('tv');
+    if (rows.iptv.length) out.push('iptv');
     if (rows.ha.length) out.push('ha');
     return out;
   }
@@ -792,6 +795,8 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     tabInputsEl.style.display = rows.inputs.length ? '' : 'none';
     tabTvEl.className = activeRow === 'tv' ? 'tab on' : 'tab';
     tabTvEl.style.display = rows.tv.length ? '' : 'none';
+    tabIptvEl.className = activeRow === 'iptv' ? 'tab on' : 'tab';
+    tabIptvEl.style.display = rows.iptv.length ? '' : 'none';
     tabHaEl.className = activeRow === 'ha' ? 'tab on' : 'tab';
     tabHaEl.style.display = rows.ha.length ? '' : 'none';
     var list = currentList();
@@ -806,7 +811,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
       if (dimmer(it.entity)) parts.push('Hold OK to adjust');
       subEl.textContent = parts.join(' \u00b7 ');
     } else if (it && it.kind === 'channel') {
-      subEl.textContent = (it.radio ? 'Radio' : 'TV') + (it.number ? ' ' + it.number : '');
+      subEl.textContent = it.guide ? 'IPTV' : (it.radio ? 'Radio' : activeRow === 'iptv' ? 'IPTV' : 'TV') + (it.number ? ' ' + it.number : '');
     } else if (it && it.kind === 'input') {
       var port = inputHdmiPort(it);
       var showPort = port > 0 && !/hdmi/i.test(it.title || '');
@@ -1001,7 +1006,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
     for (var k = 0; k < count; k++) {
       var e = drawOrder[k];
       var item = list[e.idx];
-      if (activeRow === 'tv') prepareChannel(e.idx, item);
+      if (activeRow === 'tv' || activeRow === 'iptv') prepareChannel(e.idx, item);
       if (!item || !item.tex) continue;
 
       var r = e.rel;
@@ -1097,30 +1102,38 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
 
   var channelRequest = 0;
   function loadChannels() {
-    if (typeof Glasshouse.channels !== 'function') return;
     var request = ++channelRequest;
-    Glasshouse.channels(function (err, channels) {
-      if (request !== channelRequest || err || !channels) return;
-      var index = activeRow === 'tv' ? focusedIndex : rowIndex.tv;
-      var previous = rows.tv[index];
-      var next = [];
-      for (var i = 0; i < channels.length; i++) {
-        var ch = channels[i];
-        if (previous && ch.id === previous.id) index = i;
-        next.push({ kind: 'channel', id: ch.id, title: ch.title || String(ch.number || 'TV'),
-          number: String(ch.number || ''), radio: ch.radio, open: opener('channel', ch.id) });
-      }
-      rows.tv = next;
-      rowIndex.tv = Math.max(0, Math.min(index, next.length - 1));
-      if (activeRow === 'tv' || !currentList().length) {
-        if (!currentList().length) activeRow = availableRows()[0] || 'apps';
-        rebuildDots();
-        focusTo(rowIndex[activeRow], true);
-        syncHaPolling();
-      } else {
-        tabTvEl.style.display = next.length ? '' : 'none';
-      }
-    });
+    function received(row, tab) {
+      return function (err, channels) {
+        if (request !== channelRequest || err || !channels) return;
+        var index = activeRow === row ? focusedIndex : rowIndex[row];
+        var previous = rows[row][index];
+        var next = [];
+        if (row === 'iptv' && channels.length && Glasshouse.iptv.guide) {
+          next.push({ kind: 'channel', guide: true, id: null, title: 'IPTV Guide', number: 'EPG',
+            open: function () {
+              Glasshouse.iptv.guide(function (error) { errEl.textContent = error ? error.message : ''; });
+            } });
+        }
+        for (var i = 0; i < channels.length; i++) {
+          var ch = channels[i];
+          if (ch.playable === false) continue;
+          if (previous && ch.id === previous.id) index = next.length;
+          next.push({ kind: 'channel', id: ch.id, title: ch.title || String(ch.number || 'TV'),
+            number: String(ch.number || ''), radio: ch.radio, open: opener(row === 'iptv' ? 'iptv' : 'channel', ch.id) });
+        }
+        rows[row] = next;
+        rowIndex[row] = Math.max(0, Math.min(index, next.length - 1));
+        if (activeRow === row || !currentList().length) {
+          if (!currentList().length) activeRow = availableRows()[0] || 'apps';
+          rebuildDots();
+          focusTo(rowIndex[activeRow], true);
+          syncHaPolling();
+        } else tab.style.display = next.length ? '' : 'none';
+      };
+    }
+    if (typeof Glasshouse.channels === 'function') Glasshouse.channels(received('tv', tabTvEl));
+    if (Glasshouse.iptv && Glasshouse.iptv.channels) Glasshouse.iptv.channels(received('iptv', tabIptvEl));
   }
 
   function loadHa() {
@@ -1495,6 +1508,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
   window.addEventListener('blur', cancelPress);
   tabAppsEl.onclick = function () { switchRow('apps'); };
   tabInputsEl.onclick = function () { switchRow('inputs'); };
+  tabIptvEl.onclick = function () { switchRow('iptv'); };
   tabTvEl.onclick = function () { switchRow('tv'); };
   tabHaEl.onclick = function () { switchRow('ha'); };
 
@@ -1590,7 +1604,7 @@ body{background:#050914 url(spectrum.jpg) center center/cover no-repeat}
       for (var c = 0; c < channelSlots.length; c++) {
         if (channelSlots[c]) paintCardTexture(channelSlots[c], null);
       }
-      if (activeRow === 'tv') wake();
+      if (activeRow === 'tv' || activeRow === 'iptv') wake();
       var keys = ['apps', 'inputs', 'ha'];
       for (var r = 0; r < keys.length; r++) {
         var list = rows[keys[r]];

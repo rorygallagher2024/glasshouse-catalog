@@ -1,12 +1,12 @@
 {
   "manifest": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Glasshouse",
   "license": "MIT",
   "accent": "#ffffff",
   "main": "index.html",
   "name": { "en": "Meridian" },
   "description": {
-    "en": "Travel across Earth at night as you scroll through apps, inputs, live TV and Home Assistant. A rotating WebGL globe with NASA city lights and a still view on older TVs."
+    "en": "Travel across Earth at night as you scroll through apps, inputs, live TV, IPTV and Home Assistant. A rotating WebGL globe with NASA city lights and a still view on older TVs."
   }
 }

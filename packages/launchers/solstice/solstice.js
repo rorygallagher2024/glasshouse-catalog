@@ -6,6 +6,7 @@
     { kind: 'app' },
     { kind: 'input' },
     { kind: 'channel' },
+    { kind: 'iptv' },
     { kind: 'ha' }
   ];
   var current = null, hidden = kit.isCovered(), pending = 0, last = 0;
@@ -311,10 +312,12 @@
       return act(item.id, [{ action: 'toggle' }]);
     }
     opening = true;
-    kit.open(item.kind, item.id, function (error) {
+    function opened(error) {
       opening = false;
       if (error) message(error.message || 'Could not open ' + item.title);
-    });
+    }
+    if (item.guide) kit.iptv.guide(opened);
+    else kit.open(item.kind, item.id, opened);
   }
 
   function makeGroup(row, index) {
@@ -344,7 +347,7 @@
     }
     if (items.length && items.length === row.items.length &&
         items.every(function (entry, i) { return entry === row.items[i]; })) return;
-    if (row === groups[3] && (!items[index] || !previous || previous.id !== items[index].id ||
+    if (row === groups[4] && (!items[index] || !previous || previous.id !== items[index].id ||
         previous.readOnly !== items[index].readOnly)) closeCard();
     row.items = items;
     row.index = index;
@@ -366,7 +369,7 @@
   function refreshHome(token) {
     if (!kit.ha || paused()) return;
     kit.ha.entities(function (err, entities) {
-      if (token === generation && !err && !paused()) replace(groups[3], entities || []);
+      if (token === generation && !err && !paused()) replace(groups[4], entities || []);
     });
   }
   function load() {
@@ -390,6 +393,20 @@
         nextCard = 0;
         if (!warmFrame) warmFrame = requestAnimationFrame(warm);
       });
+      if (kit.iptv && kit.iptv.channels) {
+        kit.iptv.channels(function (error, channels) {
+          if (token !== generation || paused() || error || !channels) return;
+          var items = [];
+          if (channels.length && kit.iptv.guide) {
+            items.push({ id: null, guide: true, title: 'IPTV Guide', number: 'EPG' });
+          }
+          for (var i = 0; i < channels.length; i++) {
+            var ch = channels[i];
+            if (ch.playable !== false) items.push({ id: ch.id, title: ch.title, number: ch.number });
+          }
+          replace(groups[3], items);
+        });
+      }
       refreshHome(token);
     });
   }
@@ -401,7 +418,7 @@
   }
   function refresh() {
     if (dirty) load();
-    else if (current === groups[3]) refreshHome(generation);
+    else if (current === groups[4]) refreshHome(generation);
     if (kit.weather) kit.weather(function (err, weather) {
       if (!err && !paused()) el('#weather').textContent = weather && weather.temp != null ?
         Math.round(weather.temp) + '°' : '';
