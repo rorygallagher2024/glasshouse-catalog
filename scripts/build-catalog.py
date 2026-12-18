@@ -321,6 +321,8 @@ def main() -> None:
                 entry['previewUrl'] = raw['previewUrl']
             if isinstance(raw.get('requires'), dict):
                 entry['requires'] = raw['requires']
+            if kind == 'addon' and isinstance(raw.get('permissions'), list) and raw['permissions']:
+                entry['permissions'] = sorted(set(raw['permissions']))
         catalog_items.append(entry)
 
     revoked_items: list[dict] = []

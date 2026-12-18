@@ -134,6 +134,17 @@ class EntryFields(unittest.TestCase):
         errors, _ = addon_rules.check_entry(good_entry(downloadUrl='https://example.com/glance.zip'))
         self.assertTrue(any('.ipk' in x for x in errors))
 
+    def test_permissions(self):
+        newer = {'glasshouse': '0.182.0', 'api': 1}
+        self.assertEqual(addon_rules.check_entry(good_entry(permissions=['screen'], requires=newer)), ([], []))
+        errors, _ = addon_rules.check_entry(good_entry(permissions=['screen'], requires={'glasshouse': '0.181.0'}))
+        self.assertTrue(any('0.182.0' in e for e in errors), errors)
+        errors, _ = addon_rules.check_entry(good_entry(permissions=['screen'], requires={'api': 1}))
+        self.assertTrue(any('0.182.0' in e for e in errors), errors)
+        errors, _ = addon_rules.check_entry(good_entry(permissions=['files'], requires=newer))
+        self.assertTrue(any("'files' is not one Glasshouse knows" in e for e in errors), errors)
+        self.assertEqual(addon_rules.check_entry(good_entry(permissions=[])), ([], []))
+
     def test_requires(self):
         bad = [
             {'api': 2}, {'api': 0}, {'api': True}, {'api': '1'}, {'api': 1.5},
@@ -221,6 +232,22 @@ class Package(unittest.TestCase):
         errors, warnings = addon_rules.cross_check(good_entry(version='1.0.1'), res)
         self.assertEqual(errors, [])
         self.assertTrue(any('differs' in w for w in warnings))
+
+
+    def test_permissions(self):
+        res = addon_rules.inspect_ipk(make_ipk(addon_json={'api': 1, 'permissions': ['screen']}), 'glance')
+        self.assertEqual(res['errors'], [])
+        self.assertIn('addon.json: permissions screen', res['notes'])
+        self.assertError(make_ipk(addon_json={'api': 1, 'permissions': ['microphone']}), "permission 'microphone' is not one Glasshouse knows")
+        self.assertError(make_ipk(addon_json={'api': 1, 'permissions': 'screen'}), '"permissions" must be a list')
+        # The entry lists the same as the package.
+        newer = {'glasshouse': '0.182.0', 'api': 1}
+        self.assertEqual(addon_rules.cross_check(good_entry(permissions=['screen'], requires=newer), res), ([], []))
+        errors, _ = addon_rules.cross_check(good_entry(), res)
+        self.assertTrue(any('list the same ones' in e for e in errors), errors)
+        plain = addon_rules.inspect_ipk(make_ipk(), 'glance')
+        errors, _ = addon_rules.cross_check(good_entry(permissions=['screen'], requires=newer), plain)
+        self.assertTrue(any('list the same ones' in e for e in errors), errors)
 
 
 @contextlib.contextmanager
@@ -316,6 +343,11 @@ class BuildCatalog(unittest.TestCase):
         self.assertEqual(item['sourceUrl'], good_entry()['sourceUrl'])
         self.assertEqual(item['requires'], {'glasshouse': '0.182.0', 'api': 1, 'webos': 4})
         self.assertEqual(cat['revoked'], [{'kind': 'addon', 'id': 'old-one', 'reason': 'Sent data elsewhere.'}])
+
+    def test_addon_permissions_listed(self):
+        entry = good_entry(permissions=['screen', 'screen'], requires={'glasshouse': '0.182.0', 'api': 1})
+        self.assertEqual(self.build([entry])['items'][0]['permissions'], ['screen'])
+        self.assertNotIn('permissions', self.build([good_entry()])['items'][0])
 
     def test_addon_rules_fail_the_build(self):
         no_src = good_entry()

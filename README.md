@@ -147,6 +147,12 @@ also needs `sourceUrl`:
 }
 ```
 
+An add-on that declares `permissions` in its `addon.json` lists the same ones
+in its entry, such as `"permissions": ["screen"]`, so the card shows them
+before installing. It also needs `"glasshouse": "0.182.0"` or later in
+`requires`, the first version that asks the owner to agree. The checks
+compare the entry with the package.
+
 ## Launchers kept in this repository
 
 [Meridian](packages/launchers/meridian), [Prism 3D](packages/launchers/prism-3d)

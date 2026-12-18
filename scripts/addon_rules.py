@@ -26,6 +26,11 @@ MAX_JSON_BYTES = 256 * 1024
 ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,31}$')
 VERSION_RE = re.compile(r'^[0-9]+(\.[0-9]+)*$')
 REQUIRES_KEYS = ('glasshouse', 'api', 'webos')
+# What an add-on can ask for beyond the open API, as Glasshouse knows them
+# (PERMISSIONS in server/lib/addons.js), and the first Glasshouse that shows
+# them to the owner and asks before installing.
+PERMISSIONS = ('screen',)
+PERMISSIONS_SINCE = '0.182.0'
 IPK_MEMBERS = ('debian-binary', 'control.tar.gz', 'data.tar.gz')
 
 
@@ -74,6 +79,23 @@ def check_requires(req: object) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def _ver(text: str) -> tuple[int, ...]:
+    return tuple(int(p) for p in text.strip().split('.'))
+
+
+def check_permissions(perms: object, where: str) -> list[str]:
+    """Errors for a permissions list, in the entry or in addon.json."""
+    if perms is None:
+        return []
+    if not isinstance(perms, list):
+        return [f'{where} "permissions" must be a list']
+    errors = []
+    for p in perms:
+        if p not in PERMISSIONS:
+            errors.append(f'{where} permission {p!r} is not one Glasshouse knows ({", ".join(PERMISSIONS)})')
+    return errors
+
+
 def check_entry(raw: dict, allow_http_localhost: bool = False) -> tuple[list[str], list[str]]:
     """Errors and warnings for the registry fields of an add-on entry.
 
@@ -96,6 +118,14 @@ def check_entry(raw: dict, allow_http_localhost: bool = False) -> tuple[list[str
     r_err, r_warn = check_requires(raw.get('requires'))
     errors.extend(r_err)
     warnings.extend(r_warn)
+    perms = raw.get('permissions')
+    errors.extend(check_permissions(perms, 'the entry\'s'))
+    if isinstance(perms, list) and perms:
+        req = raw.get('requires') if isinstance(raw.get('requires'), dict) else {}
+        gv = req.get('glasshouse')
+        if not isinstance(gv, str) or not VERSION_RE.match(gv.strip()) or _ver(gv) < _ver(PERMISSIONS_SINCE):
+            errors.append(f'an add-on with permissions needs "requires": {{ "glasshouse": "{PERMISSIONS_SINCE}" }} or later, '
+                          'the first Glasshouse that asks the owner before installing it')
     return errors, warnings
 
 
@@ -269,7 +299,12 @@ def inspect_ipk(raw: bytes, item_id: str) -> dict:
             elif api > API_LEVEL:
                 errors.append(f'addon.json asks for add-on API level {api}; Glasshouse serves level {API_LEVEL} at most')
             else:
+                p_err = check_permissions(m.get('permissions'), 'addon.json')
+                errors.extend(p_err)
                 result['manifest'] = m
+                perms = m.get('permissions') if isinstance(m.get('permissions'), list) else []
+                if perms and not p_err:
+                    notes.append('addon.json: permissions ' + ', '.join(sorted(set(perms))))
                 settings = m.get('settings') if isinstance(m.get('settings'), list) else []
                 actions = m.get('actions') if isinstance(m.get('actions'), list) else []
                 notes.append(f'addon.json: API level {api}, {len(settings)} setting(s), {len(actions)} action(s)')
@@ -285,6 +320,12 @@ def cross_check(raw: dict, inspected: dict) -> tuple[list[str], list[str]]:
     req = raw.get('requires') if isinstance(raw.get('requires'), dict) else {}
     if m and _is_int(req.get('api')) and req['api'] != m.get('api'):
         errors.append(f'requires.api is {req["api"]} but addon.json says {m.get("api")}: they must match')
+    if m:
+        listed = raw.get('permissions') if isinstance(raw.get('permissions'), list) else []
+        declared = m.get('permissions') if isinstance(m.get('permissions'), list) else []
+        if sorted(set(listed)) != sorted(set(declared)):
+            errors.append(f'the entry lists permissions {sorted(set(listed))} but addon.json declares {sorted(set(declared))}: '
+                          'list the same ones, so the catalog shows what the add-on gets')
     ai = inspected.get('appinfo')
     version = str(raw.get('version', '')).strip()
     if ai and isinstance(ai.get('version'), str) and version and ai['version'].strip() != version:
