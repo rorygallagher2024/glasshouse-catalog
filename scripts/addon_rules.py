@@ -29,7 +29,7 @@ REQUIRES_KEYS = ('glasshouse', 'api', 'webos')
 # What an add-on can ask for beyond the open API, as Glasshouse knows them
 # (PERMISSIONS in server/lib/addons.js), and the first Glasshouse that shows
 # them to the owner and asks before installing.
-PERMISSIONS = ('screen',)
+PERMISSIONS = ('screen', 'screenImage')
 PERMISSIONS_SINCE = '0.182.0'
 IPK_MEMBERS = ('debian-binary', 'control.tar.gz', 'data.tar.gz')
 

@@ -144,6 +144,7 @@ class EntryFields(unittest.TestCase):
         errors, _ = addon_rules.check_entry(good_entry(permissions=['files'], requires=newer))
         self.assertTrue(any("'files' is not one Glasshouse knows" in e for e in errors), errors)
         self.assertEqual(addon_rules.check_entry(good_entry(permissions=[])), ([], []))
+        self.assertEqual(addon_rules.check_entry(good_entry(permissions=['screen', 'screenImage'], requires=newer)), ([], []))
 
     def test_requires(self):
         bad = [
