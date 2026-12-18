@@ -147,7 +147,7 @@ class EntryFields(unittest.TestCase):
 
     def test_requires(self):
         bad = [
-            {'api': 2}, {'api': 0}, {'api': True}, {'api': '1'}, {'api': 1.5},
+            {'api': 3}, {'api': 0}, {'api': True}, {'api': '1'}, {'api': 1.5},
             {'glasshouse': 2}, {'glasshouse': 'latest'},
             {'webos': '4'}, {'webos': 0},
         ]
@@ -212,7 +212,7 @@ class Package(unittest.TestCase):
         for api in ('1', 1.5, True, 0):
             with self.subTest(api=api):
                 self.assertError(make_ipk(addon_json={'api': api}), '"api" must be a whole number')
-        self.assertError(make_ipk(addon_json={'api': 2}), 'API level 2')
+        self.assertError(make_ipk(addon_json={'api': 3}), 'API level 3')
         self.assertError(make_ipk(addon_json={}), '"api" must be a whole number')
 
     def test_links_and_unsafe_paths(self):
@@ -352,7 +352,7 @@ class BuildCatalog(unittest.TestCase):
     def test_addon_rules_fail_the_build(self):
         no_src = good_entry()
         del no_src['sourceUrl']
-        for entry in (no_src, good_entry(requires={'api': 2}), good_entry(id='Bad_Id')):
+        for entry in (no_src, good_entry(requires={'api': 3}), good_entry(id='Bad_Id')):
             with self.subTest(entry=entry.get('id')), self.assertRaises(SystemExit):
                 self.build([entry])
 

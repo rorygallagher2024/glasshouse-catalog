@@ -16,7 +16,7 @@ from pathlib import PurePosixPath
 from urllib.parse import urlparse
 
 # The add-on API level the current Glasshouse serves.
-API_LEVEL = 1
+API_LEVEL = 2
 APP_PREFIX = 'com.tvweb.addon.'
 MAX_IPK_BYTES = 30 * 1024 * 1024
 MAX_FILES = 5000
