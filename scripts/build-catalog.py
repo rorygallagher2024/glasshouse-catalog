@@ -13,6 +13,8 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urlparse
 
+import addon_rules
+
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_PATH = ROOT / 'registry.json'
 SITE_DIR = ROOT / 'site'
@@ -30,6 +32,7 @@ MAX_SAVER_BYTES = 5 * 1024 * 1024
 MAX_LAUNCHER_FILES = 5000
 MAX_LAUNCHER_BYTES = 50 * 1024 * 1024
 FIXED_ZIP_DT = (2026, 1, 1, 0, 0, 0)
+KINDS = ('screensaver', 'launcher', 'nosignal', 'addon')
 
 
 def fail(msg: str) -> None:
@@ -247,13 +250,20 @@ def main() -> None:
             fail('each item must be an object')
         kind = raw.get('kind')
         item_id = raw.get('id')
-        if kind not in ('screensaver', 'launcher', 'nosignal'):
+        if kind not in KINDS:
             fail(f'invalid kind {kind!r}')
         if not isinstance(item_id, str) or not ID_RE.match(item_id):
             fail(f'invalid id {item_id!r}')
         if (kind, item_id) in seen:
             fail(f'duplicate ({kind}, {item_id})')
         seen.add((kind, item_id))
+
+        if kind == 'addon':
+            a_err, a_warn = addon_rules.check_entry(raw)
+            for w in a_warn:
+                print(f'warning: {item_id}: {w}', file=sys.stderr)
+            if a_err:
+                fail(f'{item_id}: ' + '; '.join(a_err))
 
         if 'path' in raw:
             rel_path = str(raw['path'])
@@ -323,7 +333,7 @@ def main() -> None:
         rk = rev.get('kind')
         rid = rev.get('id')
         reason = rev.get('reason')
-        if rk not in ('screensaver', 'launcher', 'nosignal') or not isinstance(rid, str) or not ID_RE.match(rid):
+        if rk not in KINDS or not isinstance(rid, str) or not ID_RE.match(rid):
             fail(f'invalid revoked target ({rk!r}, {rid!r})')
         if not isinstance(reason, str) or not reason.strip():
             fail(f'revoked entry ({rk}, {rid}) requires a non-empty reason')

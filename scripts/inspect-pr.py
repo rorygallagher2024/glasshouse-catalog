@@ -21,6 +21,8 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
 
+import addon_rules
+
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_PATH = ROOT / 'registry.json'
 
@@ -52,6 +54,7 @@ MAX_SAVER_BYTES = 5 * 1024 * 1024
 MAX_LAUNCHER_FILES = 5000
 MAX_LAUNCHER_DOWNLOAD = 50 * 1024 * 1024
 MAX_LAUNCHER_UNPACKED = 100 * 1024 * 1024
+KINDS = ('screensaver', 'launcher', 'nosignal', 'addon')
 
 SINCE = {
     'topPadding': (2, 6), 'bottomPadding': (2, 6),
@@ -609,11 +612,15 @@ def inspect_entry(old_raw: dict | None, raw: dict, allow_http_localhost: bool) -
     sha_status = 'in-repo'
     source_label = ''
 
-    if kind not in ('screensaver', 'launcher', 'nosignal') or not ID_RE.match(item_id):
+    if kind not in KINDS or not ID_RE.match(item_id):
         errors.append(f'invalid kind={kind!r} or id={item_id!r}')
+    if kind == 'addon':
+        a_err, a_warn = addon_rules.check_entry(raw, allow_http_localhost)
+        errors.extend(a_err)
+        warnings.extend(a_warn)
 
     is_qml_pkg = kind in ('screensaver', 'nosignal')
-    if 'path' in raw:
+    if 'path' in raw and kind != 'addon':
         rel_path = str(raw['path'])
         pkg_dir = (ROOT / rel_path).resolve()
         source_label = f'in-repo (`{rel_path}`)'
@@ -667,7 +674,39 @@ def inspect_entry(old_raw: dict | None, raw: dict, allow_http_localhost: bool) -
         if not is_allowed_url(src_url, allow_http_localhost):
             errors.append(f'sourceUrl/repo must be https://: {src_url}')
 
-        if not errors:
+        if not errors and kind == 'addon':
+            tmp_root = Path(tempfile.mkdtemp(prefix='gh-cat-inspect-'))
+            try:
+                archive_path = tmp_root / 'pkg.ipk'
+                actual_sha, dl_bytes = download_file(dl, archive_path, addon_rules.MAX_IPK_BYTES, allow_http_localhost)
+                if actual_sha != expected_sha:
+                    sha_status = 'MISMATCH'
+                    errors.append(f'SHA-256 mismatch: expected `{expected_sha}`, got `{actual_sha}`')
+                else:
+                    sha_status = f'verified ({dl_bytes} B)'
+                    res = addon_rules.inspect_ipk(archive_path.read_bytes(), item_id)
+                    errors.extend(res['errors'])
+                    warnings.extend(res['warnings'])
+                    notes.extend(res['notes'])
+                    file_list = res['files']
+                    c_err, c_warn = addon_rules.cross_check(raw, res)
+                    errors.extend(c_err)
+                    warnings.extend(c_warn)
+                    if res['contents']:
+                        unpack_dir = tmp_root / 'unpacked'
+                        unpack_dir.mkdir()
+                        write_unpacked(list(res['contents'].items()), unpack_dir)
+                        s_err, s_warn, s_notes = scan_capabilities(unpack_dir, kind, file_list)
+                        errors.extend(e for e in s_err if e not in errors)
+                        warnings.extend(s_warn)
+                        notes.extend(s_notes)
+            except Exception as exc:
+                if sha_status == 'in-repo':
+                    sha_status = 'error'
+                errors.append(f'archive inspection failed: {exc}')
+            finally:
+                shutil.rmtree(tmp_root, ignore_errors=True)
+        elif not errors:
             max_dl = MAX_SAVER_BYTES if is_qml_pkg else MAX_LAUNCHER_DOWNLOAD
             max_files = MAX_SAVER_FILES if is_qml_pkg else MAX_LAUNCHER_FILES
             max_unpacked = MAX_SAVER_BYTES if is_qml_pkg else MAX_LAUNCHER_UNPACKED

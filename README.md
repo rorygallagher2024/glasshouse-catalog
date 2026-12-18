@@ -1,6 +1,6 @@
 # Glasshouse Community Catalog
 
-Community screen savers, custom launchers, and No Signal screens for [Glasshouse](https://github.com/rorygallagher2024/glasshouse).
+Community screen savers, custom launchers, No Signal screens, and add-ons for [Glasshouse](https://github.com/rorygallagher2024/glasshouse).
 
 Third-party add-ons in this catalog are created and maintained by their authors, not by Glasshouse. Each listing shows its author, licence, version, and source repository, and every downloadable package is verified by SHA-256 at install time.
 
@@ -88,6 +88,41 @@ See [Writing a No Signal screen](https://rorygallagher2024.github.io/glasshouse/
 - Use `import QtQuick 2.4` (max 200 files, 5 MB total, no symlinks).
 - A preview picture is required, as for screen savers: `preview.png` in an in-repo package's folder, or an `https://` `previewUrl`. Glasshouse shows it on the screen's card on the Inputs tab.
 
+### Add-on requirements
+
+See [Writing an add-on](https://rorygallagher2024.github.io/glasshouse/development/WRITING-ADDONS/) for `addon.json`, the add-on API, and how to try an add-on on a TV with `tvwebctl install-addon`. Add-ons are listed in this catalog only, after a review of their source, and cannot be installed from a link.
+
+- Package the add-on as one `.ipk` (max 30 MB download / 100 MB unpacked) attached to a tagged release. It cannot be kept in this repository, so the entry has no `path`.
+- The `.ipk` holds exactly one web app. The package and the app are both named `com.tvweb.addon.<id>`, where `<id>` is the entry's `id`.
+- The app's `appinfo.json` names an `icon`. webOS installs an app without one but never lists or opens it.
+- An `addon.json` beside `appinfo.json` gives the add-on API level as a whole number in `"api"`. Glasshouse serves level 1, so `"api": 1` for now.
+- No background services, no native code (no ELF file anywhere in the package), and no links.
+- The entry needs a `sourceUrl` pointing at the tagged source, which is what is reviewed. It is not taken from `repo` as it is for other kinds.
+- `requires` is optional and can hold:
+  - `"glasshouse"`: the oldest Glasshouse version it works with, as a string such as `"1.2.0"`;
+  - `"api"`: its add-on API level, which must match `addon.json`;
+  - `"webos"`: the oldest webOS version, as a whole number.
+
+```json
+{
+  "kind": "addon",
+  "id": "glance",
+  "repo": "yourname/glasshouse-glance",
+  "tag": "v1.0.0",
+  "downloadUrl": "https://github.com/yourname/glasshouse-glance/releases/download/v1.0.0/com.tvweb.addon.glance_1.0.0_all.ipk",
+  "sha256": "<64-hex-sha256-of-ipk>",
+  "sourceUrl": "https://github.com/yourname/glasshouse-glance/tree/v1.0.0",
+  "author": "Your Name",
+  "license": "MIT",
+  "version": "1.0.0",
+  "name": { "en": "TV at a Glance" },
+  "description": { "en": "The TV's name, input, volume and uptime at a glance." },
+  "requires": { "api": 1, "webos": 4 }
+}
+```
+
+Each new version is reviewed the same way. An add-on found doing something it should not is revoked: add `{ "kind": "addon", "id": "<id>", "reason": "<why>" }` to `"revoked"`, and Glasshouse stops offering and opening it and asks owners to remove it.
+
 ### Entry format in `registry.json`
 
 Compute the SHA-256 checksum of your release archive (`shasum -a 256 <archive>` or `sha256sum <archive>`), then add an object to `"items"`:
@@ -109,4 +144,4 @@ Compute the SHA-256 checksum of your release archive (`shasum -a 256 <archive>` 
 }
 ```
 
-Open a pull request against `main`. CI validates the schema, verifies the SHA-256 checksum, inspects the archive contents and capabilities, and posts a review summary on the pull request before merge. After merge, `catalog.json` rebuilds automatically on GitHub Pages.
+Open a pull request against `main`. CI tests its own checks, validates the schema, verifies the SHA-256 checksum, inspects the archive contents and capabilities, and posts a review summary on the pull request before merge. After merge, `catalog.json` rebuilds automatically on GitHub Pages.
