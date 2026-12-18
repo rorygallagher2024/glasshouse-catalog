@@ -286,15 +286,15 @@
       "id": "frost-home",
       "repo": "udondondong/frost-home",
       "tag": "v1.2.1",
-      "downloadUrl": "https://github.com/udondondong/frost-home/releases/download/v1.2.1/frost-home-v1.2.1.zip",
-      "sha256": "3e249117a3a2e06321ae97fd21495b6f4aefb642671cc91e3b76d982c5363d56",
+      "downloadUrl": "https://github.com/udondondong/frost-home/releases/download/v1.2.1/frost-home-v1.2.1-fr.zip",
+      "sha256": "3b1de73f4e701c124381f9e63d17b566111b4512da5ecf1c8f3432ad0f85385c",
       "author": "udondondong",
       "license": "MIT",
       "version": "1.2.1",
       "name": { "en": "Frost Home" },
       "description": { "en": "A translucent clock, seven app icons and grouped inputs over your Glasshouse wallpaper. Choose a layout, arrange Home Info readings and scan a QR code to open launcher settings. For Glasshouse 0.180.0 or later." },
       "previewUrl": "https://raw.githubusercontent.com/udondondong/frost-home/v1.2.1/preview.png",
-      "size": 130820
+      "size": 130804
     },
     {
       "kind": "launcher",
