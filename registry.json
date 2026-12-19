@@ -249,6 +249,11 @@
     },
     {
       "kind": "launcher",
+      "id": "glass-dock",
+      "path": "packages/launchers/glass-dock"
+    },
+    {
+      "kind": "launcher",
       "id": "bespokeui",
       "repo": "dotnetdork/BespokeUI",
       "tag": "v0.1.0",

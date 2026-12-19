@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Glass Dock</title>
+<!--
+  Glass Dock – a Glasshouse launcher with a glass dock, a full-screen top shelf
+  and wide app tiles.
+
+  - Full-screen top shelf: the colour and name of the app in focus, clock, date, weather
+  - Glass dock with the first row of apps, more rows below
+  - Wide tiles: the app's icon, its logo brought to a common size, or the owner's
+    own card icon (Home tab -> Rows & tiles -> Apps -> card -> Upload)
+  - "More apps" as a glass folder, inputs as their own row
+  - Control centre (Back at the top, or the blue button): appearance Auto/Light/Dark,
+    icon size Standard (6 a row) / Large (5), LG Home, Refresh, Home Assistant
+  - German and English, following the TV's language
+  - Keys only: the Magic Remote pointer is ignored; OK on it opens the tile in focus
+
+  Keys: arrows, OK, Back (461). Red = back to the top, Blue = control centre.
+  ES5 and plain CSS (no custom properties, no grid layout): runs from Chromium 38 (webOS 4).
+  backdrop-filter is used only where the browser has it (webOS 6+), tinted glass otherwise.
+  Without window.Glasshouse (a computer's browser) it runs with demo data.
+
+  Author: Mindsuk · Licence: MIT
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff;cursor:none;
+  font-family:"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- Hintergrund (Top Shelf) ---------- */
+#ambient{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#141416}
+#ambient canvas{position:absolute;left:-15%;top:-15%;width:130%;height:130%;opacity:0;transition:opacity .9s ease}
+#ambient canvas.on{opacity:1}
+#shade{position:absolute;left:0;top:0;width:100%;height:100%;
+  background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.08) 45%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.8) 100%)}
+#scrollshade{position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(10,10,12,.82);opacity:0;transition:opacity .5s}
+body.scrolled #scrollshade,body.infolder #scrollshade{opacity:1}
+
+#hero{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+body.scrolled #hero,body.infolder #hero{opacity:0;transform:translateY(-8vh)}
+#hero-info{position:absolute;left:4.9vw;right:40vw;bottom:34vh}
+body.large #hero-info{left:5.8vw}
+#hero-kicker{font-size:1.05vw;font-weight:600;letter-spacing:.14vw;text-transform:uppercase;opacity:.75;margin-bottom:.8vh}
+#hero-title{font-size:4.2vw;font-weight:700;letter-spacing:-.1vw;line-height:1.05;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;text-shadow:0 .2vw 2vw rgba(0,0,0,.3)}
+#hero-sub{font-size:1.3vw;opacity:.8;margin-top:1.2vh}
+#topright{position:absolute;right:4.9vw;top:5vh;text-align:right;text-shadow:0 .1vw 1vw rgba(0,0,0,.25)}
+#clock{font-size:5vw;font-weight:600;letter-spacing:-.1vw;line-height:1}
+#date{font-size:1.75vw;font-weight:500;opacity:.9;margin-top:1.2vh}
+#weather{font-size:1.5vw;opacity:.8;margin-top:.6vh}
+
+/* ---------- Raster ---------- */
+#stage{position:absolute;left:0;top:0;width:100%;padding-top:73vh;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+body.infolder #stage{opacity:0}
+.sec{position:relative;font-size:1.3vw;font-weight:600;opacity:.6;padding:0 4.9vw;margin:.6vw 0 1.4vw}
+.row{position:relative;height:13vw;padding-left:4.9vw;white-space:nowrap}
+.cell{position:relative;display:inline-block;vertical-align:top;width:13.2vw;margin-right:2.2vw}
+.tile{position:relative;width:13.2vw;height:7.92vw;border-radius:1.25vw;overflow:hidden;background:#3a3a3c;
+  box-shadow:0 .4vw 1vw rgba(0,0,0,.28);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.label{position:absolute;left:-2vw;right:-2vw;top:11vw;text-align:center;font-size:1.1vw;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(-.6vw);
+  transition:opacity .25s,transform .25s;text-shadow:0 .1vw .6vw rgba(0,0,0,.4)}
+body.large .sec{padding:0 5.8vw}
+body.large .row{height:14.4vw;padding-left:5.8vw}
+body.large .cell{width:15.6vw;margin-right:2.6vw}
+body.large .tile{width:15.6vw;height:9.36vw;border-radius:1.45vw}
+body.large .label{top:12.3vw;font-size:1.25vw}
+
+/* Symbol vollflächig: Höhe der Kachel, Rest in der Randfarbe des Symbols */
+.tile img.icon{position:absolute;left:50%;top:0;height:100%;width:auto;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
+.tile img.card{position:absolute;left:-3.4%;top:0;width:106.8%;height:100%}
+.tile .big{position:absolute;left:.8vw;right:.8vw;top:50%;margin-top:-1.2vw;font-size:1.7vw;font-weight:700;
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .txt{position:absolute;left:1vw;right:1vw;bottom:.8vw;font-size:1.15vw;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .glyph{position:absolute;left:1vw;top:.9vw;width:2.8vw;height:2.8vw}
+.tile .glyph svg{width:100%;height:100%}
+
+/* Liquid-Glass-Kante: heller Saum oben, dunkler unten, feiner Rand */
+.tile .rim{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 .14vw 0 rgba(255,255,255,.42),inset 0 -.12vw 0 rgba(0,0,0,.22),inset 0 0 0 .07vw rgba(255,255,255,.16)}
+/* Lichtreflex, der bei Fokus über das Symbol wandert */
+.tile .spec{position:absolute;left:-30%;top:-60%;width:160%;height:220%;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.10) 22%,rgba(255,255,255,0) 45%)}
+
+/* Glas-Kacheln für Eingänge und Ordner */
+.tile.glass{background:rgba(255,255,255,.13)!important;box-shadow:0 .4vw 1vw rgba(0,0,0,.2)}
+.tile .mini{position:absolute;width:42.5%;height:40.5%;border-radius:.55vw;overflow:hidden;
+  box-shadow:inset 0 .06vw 0 rgba(255,255,255,.35),0 .2vw .5vw rgba(0,0,0,.3)}
+.tile .mini img{position:absolute;left:50%;top:0;height:100%;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
+body.large .tile .mini{border-radius:.65vw}
+
+.cell.focus{z-index:3}
+.cell.focus .tile{-webkit-transform:perspective(60vw) scale(1.15);transform:perspective(60vw) scale(1.15);box-shadow:0 2vw 3vw rgba(0,0,0,.55)}
+.cell.focus .tile.glass{background:rgba(255,255,255,.26)!important}
+.cell.focus .spec{opacity:1}
+.cell.focus .label{opacity:1;transform:translateY(0)}
+.cell.focus.tilt .tile{-webkit-animation:tilt 7s ease-in-out infinite alternate;animation:tilt 7s ease-in-out infinite alternate}
+.cell.focus.tilt .spec{-webkit-animation:glint 7s ease-in-out infinite alternate;animation:glint 7s ease-in-out infinite alternate}
+.cell.press .tile{-webkit-transform:perspective(60vw) scale(1.07)!important;transform:perspective(60vw) scale(1.07)!important;-webkit-animation:none;animation:none}
+.cell.dim{opacity:.35;transition:opacity .4s}
+body.paused .tile,body.paused .spec{-webkit-animation-play-state:paused!important;animation-play-state:paused!important}
+@-webkit-keyframes tilt{
+  0%{-webkit-transform:perspective(60vw) scale(1.15) rotateX(2deg) rotateY(-3deg)}
+  50%{-webkit-transform:perspective(60vw) scale(1.15) rotateX(-2deg) rotateY(1deg)}
+  100%{-webkit-transform:perspective(60vw) scale(1.15) rotateX(1deg) rotateY(3deg)}}
+@keyframes tilt{
+  0%{transform:perspective(60vw) scale(1.15) rotateX(2deg) rotateY(-3deg)}
+  50%{transform:perspective(60vw) scale(1.15) rotateX(-2deg) rotateY(1deg)}
+  100%{transform:perspective(60vw) scale(1.15) rotateX(1deg) rotateY(3deg)}}
+@-webkit-keyframes glint{0%{-webkit-transform:translate(-6%,-4%)}100%{-webkit-transform:translate(10%,6%)}}
+@keyframes glint{0%{transform:translate(-6%,-4%)}100%{transform:translate(10%,6%)}}
+
+/* ---------- Glas (Dock, Kontrollzentrum) ---------- */
+.lg{background:rgba(60,60,66,.55);
+  box-shadow:inset 0 .12vw 0 rgba(255,255,255,.32),inset 0 -.08vw 0 rgba(255,255,255,.08),inset 0 0 0 .07vw rgba(255,255,255,.12),0 1vw 3vw rgba(0,0,0,.25)}
+#dock{position:absolute;left:2.7vw;right:2.7vw;height:13.1vw;border-radius:3vw;
+  background:rgba(255,255,255,.08)}
+#dock:before{content:"";position:absolute;left:8%;right:8%;top:0;height:.12vw;border-radius:1vw;
+  background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.7) 30%,rgba(255,255,255,.25) 60%,rgba(255,255,255,0))}
+body.large #dock{left:3.4vw;right:3.4vw;height:14.3vw;border-radius:3.2vw}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  #dock{-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);background:rgba(255,255,255,.06)}
+  #cc{-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);background:rgba(40,40,46,.42)!important}
+  body.light #cc{background:rgba(250,250,252,.5)!important}
+}
+
+/* ---------- Ordner ---------- */
+#folder{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#folder.open{opacity:1;visibility:visible;transition:opacity .3s}
+#folder h1{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:2.6vw;font-weight:700}
+#folder-view{position:absolute;left:0;right:0;top:22vh;bottom:0;overflow:hidden}
+#folder-stage{position:absolute;left:0;top:0;width:100%;padding-top:2vh;transform:scale(.9);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#folder.open #folder-stage{transform:scale(1)}
+
+/* ---------- Kontrollzentrum ---------- */
+#cc{position:absolute;right:2.4vw;top:4vh;width:28vw;bottom:4vh;border-radius:2.4vw;background:rgba(36,36,40,.9);
+  padding:3.4vh 1.6vw 2vh;opacity:0;visibility:hidden;-webkit-transform:scale(.94) translateY(-2vh);transform:scale(.94) translateY(-2vh);
+  transform-origin:100% 0;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+#cc.open{opacity:1;visibility:visible;-webkit-transform:none;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+#cc-head{padding:0 .6vw}
+#cc-time{font-size:4vw;font-weight:700;letter-spacing:-.08vw;line-height:1}
+#cc-date{font-size:1.4vw;font-weight:500;opacity:.85;margin-top:1vh}
+#cc-weather{font-size:1.25vw;opacity:.7;margin-top:.4vh}
+#cc-list{position:absolute;left:1vw;right:1vw;top:24vh;bottom:2vh;overflow:hidden}
+#cc-inner{position:absolute;left:.6vw;right:.6vw;top:0;transition:transform .3s}
+.cc-sec{font-size:.95vw;font-weight:600;text-transform:uppercase;letter-spacing:.1vw;opacity:.55;margin:2vh 0 1vh .6vw}
+.cc-item{position:relative;height:4.3vw;border-radius:1.4vw;background:rgba(255,255,255,.1);margin-bottom:.7vw;
+  box-shadow:inset 0 .08vw 0 rgba(255,255,255,.14);transition:background .2s,color .2s,transform .2s}
+.cc-item .ic{position:absolute;left:.8vw;top:50%;margin-top:-1.35vw;width:2.7vw;height:2.7vw;border-radius:50%;
+  background:rgba(255,255,255,.16);text-align:center;line-height:2.7vw;font-size:1.25vw}
+.cc-item .ic.on{background:#ffd60a;color:#000}
+.cc-item .t{position:absolute;left:4.3vw;right:6vw;top:50%;margin-top:-1.25vw;line-height:1.3vw;font-size:1.15vw;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-item .t.solo{margin-top:-.65vw}
+.cc-item .s{position:absolute;left:4.3vw;right:6vw;top:50%;margin-top:.25vw;font-size:.92vw;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-item .v{position:absolute;right:1.1vw;top:50%;margin-top:-.7vw;font-size:1.05vw;font-weight:600;opacity:.8}
+.cc-item.focus{background:#fff;color:#000;-webkit-transform:scale(1.03);transform:scale(1.03);box-shadow:0 .8vw 2vw rgba(0,0,0,.3)}
+.cc-item.focus .ic{background:rgba(0,0,0,.1)}
+.cc-item.focus .ic.on{background:#ffd60a}
+.cc-item.ro{opacity:.6}
+
+body *{pointer-events:none!important}
+#toast{position:absolute;left:50%;bottom:6vh;width:40vw;margin-left:-20vw;text-align:center;font-size:1.15vw;
+  background:rgba(50,50,54,.92);border-radius:2vw;padding:1vw;opacity:0;transition:opacity .3s;pointer-events:none;
+  box-shadow:inset 0 .1vw 0 rgba(255,255,255,.25)}
+#toast.on{opacity:1}
+#demo{position:absolute;left:1vw;bottom:1vh;font-size:.85vw;opacity:.4;display:none}
+
+/* ---------- Hell ---------- */
+body.light{color:#1d1d1f}
+body.light #ambient{background:#e9e9ee}
+body.light #shade{background:linear-gradient(to bottom,rgba(245,245,248,.5) 0%,rgba(245,245,248,.62) 40%,rgba(245,245,248,.8) 62%,rgba(245,245,248,.92) 100%)}
+body.light #scrollshade{background:rgba(242,242,247,.88)}
+body.light #hero-title,body.light #topright,body.light .label{text-shadow:none}
+body.light #dock{background:rgba(255,255,255,.4)}
+body.light .tile{box-shadow:0 .4vw 1vw rgba(0,0,0,.14)}
+body.light .cell.focus .tile{box-shadow:0 2vw 3vw rgba(0,0,0,.28)}
+body.light .tile.glass{background:rgba(255,255,255,.6)!important}
+body.light .cell.focus .tile.glass{background:rgba(255,255,255,.92)!important}
+body.light #cc{background:rgba(246,246,250,.95);color:#1d1d1f}
+body.light .cc-item{background:rgba(0,0,0,.06)}
+body.light .cc-item .ic{background:rgba(0,0,0,.08)}
+body.light .cc-item.focus{background:#1d1d1f;color:#fff}
+body.light .cc-item.focus .ic{background:rgba(255,255,255,.18)}
+body.light #toast{background:rgba(255,255,255,.95);color:#1d1d1f}
+</style>
+</head>
+<body>
+<div id="ambient"><canvas id="amb0" width="64" height="36"></canvas><canvas id="amb1" width="64" height="36"></canvas></div>
+<div id="shade"></div>
+<div id="scrollshade"></div>
+
+<div id="hero">
+  <div id="topright"><div id="clock"></div><div id="date"></div><div id="weather"></div></div>
+  <div id="hero-info">
+    <div id="hero-kicker"></div>
+    <div id="hero-title">Glasshouse</div>
+    <div id="hero-sub"></div>
+  </div>
+</div>
+
+<div id="stage"></div>
+
+<div id="folder">
+  <h1 id="folder-title"></h1>
+  <div id="folder-view"><div id="folder-stage"></div></div>
+</div>
+
+<div id="cc" class="lg">
+  <div id="cc-head"><div id="cc-time"></div><div id="cc-date"></div><div id="cc-weather"></div></div>
+  <div id="cc-list"><div id="cc-inner"></div></div>
+</div>
+
+<div id="toast"></div>
+<div id="demo"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ================================================================ Sprache
+  var LANG = 'en';
+  try { if (/^de/i.test(navigator.language || navigator.userLanguage || '')) LANG = 'de'; } catch (e) {}
+  var STR = {
+    en: {
+      connecting: 'Connecting …', waiting: 'Waiting for Glasshouse …', demo: 'Demo mode – Glasshouse not found',
+      app: 'App', folder: 'Folder', input: 'Input', tv: 'Television', openOk: 'Press OK to open',
+      oneApp: ' app', apps: ' apps', aerial: 'Antenna · Cable · Satellite', moreApps: 'More apps', inputs: 'Inputs',
+      cantOpen: '“{t}” could not be opened', error: 'Error: ',
+      secTv: 'Television', appearance: 'Appearance', auto: 'Automatic', light: 'Light', dark: 'Dark',
+      size: 'Icon size', large: 'Large · 5 a row', standard: 'Standard · 6 a row',
+      lgHome: 'LG Home', lgHomeSub: 'Open the TV’s own Home', refresh: 'Refresh', refreshSub: 'Reload apps and inputs', refreshed: 'Refreshed',
+      home: 'Home', haLoading: 'Loading Home Assistant', haNone: 'No devices shared', haNoneSub: 'Choose them in Glasshouse under Home Assistant',
+      haAll: 'All controls', haAllSub: 'Open the Home Assistant bar',
+      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    },
+    de: {
+      connecting: 'Verbinde …', waiting: 'Warte auf Glasshouse …', demo: 'Demo-Modus – kein Glasshouse gefunden',
+      app: 'App', folder: 'Ordner', input: 'Eingang', tv: 'Fernsehen', openOk: 'Zum Öffnen OK drücken',
+      oneApp: ' App', apps: ' Apps', aerial: 'Antenne · Kabel · Satellit', moreApps: 'Weitere Apps', inputs: 'Eingänge',
+      cantOpen: '„{t}“ konnte nicht geöffnet werden', error: 'Fehler: ',
+      secTv: 'Fernseher', appearance: 'Darstellung', auto: 'Automatisch', light: 'Hell', dark: 'Dunkel',
+      size: 'Symbolgröße', large: 'Groß · 5 pro Reihe', standard: 'Standard · 6 pro Reihe',
+      lgHome: 'LG Home', lgHomeSub: 'Originalen Startbildschirm öffnen', refresh: 'Aktualisieren', refreshSub: 'Apps und Eingänge neu laden', refreshed: 'Aktualisiert',
+      home: 'Zuhause', haLoading: 'Lade Home Assistant', haNone: 'Keine Geräte freigegeben', haNoneSub: 'In Glasshouse unter Home Assistant wählen',
+      haAll: 'Alle Regler', haAllSub: 'Home-Assistant-Leiste öffnen',
+      days: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+      months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+    }
+  };
+  function T(k) { return STR[LANG][k]; }
+
+  // ================================================================ Demo
+  var DEMO = !window.Glasshouse;
+  if (DEMO) window.Glasshouse = makeDemo();
+  var G = window.Glasshouse;
+  var GV = G.version || 1;
+
+  function makeDemo() {
+    // Erfundene Apps mit unterschiedlich großen Logos, wie bei echten LG-Symbolen
+    var SIZES = { 'A': 80, '▶': 26, 'stream': 22, 'TV1': 24, 'TV2': 40, 'K+': 46 };
+    function icon(bg, fg, ch) {
+      var fs = SIZES[ch] || 56;
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130">' +
+        '<rect width="130" height="130" fill="' + bg + '"/>' +
+        '<text x="65" y="' + (65 + fs * 0.36) + '" font-family="Helvetica,Arial" font-size="' + fs + '" font-weight="700" fill="' + fg + '" text-anchor="middle">' + ch + '</text></svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    var de = LANG === 'de';
+    var apps = [
+      ['aurora', 'Aurora', '#141414', '#e5484d', 'A'], ['clips', 'Clips', '#ffffff', '#e5484d', '▶'],
+      ['stream', 'Streamline', '#1ba3e0', '#fff', 'stream'], ['kino', 'Kino+', '#0b1b4f', '#fff', 'K+'],
+      ['library', de ? 'Mediathek' : 'Library', '#1f1f1f', '#e5a00d', '›'], ['tv1', 'TV1', '#003480', '#fff', 'TV1'],
+      ['tv2', 'TV2', '#fa7d19', '#fff', 'TV2'], ['tunes', 'Tunes', '#191414', '#1ed760', 'T'],
+      ['browser', de ? 'Webbrowser' : 'Web Browser', '#2b5797', '#fff', 'W'], ['photos', de ? 'Fotos' : 'Photos', '#ffffff', '#ff9500', '✿'],
+      ['music', de ? 'Musik' : 'Music', '#fc3c44', '#fff', '♫'], ['settings', de ? 'Einstellungen' : 'Settings', '#8e8e93', '#fff', '⚙']
+    ];
+    var folder = [['news', de ? 'Nachrichten' : 'News', '#a50034', '#fff', 'N'], ['sport', 'Sport', '#34c759', '#fff', 'S'],
+      ['fitness', 'Fitness', '#ff2d55', '#fff', 'F'], ['gallery', de ? 'Galerie' : 'Gallery', '#5856d6', '#fff', 'G']];
+    var cat = { apps: [], inputs: [
+      { id: 'tv', title: 'Live TV', port: null, tuner: true },
+      { id: 'hdmi1', title: de ? 'Spielkonsole' : 'Game console', port: 1 },
+      { id: 'hdmi2', title: 'Blu-ray', port: 2 },
+      { id: 'hdmi3', title: 'HDMI 3', port: 3, unused: true },
+      { id: 'hdmi4', title: 'HDMI 4', port: 4, hidden: true }
+    ] };
+    var i;
+    for (i = 0; i < apps.length; i++) cat.apps.push({ id: apps[i][0], title: apps[i][1], icon: icon(apps[i][2], apps[i][3], apps[i][4]) });
+    for (i = 0; i < folder.length; i++) cat.apps.push({ id: folder[i][0], title: folder[i][1], icon: icon(folder[i][2], folder[i][3], folder[i][4]), folder: true });
+    cat.apps.push({ id: 'promo', title: 'Werbung', icon: null, hidden: true });
+    var ents = [
+      { id: 'light.wohnzimmer', name: de ? 'Wohnzimmer' : 'Living room', domain: 'light', state: 'on', active: true, valueText: '80 %' },
+      { id: 'light.stehlampe', name: de ? 'Stehlampe' : 'Floor lamp', domain: 'light', state: 'off', active: false, valueText: de ? 'Aus' : 'Off' },
+      { id: 'climate.wz', name: de ? 'Heizung' : 'Heating', domain: 'climate', state: 'heat', active: true, valueText: '21.5 °C', subText: de ? 'Ist 20,8 °C' : 'Now 20.8 °C' },
+      { id: 'sensor.aussen', name: de ? 'Außen' : 'Outside', domain: 'sensor', state: '3.4', active: false, valueText: '3.4 °C', readOnly: true }
+    ];
+    var store = {};
+    try { var s0 = localStorage.getItem('glass-dock-demo'); if (s0) store = JSON.parse(s0); } catch (e) {}
+    function later(cb, err, val) { if (cb) setTimeout(function () { cb(err, val); }, 60); }
+    return {
+      version: 3, demo: true,
+      catalogue: function (cb) { later(cb, null, cat); },
+      channels: function (cb) { later(cb, null, []); },
+      open: function (k, id, cb) { toast('Demo: ' + (de ? 'würde „' + id + '“ öffnen' : 'would open “' + id + '”')); later(cb, null); },
+      lgHome: function (cb) { toast(de ? 'Demo: würde LG Home öffnen' : 'Demo: would open LG Home'); later(cb, null); },
+      iconUrl: function () { return null; },
+      onCovered: function () {}, isCovered: function () { return false; },
+      onHome: function () {}, onChanged: function () {},
+      storage: {
+        get: function (k, cb) { later(cb, null, store[k]); },
+        set: function (k, v, cb) { store[k] = v; try { localStorage.setItem('glass-dock-demo', JSON.stringify(store)); } catch (e) {} later(cb, null); },
+        all: function (cb) { later(cb, null, store); },
+        onChange: function () {}
+      },
+      weather: function (cb) { later(cb, null, { condition: de ? 'Bewölkt' : 'Cloudy', temp: 4, city: de ? 'Berlin' : 'London' }); },
+      ha: {
+        entities: function (cb) { later(cb, null, ents); },
+        act: function (id, a, v, cb) {
+          for (var n = 0; n < ents.length; n++) if (ents[n].id === id) {
+            ents[n].active = !ents[n].active; ents[n].state = ents[n].active ? 'on' : 'off';
+            if (ents[n].domain === 'light') ents[n].valueText = ents[n].active ? '100 %' : (de ? 'Aus' : 'Off');
+          }
+          later(cb, null);
+        },
+        openBar: function (cb) { toast(de ? 'Demo: würde die HA-Leiste öffnen' : 'Demo: would open the HA bar'); later(cb, null); }
+      }
+    };
+  }
+
+  // ================================================================ Helfer
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.appendChild(document.createTextNode(text));
+    return e;
+  }
+  function vh() { return window.innerHeight / 100; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function setFlag(node, flag, on) {
+    var re = new RegExp('(^|\\s)' + flag + '(?=\\s|$)', 'g');
+    node.className = node.className.replace(re, '').replace(/^\s+|\s+$/g, '') + (on ? ' ' + flag : '');
+  }
+  function hasFlag(node, flag) { return (' ' + node.className + ' ').indexOf(' ' + flag + ' ') >= 0; }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'on';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 2600);
+  }
+
+  // ================================================================ Farben
+  var PALETTE = [[255, 55, 95], [255, 159, 10], [48, 209, 88], [100, 210, 255], [10, 132, 255],
+    [94, 92, 230], [191, 90, 242], [255, 69, 58], [172, 142, 104], [99, 99, 102]];
+  function hashColor(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return PALETTE[Math.abs(h) % PALETTE.length];
+  }
+  function rgb(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+  function lum(c) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
+
+  // Bilder einmal laden; die häufigste Randfarbe wird zum Kachelhintergrund.
+  var imgCache = {};
+  function loadIcon(url, cb) {
+    var c = imgCache[url];
+    if (c) { if (c.done) cb(c); else c.waiting.push(cb); return; }
+    c = imgCache[url] = { img: new Image(), done: false, ok: false, color: null, waiting: [cb] };
+    c.img.onload = function () { c.ok = true; c.color = edgeColor(c.img); c.box = c.color ? logoBox(c.img, c.color) : null; finish(); };
+    c.img.onerror = function () { finish(); };
+    function finish() {
+      c.done = true;
+      var w = c.waiting; c.waiting = [];
+      for (var i = 0; i < w.length; i++) w[i](c);
+    }
+    c.img.src = url;
+  }
+  // Wo im Symbol das eigentliche Logo sitzt (Anteile 0..1): alles, was sich
+  // deutlich von der Hintergrundfarbe abhebt. Damit werden alle Logos auf eine
+  // ähnliche sichtbare Größe gebracht, egal wie viel Rand das Symbol mitbringt.
+  function logoBox(img, bg) {
+    try {
+      var N = 64, cv = document.createElement('canvas');
+      cv.width = N; cv.height = N;
+      var ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0, N, N);
+      var d = ctx.getImageData(0, 0, N, N).data;
+      var x0 = N, y0 = N, x1 = -1, y1 = -1;
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var p = (y * N + x) * 4;
+        if (d[p + 3] < 60) continue;
+        var dist = Math.abs(d[p] - bg[0]) + Math.abs(d[p + 1] - bg[1]) + Math.abs(d[p + 2] - bg[2]);
+        if (dist < 60) continue;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      if (x1 < 0) return null;
+      var b = { x: x0 / N, y: y0 / N, w: (x1 + 1 - x0) / N, h: (y1 + 1 - y0) / N };
+      if (b.w * b.h > 0.92) return null;   // Logo füllt das Symbol schon: so lassen
+      return b;
+    } catch (e) { return null; }
+  }
+
+  // Symbol so skalieren und verschieben, dass sein Logo eine einheitliche Fläche
+  // in der Kachel einnimmt. aspect = Breite/Höhe der Kachel, alles in Prozent.
+  function fitIcon(img, box, aspect) {
+    var S;
+    if (!box) S = 1;
+    else {
+      var AREA = 0.30 * aspect, MAXW = 0.62 * aspect, MAXH = 0.56;
+      S = Math.sqrt(AREA / (box.w * box.h));
+      S = Math.min(S, MAXW / box.w, MAXH / box.h, 3);
+      S = Math.max(S, 0.6);
+    }
+    var cx = box ? box.x + box.w / 2 : 0.5, cy = box ? box.y + box.h / 2 : 0.5;
+    img.style.height = (S * 100) + '%';
+    img.style.width = (S / aspect * 100) + '%';
+    img.style.left = ((aspect / 2 - cx * S) / aspect * 100) + '%';
+    img.style.top = ((0.5 - cy * S) * 100) + '%';
+    img.style.webkitTransform = 'none';
+    img.style.transform = 'none';
+  }
+
+  function edgeColor(img) {
+    try {
+      var N = 32, cv = document.createElement('canvas');
+      cv.width = N; cv.height = N;
+      var ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0, N, N);
+      var d = ctx.getImageData(0, 0, N, N).data;
+      var buckets = {}, best = null, opaque = 0, ring = 0, a = [0, 0, 0, 0];
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var p = (y * N + x) * 4, al = d[p + 3];
+        if (al > 12) { a[0] += d[p]; a[1] += d[p + 1]; a[2] += d[p + 2]; a[3]++; }
+        var edge = x === 0 || y === 0 || x === N - 1 || y === N - 1;
+        var corner = (x < 4 || x > N - 5) && (y < 4 || y > N - 5);
+        if (!edge || corner) continue;
+        ring++;
+        if (al < 200) continue;
+        opaque++;
+        var k = (d[p] >> 3) + ',' + (d[p + 1] >> 3) + ',' + (d[p + 2] >> 3);
+        var bk = buckets[k] || (buckets[k] = { n: 0, r: 0, g: 0, b: 0 });
+        bk.n++; bk.r += d[p]; bk.g += d[p + 1]; bk.b += d[p + 2];
+        if (!best || bk.n > best.n) best = bk;
+      }
+      if (best && opaque > ring * 0.6) return [Math.round(best.r / best.n), Math.round(best.g / best.n), Math.round(best.b / best.n)];
+      if (a[3] > 0) return lum([a[0] / a[3], a[1] / a[3], a[2] / a[3]]) > 0.6 ? [58, 58, 62] : [240, 240, 245];
+    } catch (err) { /* fremdes Bild: Canvas gesperrt */ }
+    return null;
+  }
+
+  // ================================================================ Hintergrund
+  var ambIdx = 0, ambTimer = null, ambKey = null;
+  function ambient(item) {
+    clearTimeout(ambTimer);
+    ambTimer = setTimeout(function () { paintAmbient(item); }, 160);
+  }
+  function paintAmbient(item) {
+    if (!item) return;
+    var key = item.kind + ':' + item.id + ':' + (item.color ? item.color.join() : '');
+    if (key === ambKey) return;
+    ambKey = key;
+    var next = $('amb' + (1 - ambIdx)), prev = $('amb' + ambIdx);
+    var base = item.color || (item.kind === 'input' ? [70, 74, 84] : hashColor(item.title));
+    var mini = document.createElement('canvas');
+    mini.width = 4; mini.height = 3;
+    var m = mini.getContext('2d');
+    m.fillStyle = rgb(base);
+    m.fillRect(0, 0, 4, 3);
+    var c = item.icon ? imgCache[item.icon] : null;
+    if (c && c.ok) {
+      // in zwei Schritten verkleinern: gemittelt statt nur abgetastet
+      var tmp = document.createElement('canvas');
+      tmp.width = 24; tmp.height = 18;
+      var t = tmp.getContext('2d');
+      t.fillStyle = rgb(base); t.fillRect(0, 0, 24, 18);
+      t.drawImage(c.img, 4, 0, 16, 18);
+      m.drawImage(tmp, 0, 0, 4, 3);
+    }
+    // auf 64×36 weich hochziehen, damit der Browser keine Stufen zeigt
+    var ctx = next.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(mini, 0, 0, 64, 36);
+    next.className = 'on'; prev.className = ''; ambIdx = 1 - ambIdx;
+  }
+
+  // ================================================================ Symbole
+  var GLYPH_TV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M8 2.5l4 3.5 4-3.5M8 21.5h8"/></svg>';
+  var GLYPH_HDMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v5l-2.5 3h-13L3 13z"/><path d="M7 11h10"/></svg>';
+
+  // ================================================================ Raster
+  function Grid(stage, opts) {
+    this.stage = stage;
+    this.opts = opts || {};
+    this.rows = [];
+    this.r = 0; this.c = 0;
+    this.active = false;
+  }
+  Grid.prototype.build = function (sections, cols) {
+    this.stage.innerHTML = '';
+    this.rows = [];
+    if (this.opts.dock) { this.dock = el('div', 'lg'); this.dock.id = 'dock'; this.stage.appendChild(this.dock); }
+    for (var s = 0; s < sections.length; s++) {
+      var sec = sections[s];
+      if (!sec.items.length) continue;
+      if (sec.title) this.stage.appendChild(el('div', 'sec', sec.title));
+      for (var i = 0; i < sec.items.length; i += cols) {
+        var rowEl = el('div', 'row'), cells = [];
+        for (var j = i; j < Math.min(i + cols, sec.items.length); j++) {
+          var cell = makeCell(sec.items[j]);
+          rowEl.appendChild(cell.el);
+          cells.push(cell);
+        }
+        this.stage.appendChild(rowEl);
+        this.rows.push({ el: rowEl, cells: cells });
+      }
+    }
+    if (this.dock && this.rows.length) {
+      // Dock umschließt die erste Reihe
+      var r0 = this.rows[0].el;
+      var tileH = r0.firstChild.firstChild.offsetHeight;
+      var padY = (this.dock.offsetHeight - tileH) / 2;
+      this.dock.style.top = (r0.offsetTop - padY) + 'px';
+    }
+  };
+  Grid.prototype.cur = function () {
+    var row = this.rows[this.r];
+    return row ? row.cells[this.c] : null;
+  };
+  Grid.prototype.focus = function (r, c) {
+    if (!this.rows.length) return;
+    r = Math.max(0, Math.min(this.rows.length - 1, r));
+    c = Math.max(0, Math.min(this.rows[r].cells.length - 1, c));
+    var old = this.cur();
+    if (old) { setFlag(old.el, 'focus', false); setFlag(old.el, 'tilt', false); }
+    this.r = r; this.c = c;
+    var now = this.cur();
+    setFlag(now.el, 'focus', true);
+    // Neigen erst nach kurzer Ruhe, damit schnelles Scrollen flüssig bleibt
+    clearTimeout(this.tiltTimer);
+    this.tiltTimer = setTimeout(function () { if (hasFlag(now.el, 'focus')) setFlag(now.el, 'tilt', true); }, 900);
+    if (this.opts.onFocus) this.opts.onFocus(now.item, r, c);
+  };
+  Grid.prototype.move = function (dr, dc) {
+    if (!this.rows.length) return;
+    if (dr) this.focus(this.r + dr, this.c);
+    else this.focus(this.r, this.c + dc);
+  };
+  Grid.prototype.locate = function (kind, id) {
+    for (var r = 0; r < this.rows.length; r++)
+      for (var c = 0; c < this.rows[r].cells.length; c++) {
+        var it = this.rows[r].cells[c].item;
+        if (it.kind === kind && it.id === id) return [r, c];
+      }
+    return null;
+  };
+
+  function miniTile(tile, ch, pos) {
+    var m = el('div', 'mini');
+    m.style.left = pos[0] + '%';
+    m.style.top = pos[1] + '%';
+    m.style.background = rgb(ch.color || hashColor(ch.title));
+    if (ch.icon) {
+      var mi = new Image(); mi.src = ch.icon; mi.style.visibility = 'hidden'; m.appendChild(mi);
+      loadIcon(ch.icon, function (c) {
+        if (c.color) { ch.color = c.color; m.style.background = rgb(c.color); }
+        if (!ch.isCard) fitIcon(mi, c.box, 1.75);
+        mi.style.visibility = '';
+      });
+    }
+    tile.appendChild(m);
+  }
+
+  function makeCell(item) {
+    var cell = el('div', 'cell');
+    var tile = el('div', 'tile');
+    var label = el('div', 'label', item.title);
+
+    if (item.kind === 'folder') {
+      tile.className = 'tile glass';
+      // 2×2 kleine Kacheln, die den Ordner fast ganz füllen
+      var pos = [[5.5, 7], [52, 7], [5.5, 52.5], [52, 52.5]];
+      for (var i = 0; i < Math.min(4, item.children.length); i++) miniTile(tile, item.children[i], pos[i]);
+    } else if (item.kind === 'input') {
+      tile.className = 'tile glass';
+      var g = el('div', 'glyph');
+      g.innerHTML = item.tuner ? GLYPH_TV : GLYPH_HDMI;
+      tile.appendChild(g);
+      tile.appendChild(el('div', 'txt', item.title));
+    } else {
+      tile.style.background = rgb(item.color || hashColor(item.title));
+      if (item.icon) {
+        var img = new Image();
+        img.className = item.isCard ? 'card' : 'icon';
+        img.alt = '';
+        img.onerror = function () { img.style.display = 'none'; tile.insertBefore(el('div', 'big', item.title), tile.firstChild); };
+        img.src = item.icon;
+        tile.appendChild(img);
+        img.style.visibility = 'hidden';
+        loadIcon(item.icon, function (c) {
+          if (!item.isCard) fitIcon(img, c.box, 5 / 3);
+          img.style.visibility = '';
+          if (!c.color) return;
+          item.color = c.color;
+          tile.style.background = rgb(c.color);
+          if (hasFlag(cell, 'focus')) ambient(item);
+        });
+      } else {
+        tile.appendChild(el('div', 'big', item.title));
+      }
+    }
+    tile.appendChild(el('div', 'spec'));
+    tile.appendChild(el('div', 'rim'));
+    cell.appendChild(tile);
+    cell.appendChild(label);
+    return { el: cell, item: item };
+  }
+
+  // ================================================================ Zustand
+  var mode = 'grid';                // 'grid' | 'folder' | 'cc'
+  var mainGrid = new Grid($('stage'), { onFocus: onMainFocus, dock: true });
+  var folderGrid = new Grid($('folder-stage'), { onFocus: onFolderFocus });
+  mainGrid.active = true;
+  var folderItem = null;
+  var lastFocus = null;
+  var catalogue = null;
+  var settings = { appearance: 'auto', size: 'standard' };
+
+  function cols() { return settings.size === 'large' ? 5 : 6; }
+
+  function onMainFocus(item, r) {
+    lastFocus = { kind: item.kind, id: item.id };
+    scrollMain(r);
+    hero(item);
+    ambient(item);
+  }
+  function onFolderFocus(item, r) {
+    var y = r > 0 ? -(folderGrid.rows[r].el.offsetTop - 12 * vh()) : 0;
+    $('folder-stage').style.transform = 'translateY(' + Math.min(0, y) + 'px)';
+    ambient(item);
+  }
+
+  function scrollMain(r) {
+    var y = r > 0 ? -(mainGrid.rows[r].el.offsetTop - 30 * vh()) : 0;
+    if (y > 0) y = 0;
+    $('stage').style.transform = 'translateY(' + y + 'px)';
+    setFlag(document.body, 'scrolled', r > 0);
+    for (var i = 0; i < mainGrid.rows.length; i++) {
+      var cells = mainGrid.rows[i].cells;
+      for (var j = 0; j < cells.length; j++) setFlag(cells[j].el, 'dim', r > 0 && i < r - 1);
+    }
+  }
+
+  function hero(item) {
+    var sub, kicker;
+    if (item.kind === 'app') { kicker = T('app'); sub = T('openOk'); }
+    else if (item.kind === 'folder') { kicker = T('folder'); sub = item.children.length + (item.children.length === 1 ? T('oneApp') : T('apps')); }
+    else { kicker = item.tuner ? T('tv') : T('input'); sub = item.port ? 'HDMI ' + item.port : (item.tuner ? T('aerial') : ''); }
+    $('hero-kicker').textContent = kicker;
+    $('hero-title').textContent = item.title;
+    $('hero-sub').textContent = sub;
+  }
+
+  // ================================================================ Laden
+  function load() {
+    G.catalogue(function (err, cat) {
+      if (err || !cat) {
+        $('hero-sub').textContent = T('waiting');
+        return setTimeout(load, 2000);  // Glasshouse startet evtl. noch
+      }
+      catalogue = cat;
+      loadCards(function (map) { cards = map; draw(); });
+    });
+    loadWeather();
+  }
+
+  // Eigene Kachelbilder (Dashboard → Rows & tiles → Apps → Karte → Upload).
+  // Glasshouse gibt sie Launchern nicht über Glasshouse.catalogue weiter, darum
+  // direkt von der Schnittstelle, die Glasshouse Home nutzt. Klappt das nicht
+  // (z. B. nach einem Update), bleiben einfach die normalen Symbole.
+  var cards = {};
+  function loadCards(cb) {
+    if (DEMO) return cb({});
+    var x, finished = false;
+    function end(map) { if (!finished) { finished = true; cb(map || {}); } }
+    try {
+      x = new XMLHttpRequest();
+      x.open('GET', '/api/home/catalogue', true);
+      x.timeout = 8000;
+      x.onload = function () {
+        var map = {};
+        try {
+          var c = JSON.parse(x.responseText), list = (c && c.apps) || [];
+          if (c && typeof c.clockHour12 === 'boolean' && c.clockHour12 !== hour12) { hour12 = c.clockHour12; clock(); }
+          for (var i = 0; i < list.length; i++) if (list[i] && list[i].id && list[i].card) map[list[i].id] = list[i].card;
+        } catch (e) {}
+        end(map);
+      };
+      x.onerror = x.ontimeout = function () { end({}); };
+      x.send(null);
+    } catch (e) { end({}); }
+  }
+
+  function draw() {
+    var cat = catalogue, apps = [], more = [], inputs = [], i;
+    if (!cat) return;
+    for (i = 0; i < (cat.apps || []).length; i++) {
+      var a = cat.apps[i];
+      if (a.hidden) continue;
+      var it = { kind: 'app', id: a.id, title: a.title, icon: cards[a.id] || a.icon, isCard: !!cards[a.id] };
+      if (a.icon && imgCache[a.icon]) it.color = imgCache[a.icon].color;
+      if (a.folder) more.push(it); else apps.push(it);
+    }
+    if (more.length) apps.push({ kind: 'folder', id: '__more', title: T('moreApps'), icon: null, children: more });
+    for (i = 0; i < (cat.inputs || []).length; i++) {
+      var d = cat.inputs[i];
+      if (d.hidden) continue;
+      inputs.push({ kind: 'input', id: d.id, title: d.title, icon: null, port: d.port, tuner: d.tuner });
+    }
+    mainGrid.build([{ title: null, items: apps }, { title: T('inputs'), items: inputs }], cols());
+    var pos = lastFocus ? mainGrid.locate(lastFocus.kind, lastFocus.id) : null;
+    if (pos) mainGrid.focus(pos[0], pos[1]); else mainGrid.focus(0, 0);
+    if (mode === 'folder') {
+      var f = mainGrid.locate('folder', '__more');
+      if (f) { folderItem = mainGrid.rows[f[0]].cells[f[1]].item; buildFolder(); folderGrid.focus(folderGrid.r, folderGrid.c); }
+      else closeFolder();
+    }
+  }
+
+  function loadWeather() {
+    if (!G.weather) return;
+    G.weather(function (err, w) {
+      var txt = '';
+      if (!err && w && w.temp != null) {
+        txt = Math.round(w.temp) + '°';
+        if (w.condition) txt += '  ' + w.condition;
+        if (w.city) txt += ' · ' + w.city;
+      }
+      $('weather').textContent = txt;
+      $('cc-weather').textContent = txt;
+    });
+  }
+
+  // ================================================================ Uhr
+  var hour12 = false;   // wie in Glasshouse eingestellt
+  var clockTimer = null;
+  function clock() {
+    var d = new Date();
+    var h = d.getHours();
+    if (hour12) h = h % 12 || 12;
+    var t = h + ':' + pad2(d.getMinutes());
+    var ds = LANG === 'de'
+      ? T('days')[d.getDay()] + ', ' + d.getDate() + '. ' + T('months')[d.getMonth()]
+      : T('days')[d.getDay()] + ', ' + d.getDate() + ' ' + T('months')[d.getMonth()];
+    $('clock').textContent = t; $('cc-time').textContent = t;
+    $('date').textContent = ds; $('cc-date').textContent = ds;
+    if (settings.appearance === 'auto') applyAppearance();
+  }
+  function startClock() {
+    clock();
+    clearInterval(clockTimer);
+    clockTimer = setInterval(clock, 15000);
+  }
+
+  // ================================================================ Aktionen
+  function activate(item, cell) {
+    if (cell) {
+      var e = cell.el;
+      setFlag(e, 'press', true);
+      setTimeout(function () { setFlag(e, 'press', false); }, 180);
+    }
+    if (item.kind === 'folder') return openFolder(item);
+    G.open(item.kind, item.id, function (err) {
+      if (err) toast(T('cantOpen').replace('{t}', item.title) + (err.message ? ': ' + err.message : ''));
+    });
+  }
+
+  function openFolder(item) {
+    folderItem = item;
+    buildFolder();
+    mode = 'folder';
+    mainGrid.active = false; folderGrid.active = true;
+    $('folder').className = 'open';
+    setFlag(document.body, 'infolder', true);
+    folderGrid.focus(0, 0);
+  }
+  function buildFolder() { folderGrid.build([{ title: null, items: folderItem.children }], cols()); }
+  function closeFolder() {
+    mode = 'grid';
+    folderGrid.active = false; mainGrid.active = true;
+    $('folder').className = '';
+    setFlag(document.body, 'infolder', false);
+    var c = mainGrid.cur();
+    if (c) ambient(c.item);
+  }
+
+  // ================================================================ Kontrollzentrum
+  var ccItems = [], ccFocus = 0, ccPrevMode = 'grid', haCache = null;
+  function openCC() {
+    if (mode === 'cc') return;
+    ccPrevMode = mode;
+    mode = 'cc';
+    mainGrid.active = folderGrid.active = false;
+    $('cc').className = 'lg open';
+    clock();
+    ccFocus = 0;
+    buildCC();
+    refreshHA();
+  }
+  function closeCC() {
+    mode = ccPrevMode;
+    $('cc').className = 'lg';
+    if (mode === 'folder') folderGrid.active = true; else mainGrid.active = true;
+  }
+  function refreshHA() {
+    if (!(G.ha && G.ha.entities)) return;
+    G.ha.entities(function (err, list) { haCache = err ? [] : (list || []); if (mode === 'cc') buildCC(); });
+  }
+  function buildCC() {
+    var keepKey = ccItems[ccFocus] ? ccItems[ccFocus].key : null;
+    var inner = $('cc-inner');
+    inner.innerHTML = '';
+    ccItems = [];
+    function add(key, icon, title, sub, right, action, opt) {
+      opt = opt || {};
+      var e = el('div', 'cc-item' + (opt.ro ? ' ro' : ''));
+      e.appendChild(el('div', 'ic' + (opt.on ? ' on' : ''), icon));
+      e.appendChild(el('div', 't' + (sub ? '' : ' solo'), title));
+      if (sub) e.appendChild(el('div', 's', sub));
+      if (right) e.appendChild(el('div', 'v', right));
+      inner.appendChild(e);
+      ccItems.push({ key: key, el: e, action: action });
+    }
+    inner.appendChild(el('div', 'cc-sec', T('secTv')));
+    add('appearance', settings.appearance === 'dark' ? '☾' : (settings.appearance === 'light' ? '☀' : '◐'),
+      T('appearance'), T(settings.appearance), null, cycleAppearance);
+    add('size', '⊞', T('size'), settings.size === 'large' ? T('large') : T('standard'), null, toggleSize);
+    add('lghome', '⌂', T('lgHome'), T('lgHomeSub'), null, function () { closeCC(); if (G.lgHome) G.lgHome(); });
+    add('reload', '↻', T('refresh'), T('refreshSub'), null, function () { load(); toast(T('refreshed')); });
+    if (G.ha && G.ha.entities) {
+      inner.appendChild(el('div', 'cc-sec', T('home')));
+      if (haCache === null) add('loading', '…', T('haLoading'), null, null, null, { ro: true });
+      else if (!haCache.length) add('none', '–', T('haNone'), T('haNoneSub'), null, null, { ro: true });
+      for (var i = 0; haCache && i < haCache.length; i++) (function (en) {
+        var ro = !!en.readOnly;
+        var sw = !ro && (en.domain === 'light' || en.domain === 'switch' || en.domain === 'fan' || en.domain === 'input_boolean');
+        var ic = en.domain === 'light' ? '✺' : en.domain === 'climate' ? '♨' : en.domain === 'sensor' ? '◔' : '⏻';
+        add('ha:' + en.id, ic, en.name || en.id, en.subText || (sw ? en.valueText : null), sw ? null : (en.valueText || en.state),
+          ro ? null : function () {
+            G.ha.act(en.id, 'toggle', null, function (err) {
+              if (err) toast(T('error') + (err.message || err));
+              setTimeout(refreshHA, 400);
+            });
+          }, { ro: ro, on: sw && !!en.active });
+      })(haCache[i]);
+      if (haCache && haCache.length && G.ha.openBar)
+        add('habar', '≡', T('haAll'), T('haAllSub'), null, function () { closeCC(); G.ha.openBar(); });
+    }
+    var idx = 0;
+    for (var k = 0; k < ccItems.length; k++) if (ccItems[k].key === keepKey) idx = k;
+    ccSel(idx);
+  }
+  function ccSel(i) {
+    if (!ccItems.length) return;
+    i = Math.max(0, Math.min(ccItems.length - 1, i));
+    if (ccItems[ccFocus]) setFlag(ccItems[ccFocus].el, 'focus', false);
+    ccFocus = i;
+    var e = ccItems[i].el;
+    setFlag(e, 'focus', true);
+    var list = $('cc-list'), off = e.offsetTop + e.offsetHeight - list.offsetHeight + 2 * vh();
+    $('cc-inner').style.transform = 'translateY(' + (off > 0 ? -off : 0) + 'px)';
+  }
+
+  // ================================================================ Einstellungen
+  function cycleAppearance() {
+    settings.appearance = settings.appearance === 'auto' ? 'light' : settings.appearance === 'light' ? 'dark' : 'auto';
+    applyAppearance(); saveSettings(); buildCC();
+  }
+  function toggleSize() {
+    settings.size = settings.size === 'large' ? 'standard' : 'large';
+    applySize(); saveSettings(); draw(); buildCC();
+  }
+  function applyAppearance() {
+    var light = settings.appearance === 'light';
+    if (settings.appearance === 'auto') { var h = new Date().getHours(); light = h >= 7 && h < 19; }
+    setFlag(document.body, 'light', light);
+  }
+  function applySize() { setFlag(document.body, 'large', settings.size === 'large'); }
+  // Eigene Schlüssel je Einstellung: so stehen sie auch im Dashboard unter
+  // Home → Home customisation → Launcher settings (siehe launcher.json).
+  function loadSettings(cb) {
+    function take(v) {
+      if (!v || typeof v !== 'object') return;
+      if (v.appearance === 'auto' || v.appearance === 'light' || v.appearance === 'dark') settings.appearance = v.appearance;
+      if (v.size === 'standard' || v.size === 'large') settings.size = v.size;
+    }
+    if (GV >= 2 && G.storage) G.storage.all(function (err, all) {
+      if (!err && all) { take(all.settings); take(all); }   // all.settings: frühere Versionen
+      cb();
+    });
+    else { try { take(JSON.parse(localStorage.getItem('glass-dock') || 'null')); } catch (e) {} cb(); }
+  }
+  function saveSettings() {
+    if (GV >= 2 && G.storage) {
+      G.storage.set('appearance', settings.appearance, function () {});
+      G.storage.set('size', settings.size, function () {});
+    } else try { localStorage.setItem('glass-dock', JSON.stringify(settings)); } catch (e) {}
+  }
+
+  // ================================================================ Tasten
+  var K = { LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, OK: 13, BACK: 461, ESC: 27, BKSP: 8, RED: 403, BLUE: 406 };
+  function okFromClick() { onKey({ keyCode: K.OK, preventDefault: function () {} }); }
+  document.addEventListener('keydown', function (e) { onKey(e); });
+  function onKey(e) {
+    var k = e.keyCode;
+    var back = k === K.BACK || k === K.ESC || k === K.BKSP;
+    if (k === K.BLUE) { if (mode === 'cc') closeCC(); else openCC(); }
+    else if (mode === 'cc') {
+      if (k === K.UP) ccSel(ccFocus - 1);
+      else if (k === K.DOWN) ccSel(ccFocus + 1);
+      else if (k === K.OK) { var it = ccItems[ccFocus]; if (it && it.action) it.action(); }
+      else if (back || k === K.LEFT) closeCC();
+      else if (k !== K.RIGHT) return;
+    } else {
+      var grid = mode === 'folder' ? folderGrid : mainGrid;
+      if (k === K.LEFT) grid.move(0, -1);
+      else if (k === K.RIGHT) grid.move(0, 1);
+      else if (k === K.UP) grid.move(-1, 0);
+      else if (k === K.DOWN) grid.move(1, 0);
+      else if (k === K.OK) { var c = grid.cur(); if (c) activate(c.item, c); }
+      else if (k === K.RED) grid.focus(0, 0);
+      else if (back) {
+        if (mode === 'folder') closeFolder();
+        else if (mainGrid.r > 0) mainGrid.focus(0, mainGrid.c);   // Zurück springt nach oben
+        else openCC();
+      } else return;
+    }
+    e.preventDefault();
+  }
+
+  // Nur Tasten bedienen den Launcher. Zeigt die Magic Remote ihren Zeiger, kommt OK
+  // manchmal nur als Klick an: dann wirkt er wie OK auf die fokussierte Kachel,
+  // egal wohin der Zeiger zeigt. Hover und Mausrad tun nichts.
+  var lastOk = 0;
+  document.addEventListener('keydown', function (e) { if (e.keyCode === K.OK) lastOk = new Date().getTime(); }, true);
+  document.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (new Date().getTime() - lastOk < 400) return;
+    okFromClick();
+  }, true);
+  document.addEventListener('mousewheel', function (e) { e.preventDefault(); }, true);
+
+  // ================================================================ Glasshouse-Ereignisse
+  G.onHome(function () {
+    if (mode === 'cc') closeCC();
+    if (mode === 'folder') closeFolder();
+    mainGrid.focus(0, 0);
+  });
+  G.onChanged(load);
+  // Einstellungen im Dashboard geändert
+  if (G.storage && G.storage.onChange) G.storage.onChange(function () {
+    var oldSize = settings.size;
+    loadSettings(function () {
+      applyAppearance(); applySize();
+      if (settings.size !== oldSize) draw();
+      if (mode === 'cc') buildCC();
+    });
+  });
+  G.onCovered(function (covered) {
+    if (covered) {
+      clearInterval(clockTimer);
+      clearTimeout(ambTimer);
+      setFlag(document.body, 'paused', true);
+    } else {
+      setFlag(document.body, 'paused', false);
+      startClock();
+      load();
+    }
+  });
+
+  // ================================================================ Start
+  $('hero-sub').textContent = T('connecting');
+  $('folder-title').textContent = T('moreApps');
+  $('demo').textContent = T('demo');
+  if (DEMO) $('demo').style.display = 'block';
+  loadSettings(function () { applyAppearance(); applySize(); startClock(); load(); });
+})();
+</script>
+</body>
+</html>

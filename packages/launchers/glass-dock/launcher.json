@@ -1,0 +1,37 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "author": "Mindsuk",
+  "license": "MIT",
+  "accent": "#5ac8fa",
+  "main": "index.html",
+  "settings": [
+    {
+      "key": "appearance",
+      "type": "select",
+      "label": { "en": "Appearance", "de": "Darstellung" },
+      "help": { "en": "Automatic is light from 7:00 to 19:00 and dark otherwise.", "de": "Automatisch ist von 7 bis 19 Uhr hell, sonst dunkel." },
+      "options": [
+        { "value": "auto", "label": { "en": "Automatic", "de": "Automatisch" } },
+        { "value": "light", "label": { "en": "Light", "de": "Hell" } },
+        { "value": "dark", "label": { "en": "Dark", "de": "Dunkel" } }
+      ],
+      "default": "auto"
+    },
+    {
+      "key": "size",
+      "type": "select",
+      "label": { "en": "Icon size", "de": "Symbolgröße" },
+      "options": [
+        { "value": "standard", "label": { "en": "Standard, 6 a row", "de": "Standard, 6 pro Reihe" } },
+        { "value": "large", "label": { "en": "Large, 5 a row", "de": "Groß, 5 pro Reihe" } }
+      ],
+      "default": "standard"
+    }
+  ],
+  "name": { "en": "Glass Dock", "de": "Glass Dock" },
+  "description": {
+    "en": "A glass dock of wide app tiles under a full-screen shelf in the colours of the app in focus, with a large clock, the weather and a control centre for appearance, icon size and Home Assistant. Logos are brought to one size, and your own card icons fill the tiles. German and English.",
+    "de": "Ein Glas-Dock mit breiten App-Kacheln unter einem bildschirmfüllenden Bereich in den Farben der gewählten App, mit großer Uhr, Wetter und einem Kontrollzentrum für Darstellung, Symbolgröße und Home Assistant. Logos werden auf eine Größe gebracht, eigene Kachelbilder füllen die Kacheln. Deutsch und Englisch."
+  }
+}
