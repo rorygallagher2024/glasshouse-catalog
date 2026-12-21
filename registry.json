@@ -5,6 +5,11 @@
   "items": [
     {
       "kind": "screensaver",
+      "id": "pelagia",
+      "path": "packages/screensavers/pelagia"
+    },
+    {
+      "kind": "screensaver",
       "id": "pigs",
       "path": "packages/screensavers/pigs"
     },
