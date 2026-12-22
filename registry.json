@@ -355,13 +355,13 @@
       "kind": "addon",
       "id": "scoreboard",
       "repo": "Kingcool88/Glasshouse-scoreboard",
-      "tag": "v1.0.1",
-      "downloadUrl": "https://github.com/Kingcool88/Glasshouse-scoreboard/releases/download/v1.0.1/com.tvweb.addon.scoreboard_1.0.1_all.ipk",
-      "sha256": "951431539f3df068b65d7e0aeda4afbd2f67714876658d2cd27c3a2cd66d902d",
-      "sourceUrl": "https://github.com/Kingcool88/Glasshouse-scoreboard/tree/v1.0.1",
+      "tag": "v1.0.2",
+      "downloadUrl": "https://github.com/Kingcool88/Glasshouse-scoreboard/releases/download/v1.0.2/com.tvweb.addon.scoreboard_1.0.2_all.ipk",
+      "sha256": "57d4581758e14805cad31cf93eeab1973d3d86ee0bfed5987d02b8f69b419e3e",
+      "sourceUrl": "https://github.com/Kingcool88/Glasshouse-scoreboard/tree/v1.0.2",
       "author": "Kingcool88",
       "license": "MIT",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": { "en": "Scoreboard", "sv": "Resultattavla" },
       "description": {
         "en": "Today's matches, or a goal as it happens, in a corner over whatever is on screen, sent by your Home Assistant. A remote button opens the board. It fetches nothing itself: its README says what to send it, and has blueprints that do.",
@@ -369,7 +369,7 @@
       },
       "permissions": ["messages"],
       "requires": { "api": 3, "glasshouse": "0.189.0" },
-      "size": 17740
+      "size": 17940
     }
   ]
 }
