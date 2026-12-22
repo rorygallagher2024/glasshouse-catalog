@@ -16,7 +16,7 @@ from pathlib import PurePosixPath
 from urllib.parse import urlparse
 
 # The add-on API level the current Glasshouse serves.
-API_LEVEL = 2
+API_LEVEL = 3
 APP_PREFIX = 'com.tvweb.addon.'
 MAX_IPK_BYTES = 30 * 1024 * 1024
 MAX_FILES = 5000
@@ -27,10 +27,9 @@ ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,31}$')
 VERSION_RE = re.compile(r'^[0-9]+(\.[0-9]+)*$')
 REQUIRES_KEYS = ('glasshouse', 'api', 'webos')
 # What an add-on can ask for beyond the open API, as Glasshouse knows them
-# (PERMISSIONS in server/lib/addons.js), and the first Glasshouse that shows
-# them to the owner and asks before installing.
-PERMISSIONS = ('screen', 'screenImage')
-PERMISSIONS_SINCE = '0.182.0'
+# (PERMISSIONS in server/lib/addons.js), each with the first Glasshouse that
+# has it, shows it to the owner and asks before installing.
+PERMISSIONS = {'screen': '0.182.0', 'screenImage': '0.182.0', 'messages': '0.189.0'}
 IPK_MEMBERS = ('debian-binary', 'control.tar.gz', 'data.tar.gz')
 
 
@@ -91,7 +90,7 @@ def check_permissions(perms: object, where: str) -> list[str]:
         return [f'{where} "permissions" must be a list']
     errors = []
     for p in perms:
-        if p not in PERMISSIONS:
+        if not isinstance(p, str) or p not in PERMISSIONS:
             errors.append(f'{where} permission {p!r} is not one Glasshouse knows ({", ".join(PERMISSIONS)})')
     return errors
 
@@ -123,9 +122,11 @@ def check_entry(raw: dict, allow_http_localhost: bool = False) -> tuple[list[str
     if isinstance(perms, list) and perms:
         req = raw.get('requires') if isinstance(raw.get('requires'), dict) else {}
         gv = req.get('glasshouse')
-        if not isinstance(gv, str) or not VERSION_RE.match(gv.strip()) or _ver(gv) < _ver(PERMISSIONS_SINCE):
-            errors.append(f'an add-on with permissions needs "requires": {{ "glasshouse": "{PERMISSIONS_SINCE}" }} or later, '
-                          'the first Glasshouse that asks the owner before installing it')
+        known = [p for p in perms if isinstance(p, str) and p in PERMISSIONS]
+        since = max((PERMISSIONS[p] for p in known), key=_ver, default=min(PERMISSIONS.values(), key=_ver))
+        if not isinstance(gv, str) or not VERSION_RE.match(gv.strip()) or _ver(gv) < _ver(since):
+            errors.append(f'an add-on with permissions {", ".join(known)} needs "requires": {{ "glasshouse": "{since}" }} or later, '
+                          'the first Glasshouse that has them and asks the owner before installing it')
     return errors, warnings
 
 

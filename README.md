@@ -88,7 +88,8 @@ version is reviewed again.
 - `appinfo.json` names an `icon`. webOS installs an app without one but never
   lists or opens it.
 - An `addon.json` beside `appinfo.json` gives the add-on API level as a whole
-  number in `"api"`. Glasshouse serves level 1, so `"api": 1` for now.
+  number in `"api"`, 1 to 3. Use the lowest level that has what the add-on
+  uses, so that older versions of Glasshouse can offer it.
 - No background services, no native code (no ELF file anywhere in the
   package) and no links.
 - The entry needs a `sourceUrl` pointing at the tagged source, which is what
@@ -149,9 +150,11 @@ also needs `sourceUrl`:
 
 An add-on that declares `permissions` in its `addon.json` lists the same ones
 in its entry, such as `"permissions": ["screen"]`, so the card shows them
-before installing. It also needs `"glasshouse": "0.182.0"` or later in
-`requires`, the first version that asks the owner to agree. The checks
-compare the entry with the package.
+before installing. It also needs, in `requires`, the first version of
+Glasshouse that has them and asks the owner to agree, or a later one:
+`"glasshouse": "0.182.0"` for `screen` and `screenImage`, and `"0.189.0"` for
+`messages`, which lets the owner's Home Assistant send the add-on messages
+and needs `"api": 3`. The checks compare the entry with the package.
 
 ## Launchers kept in this repository
 

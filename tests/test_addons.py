@@ -144,11 +144,18 @@ class EntryFields(unittest.TestCase):
         errors, _ = addon_rules.check_entry(good_entry(permissions=['files'], requires=newer))
         self.assertTrue(any("'files' is not one Glasshouse knows" in e for e in errors), errors)
         self.assertEqual(addon_rules.check_entry(good_entry(permissions=[])), ([], []))
+        errors, _ = addon_rules.check_entry(good_entry(permissions=[['screen']], requires=newer))
+        self.assertTrue(errors)
+        # Messages came later than the others, with API level 3.
+        messages = {'glasshouse': '0.189.0', 'api': 3}
+        self.assertEqual(addon_rules.check_entry(good_entry(permissions=['messages'], requires=messages)), ([], []))
+        errors, _ = addon_rules.check_entry(good_entry(permissions=['screen', 'messages'], requires={'glasshouse': '0.188.2', 'api': 3}))
+        self.assertTrue(any('0.189.0' in e for e in errors), errors)
         self.assertEqual(addon_rules.check_entry(good_entry(permissions=['screen', 'screenImage'], requires=newer)), ([], []))
 
     def test_requires(self):
         bad = [
-            {'api': 3}, {'api': 0}, {'api': True}, {'api': '1'}, {'api': 1.5},
+            {'api': 4}, {'api': 0}, {'api': True}, {'api': '1'}, {'api': 1.5},
             {'glasshouse': 2}, {'glasshouse': 'latest'},
             {'webos': '4'}, {'webos': 0},
         ]
@@ -213,7 +220,7 @@ class Package(unittest.TestCase):
         for api in ('1', 1.5, True, 0):
             with self.subTest(api=api):
                 self.assertError(make_ipk(addon_json={'api': api}), '"api" must be a whole number')
-        self.assertError(make_ipk(addon_json={'api': 3}), 'API level 3')
+        self.assertError(make_ipk(addon_json={'api': 4}), 'API level 4')
         self.assertError(make_ipk(addon_json={}), '"api" must be a whole number')
 
     def test_links_and_unsafe_paths(self):
@@ -353,7 +360,7 @@ class BuildCatalog(unittest.TestCase):
     def test_addon_rules_fail_the_build(self):
         no_src = good_entry()
         del no_src['sourceUrl']
-        for entry in (no_src, good_entry(requires={'api': 3}), good_entry(id='Bad_Id')):
+        for entry in (no_src, good_entry(requires={'api': 4}), good_entry(id='Bad_Id')):
             with self.subTest(entry=entry.get('id')), self.assertRaises(SystemExit):
                 self.build([entry])
 
