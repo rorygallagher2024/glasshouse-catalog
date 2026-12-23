@@ -77,6 +77,46 @@
       "size": 3102358
     },
     {
+      "kind": "screensaver",
+      "id": "last-beam",
+      "repo": "razas-mvp/glasshouse-last-beam",
+      "tag": "v1.0.1",
+      "downloadUrl": "https://github.com/razas-mvp/glasshouse-last-beam/releases/download/v1.0.1/last-beam-1.0.1.zip",
+      "sha256": "5099c6d37017acf2cba5646f0dad7120c31378cf8f28bdf02420fcc3ccb3d690",
+      "author": "razas-mvp",
+      "license": "MIT",
+      "version": "1.0.1",
+      "name": {
+        "en": "Last Beam"
+      },
+      "description": {
+        "en": "The last beam of daylight reaching down into black water, wandering slowly, with drifting flakes that catch the light. Goes with the Abyss launcher.",
+        "ar": "آخر شعاع من ضوء النهار ينزل في مياه سوداء ويتجوّل ببطء، فتلمع فيه رقائق عائمة. يتناسق مع مشغّل Abyss.",
+        "cs": "Poslední paprsek denního světla sestupuje do černé vody a pomalu se toulá, zatímco v něm září unášené vločky. Ladí se spouštěčem Abyss.",
+        "de": "Der letzte Strahl Tageslicht reicht hinab in schwarzes Wasser und wandert langsam umher, während treibende Flocken in ihm aufleuchten. Passt zum Launcher Abyss.",
+        "es": "El último rayo de luz del día desciende por el agua negra y vaga despacio, con copos a la deriva que atrapan la luz. A juego con el lanzador Abyss.",
+        "fi": "Päivänvalon viimeinen säde laskeutuu mustaan veteen ja vaeltaa hitaasti, ja ajelehtivat hiutaleet välähtävät sen valossa. Sopii yhteen Abyss-käynnistimen kanssa.",
+        "fr": "Le dernier rayon du jour descend dans une eau noire et erre lentement, tandis que des flocons à la dérive accrochent la lumière. Assorti au lanceur Abyss.",
+        "hu": "A nappali fény utolsó sugara leér a fekete vízbe, és lassan vándorol, miközben a sodródó pelyhek megcsillannak benne. Az Abyss indítóhoz illik.",
+        "it": "L’ultimo raggio di luce del giorno scende nell’acqua nera e vaga lentamente, mentre fiocchi alla deriva catturano la luce. Si abbina al launcher Abyss.",
+        "lt": "Paskutinis dienos šviesos spindulys lėtai klajoja juodame vandenyje, o jame sužimba plūduriuojančios dalelės. Dera prie paleidyklės „Abyss“.",
+        "nl": "De laatste straal daglicht reikt omlaag in zwart water en dwaalt langzaam rond, terwijl zwevende vlokken het licht vangen. Past bij het startscherm Abyss.",
+        "pl": "Ostatni promień dziennego światła sięga w głąb czarnej wody i powoli wędruje, a dryfujące płatki rozbłyskują w jego blasku. Pasuje do launchera Abyss.",
+        "pt": "O último raio de luz do dia desce pela água negra e vagueia devagar, com flocos à deriva que apanham a luz. Combina com o launcher Abyss.",
+        "pt-br": "O último raio de luz do dia desce pela água negra e vagueia devagar, com flocos à deriva que captam a luz. Combina com o launcher Abyss.",
+        "ru": "Последний луч дневного света уходит вглубь чёрной воды и медленно блуждает, а в нём вспыхивают плывущие хлопья. Сочетается с лаунчером Abyss.",
+        "sr": "Poslednji zrak dnevne svetlosti spušta se u crnu vodu i polako luta, dok pahulje koje plutaju svetlucaju u njemu. Slaže se uz pokretač Abyss.",
+        "sv": "Dagsljusets sista stråle når ner i svart vatten och vandrar långsamt, medan drivande flingor fångar ljuset. Passar ihop med startskärmen Abyss.",
+        "tr": "Gün ışığının son huzmesi siyah suyun derinliklerine uzanıp yavaşça gezinir, süzülen tanecikler ışığı yakalar. Abyss başlatıcısına eşlik eder.",
+        "vi": "Tia sáng cuối cùng của ban ngày rọi xuống làn nước đen, chậm rãi lang thang, với những hạt bụi trôi lững lờ bắt sáng. Hợp với trình khởi chạy Abyss."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/razas-mvp/glasshouse-last-beam/v1.0.1/preview.jpg",
+      "requires": {
+        "webos": 4
+      },
+      "size": 279038
+    },
+    {
       "kind": "nosignal",
       "id": "dvd",
       "path": "packages/nosignals/dvd"
