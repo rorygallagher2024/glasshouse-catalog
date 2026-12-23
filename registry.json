@@ -322,17 +322,17 @@
       "kind": "launcher",
       "id": "abyss",
       "repo": "razas-mvp/glasshouse-abyss",
-      "tag": "v1.2.1",
-      "downloadUrl": "https://github.com/razas-mvp/glasshouse-abyss/releases/download/v1.2.1/abyss-1.2.1.zip",
-      "sha256": "45f84574635c76b06ac03f710b1e9afe8bc394ff5f9bee0691180b5b3a8e75fa",
+      "tag": "v1.2.2",
+      "downloadUrl": "https://github.com/razas-mvp/glasshouse-abyss/releases/download/v1.2.2/abyss-1.2.2.zip",
+      "sha256": "d3f18c517d299707d1acd8452addd773d72a795b7646f41affd7dd77b9f1d273",
       "author": "razas-mvp",
       "license": "MIT",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "name": { "en": "Abyss" },
       "description": { "en": "Apps and inputs as bubbles in the deep sea. The water follows the clock: near the sunlit surface at noon, down into the midnight zone at midnight, with glowing jellyfish, the weather overhead and moonlight at night." },
-      "previewUrl": "https://raw.githubusercontent.com/razas-mvp/glasshouse-abyss/v1.2.1/preview.png",
+      "previewUrl": "https://raw.githubusercontent.com/razas-mvp/glasshouse-abyss/v1.2.2/preview.png",
       "requires": { "webos": 9, "glasshouse": "0.184.0" },
-      "size": 1903315
+      "size": 2109541
     },
     {
       "kind": "addon",
