@@ -77,6 +77,28 @@
       "size": 3102358
     },
     {
+      "kind": "screensaver",
+      "id": "last-beam",
+      "repo": "razas-mvp/glasshouse-last-beam",
+      "tag": "v1.0.0",
+      "downloadUrl": "https://github.com/razas-mvp/glasshouse-last-beam/releases/download/v1.0.0/last-beam-1.0.0.zip",
+      "sha256": "8f49088da10d127f38a810923f610cd17820a20093546e5912a4cbbccc3b7763",
+      "author": "razas-mvp",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Last Beam"
+      },
+      "description": {
+        "en": "The last beam of daylight reaching down into black water, wandering slowly, with drifting flakes that catch the light. Goes with the Abyss launcher."
+      },
+      "previewUrl": "https://raw.githubusercontent.com/razas-mvp/glasshouse-last-beam/v1.0.0/preview.jpg",
+      "requires": {
+        "webos": 4
+      },
+      "size": 277485
+    },
+    {
       "kind": "nosignal",
       "id": "dvd",
       "path": "packages/nosignals/dvd"
