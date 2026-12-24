@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "settings": [
+    { "key": "seconds", "type": "number", "label": "Seconds on each colour while playing", "min": 2, "max": 30, "step": 1, "default": 5 }
+  ],
+  "actions": [
+    { "id": "colours", "label": "Colours" },
+    { "id": "greys", "label": "Greys" },
+    { "id": "auto", "label": "Play all" }
+  ]
+}
