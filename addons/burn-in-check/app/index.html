@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Burn-in check</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #111214; color: #f0f1f3; font-family: "LG Smart UI", "Helvetica Neue", Arial, sans-serif; }
+  #start { position: absolute; left: 560px; top: 186px; width: 800px; box-sizing: border-box; padding: 44px 40px 36px; border-radius: 36px; border: 2px solid rgba(255, 255, 255, .16);
+    background: -webkit-linear-gradient(top, #2a2b2f, #17181a); background: linear-gradient(180deg, #2a2b2f, #17181a); }
+  h1 { margin: 0 12px 10px; font-size: 46px; font-weight: 600; }
+  p { margin: 0 12px; font-size: 27px; line-height: 38px; color: #b9bdc6; }
+  #rows { margin: 30px 0 26px; }
+  .row { position: relative; height: 104px; margin-top: 12px; padding: 0 32px; border-radius: 22px; border: 2px solid rgba(255, 255, 255, .08); background: #232528; }
+  .row .nm { position: absolute; left: 32px; top: 17px; font-size: 32px; line-height: 38px; font-weight: 600; }
+  .row .sub { position: absolute; left: 32px; top: 57px; font-size: 24px; line-height: 30px; color: #b9bdc6; }
+  .row .chips { position: absolute; right: 32px; top: 38px; }
+  .chips i { display: block; float: left; width: 26px; height: 26px; margin-left: 6px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(128, 128, 128, .5); }
+  .row.on { background: #fafbfd; color: #14161a; border-color: #fafbfd; }
+  .row.on .sub { color: #4a4f59; }
+  #field { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
+  #tag { position: absolute; left: 50%; bottom: 72px; width: 900px; margin-left: -450px; box-sizing: border-box; padding: 22px 32px; border-radius: 28px; text-align: center; background: rgba(17, 18, 20, .94); display: none; }
+  #tag b { display: block; font-size: 34px; line-height: 42px; font-weight: 600; }
+  #tag span { display: block; margin-top: 4px; font-size: 25px; line-height: 34px; color: #c5c9d1; }
+</style>
+</head>
+<body>
+<div id="start">
+  <h1>Burn-in check</h1>
+  <p>Look for a shape that stays in the same place as the colour changes, such as a channel logo or a scoreboard.</p>
+  <div id="rows"></div>
+  <p>Faint vertical bands on the darkest greys are common on OLED TVs, and are not burn-in.</p>
+</div>
+<div id="field"></div>
+<div id="tag"><b></b><span></span></div>
+<script src="burnin.js"></script>
+</body>
+</html>

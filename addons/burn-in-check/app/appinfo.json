@@ -1,0 +1,17 @@
+{
+  "id": "com.tvweb.addon.burn-in-check",
+  "version": "1.0.0",
+  "vendor": "Glasshouse",
+  "type": "web",
+  "main": "index.html",
+  "title": "Burn-in check",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#111214",
+  "resolution": "1920x1080",
+  "defaultWindowType": "overlay",
+  "transparent": true,
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "disableBackHistoryAPI": true
+}
