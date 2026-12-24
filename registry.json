@@ -410,6 +410,27 @@
       "permissions": ["messages"],
       "requires": { "api": 3, "glasshouse": "0.189.0" },
       "size": 17940
+    },
+    {
+      "kind": "addon",
+      "id": "burn-in-check",
+      "repo": "rorygallagher2024/glasshouse-catalog",
+      "tag": "burn-in-check-v1.0.0",
+      "downloadUrl": "https://github.com/rorygallagher2024/glasshouse-catalog/releases/download/burn-in-check-v1.0.0/com.tvweb.addon.burn-in-check_1.0.0_all.ipk",
+      "sha256": "d3861d481944ce5d35049790ddd583abb3871ad05b638b7ee1720006bbff5594",
+      "sourceUrl": "https://github.com/rorygallagher2024/glasshouse-catalog/tree/burn-in-check-v1.0.0/addons/burn-in-check",
+      "author": "rorygallagher2024",
+      "license": "MIT",
+      "version": "1.0.0",
+      "name": {
+        "en": "Burn-in check"
+      },
+      "description": {
+        "en": "Fills the screen with one colour or grey at a time, to look for burn-in, stuck pixels and uneven patches. Opens from the Glasshouse dashboard or a remote button."
+      },
+      "requires": {
+        "api": 1
+      }
     }
   ]
 }
