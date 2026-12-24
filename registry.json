@@ -355,6 +355,20 @@
     },
     {
       "kind": "launcher",
+      "id": "free-my-tv",
+      "repo": "lozatto/free-my-tv",
+      "tag": "v2.1.3-glasshouse",
+      "downloadUrl": "https://github.com/lozatto/free-my-tv/releases/download/v2.1.3-glasshouse/free-my-tv-launcher.zip",
+      "sha256": "2a42b196fd7945b53c448adb7ab302628e606fc8ee9896c675512514a399b6be",
+      "author": "lozatto",
+      "license": "MIT",
+      "version": "2.1.0",
+      "name": { "en": "Free My TV" },
+      "description": { "en": "A fast, ad-free home screen for LG webOS TVs. Shows what's trending on your streaming apps with TMDB picks, channels and inputs." },
+      "size": 827515
+    },
+    {
+      "kind": "launcher",
       "id": "frost-home",
       "repo": "udondondong/frost-home",
       "tag": "v1.2.2",
