@@ -3,12 +3,16 @@
  * Plain ES5, as webOS 4's browser needs.
  *
  * Nothing stays on the plain colour: the name fades after a few seconds, as a
- * label left up would hide part of the screen. The TV's own screen saver is
- * left alone, so a colour nobody is looking at does not stay on.
+ * label left up would hide part of the screen.
+ *
+ * It is an overlay window, as newer webOS opens LG's Home when a full-screen
+ * app closes, whatever was behind it. The TV's screen saver may not come on
+ * over a playing picture, so it closes itself when no button is pressed.
  */
 (function () {
   var BASE = 'http://localhost:8080';
   var TAG_MS = 3000;
+  var IDLE_MS = 10 * 60 * 1000;
   var COLOURS = [
     ['Red', '#ff0000'], ['Green', '#00ff00'], ['Blue', '#0000ff'],
     ['Yellow', '#ffff00'], ['Magenta', '#ff00ff'], ['Cyan', '#00ffff']
@@ -24,7 +28,7 @@
     { id: 'greys', name: 'Greys', sub: 'From white down to black', list: GREYS, chips: GREYS },
     { id: 'auto', name: 'Play all', sub: '', list: COLOURS.concat(GREYS), chips: [] }
   ];
-  var focus = 0, mode = null, at = 0, playing = false, seconds = 5, playTimer = null, tagTimer = null;
+  var focus = 0, mode = null, at = 0, playing = false, seconds = 5, playTimer = null, tagTimer = null, idleTimer = null;
   var start = document.getElementById('start'), field = document.getElementById('field'), tag = document.getElementById('tag');
 
   function drawStart() {
@@ -68,6 +72,11 @@
     show(0);
   }
 
+  function awake() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () { window.close(); }, IDLE_MS);
+  }
+
   function choose() { open(focus, MODES[focus].id === 'auto'); }
 
   function readSettings(then) {
@@ -88,6 +97,7 @@
   // Opened from one of the dashboard's buttons or a remote button, it goes
   // straight to those colours.
   function launched() {
+    awake();
     var p = {};
     try { p = JSON.parse((window.PalmSystem && window.PalmSystem.launchParams) || '{}') || {}; } catch (e) {}
     showStart();
@@ -97,6 +107,7 @@
 
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode;
+    awake();
     if (k === 461 || k === 27) {
       if (mode) showStart(); else window.close();
     } else if (!mode) {
@@ -117,6 +128,7 @@
 
   // The Magic Remote's pointer: a row opens, and a click on a colour goes on.
   document.addEventListener('click', function (e) {
+    awake();
     if (mode) { show(at + 1); return; }
     var n = e.target;
     while (n && n !== document && !(n.getAttribute && n.getAttribute('data-i'))) n = n.parentNode;

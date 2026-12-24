@@ -29,8 +29,9 @@ a channel logo or a scoreboard. It often shows on some colours and not others,
 so look at them all. Faint vertical bands on the darkest greys are common on
 OLED TVs, and are not burn-in.
 
-The TV's own screen saver still comes on if no button is pressed, so a colour
-is not left on the screen.
+It opens over whatever is on the TV, and closing it goes back there. It closes
+by itself after ten minutes without a button, so a colour is not left on the
+screen.
 
 ## Building it
 

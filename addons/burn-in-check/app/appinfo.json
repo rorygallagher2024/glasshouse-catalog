@@ -9,5 +9,9 @@
   "largeIcon": "largeIcon.png",
   "bgColor": "#111214",
   "resolution": "1920x1080",
+  "defaultWindowType": "overlay",
+  "transparent": true,
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
   "disableBackHistoryAPI": true
 }
