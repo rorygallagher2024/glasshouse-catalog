@@ -194,8 +194,8 @@ artwork.
 
 Meridian turns a globe of Earth at night as you move through the list. The
 marker lands on one of 22 cities, which follow the selection and use no
-location data. The globe stops at rest. TVs without WebGL show a still view
-over Paris.
+location data. The globe stops at rest. TVs without WebGL show a still
+globe with no marker.
 
 Up and down move through a list, and left and right switch between Apps,
 Inputs, Live TV and Home. Set the wheel direction to **Vertical** to scroll
