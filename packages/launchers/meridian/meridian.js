@@ -42,7 +42,7 @@
   var globe = new Globe(el('#earth'), requestDraw, ink);
   var lon = -22, lat = 34, city = cities[0], destination = city[2], scroll = 0;
   var listDirty = true, lastDegree, lastCity;
-  var entries = [], list = el('#list'), needle = el('#needle'), pin = el('#pin');
+  var entries = [], list = el('#list'), needle = el('#needle'), pin = el('#pin'), scale = el('#scale');
   function paused() { return hidden || document.hidden; }
   function requestDraw() {
     if (!pending && !paused()) pending = requestAnimationFrame(draw);
@@ -107,16 +107,16 @@
     list.style.opacity = live ? '0' : '1';
     listDirty = live || sliding;
     el('#still').style.display = live ? 'none' : '';
-    var position = live ? lon : cities[0][2];
-    position = ((position % 360 + 540) % 360) - 180;
-    transform(needle, 'translate3d(' + position/10 + 'vw,0,0)');
-    pin.style.opacity = live && moving ? '0' : '1';
-    var place = live ? city : cities[0];
-    if ((!moving || !live) && place !== lastCity) {
-      caption(place);
-      lastCity = place;
+    // The still picture never turns, so it names no place.
+    pin.style.opacity = live && !moving ? '1' : '0';
+    scale.style.opacity = live ? '1' : '0';
+    var position = ((lon % 360 + 540) % 360) - 180;
+    if (live) transform(needle, 'translate3d(' + position/10 + 'vw,0,0)');
+    if (live && !moving && city !== lastCity) {
+      caption(city);
+      lastCity = city;
     }
-    if ((!live || !moving) && lastDegree !== Math.round(position)) {
+    if (live && !moving && lastDegree !== Math.round(position)) {
       lastDegree = Math.round(position);
       el('#longitude').textContent = Math.abs(lastDegree) + '° ' + (lastDegree < 0 ? 'W' : 'E');
     }
@@ -435,8 +435,7 @@
       if (!current) {
         el('#earth').style.opacity = '0';
         el('#still').style.display = '';
-        pin.style.opacity = '0';
-        caption(cities[0]);
+        pin.style.opacity = scale.style.opacity = '0';
         entries.forEach(function (node) { node.style.display = 'none'; });
         el('#hint').textContent = '';
         el('#position').style.display = 'none';

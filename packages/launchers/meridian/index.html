@@ -23,9 +23,10 @@ header{top:5.5vh;width:88vw;line-height:4vw}
 #weather:empty{display:none}
 button{outline:none;background:none;color:#bacad9;font:1.6vw/5.5vh Manrope,sans-serif;cursor:pointer;border:none}
 nav{top:18.2vh;border-bottom:1px solid #34404e;white-space:nowrap}
-nav button{margin-right:2.4vw;padding-bottom:.65vh}
+/* Margins in em here: webOS 2 leaves a vw margin out of a button's width, which cut the labels short. */
+nav button{margin-right:1.5em;padding-bottom:.65vh}
 nav button:last-child{margin-right:0}
-button svg{vertical-align:-.29vw;width:1.75vw;height:1.75vw;margin-right:.55vw;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+button svg{vertical-align:-.29vw;width:1.75vw;height:1.75vw;margin-right:.34375em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 button.active{box-shadow:0 .28vh currentColor}
 button:hover{color:#fff}
 #list{left:3.8vw;top:27vh;width:45vw;height:56vh;overflow:hidden}
@@ -47,7 +48,7 @@ button:hover{color:#fff}
 #place{position:absolute;right:5.2vw;bottom:4.2vw;text-align:right;white-space:nowrap;text-shadow:0 .1vw .3vw #000,0 0 .7vw #000}
 #city{font:2.6vw Outfit,sans-serif;color:white}
 #coords{font:1.28vw Manrope,sans-serif;letter-spacing:.06vw}
-#scale{position:absolute;text-shadow:0 1px 5px #000;right:6vw;width:36vw;bottom:8vh;text-align:center;color:#c4d5e4;font:1.15vw Manrope,sans-serif}
+#scale{opacity:0;position:absolute;text-shadow:0 1px 5px #000;right:6vw;width:36vw;bottom:8vh;text-align:center;color:#c4d5e4;font:1.15vw Manrope,sans-serif}
 #rule{height:1.35vw;background:repeating-linear-gradient(90deg,#849aaf 0,#849aaf 1px,transparent 1px,transparent 3.6vw) center bottom/100% 100% no-repeat,
 repeating-linear-gradient(90deg,#849aaf 0,#849aaf 1px,transparent 1px,transparent .72vw) center bottom/100% 45% no-repeat;border-right:1px solid #849aaf}
 #needle{position:absolute;bottom:0;left:50%;height:2vw;width:.16vw}
