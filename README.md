@@ -156,6 +156,33 @@ Glasshouse that has them and asks the owner to agree, or a later one:
 `messages`, which lets the owner's Home Assistant send the add-on messages
 and needs `"api": 3`. The checks compare the entry with the package.
 
+## Screen savers kept in this repository
+
+<details>
+<summary>Analogue clock</summary>
+
+Fifty watch dials in eleven groups, from dress watches and engraved dials to
+divers, chronographs and the northern lights. Pick one under **Clock** once
+the screen saver is chosen. Depending on the dial, it shows the date, the
+weather, the moon phase or running seconds.
+
+![Eight of the dials](docs/analog-clock-closeup.jpg)
+
+The weather is the one set for Glasshouse Home; with none set, the rest of the
+dial works as before. The date follows the TV's language and region. Names are
+in 19 languages.
+
+For OLED, the background is black and the clock never stops drifting.
+
+![All fifty dials](docs/analog-clock-dials.jpg)
+
+The dials are original drawings under the MIT licence. The fonts are subsets
+of [Jost](https://github.com/indestructible-type/Jost) and
+[Cormorant](https://github.com/CatharsisFonts/Cormorant), under the
+[SIL Open Font License](packages/screensavers/analog-clock/OFL.txt).
+
+</details>
+
 ## Launchers kept in this repository
 
 [Meridian](packages/launchers/meridian), [Prism 3D](packages/launchers/prism-3d)

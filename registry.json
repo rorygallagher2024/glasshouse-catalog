@@ -15,6 +15,11 @@
     },
     {
       "kind": "screensaver",
+      "id": "analog-clock",
+      "path": "packages/screensavers/analog-clock"
+    },
+    {
+      "kind": "screensaver",
       "id": "toasters",
       "repo": "mios01/Toasters",
       "tag": "v1.0.2",
