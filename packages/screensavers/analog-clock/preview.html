@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Analogue clock</title>
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+canvas { display: block; width: 100vw; height: 56.25vw; }
+</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<script src="Design.js"></script>
+<script src="preview-art.js"></script>
+<script>
+/*
+ * The clock of main.qml in a page, for the dashboard: the same design, layout
+ * and shaders, with example weather and the pictures at half size. The clock
+ * is shown close up; the small screen in the corner shows its size and drift.
+ *
+ * The page around it sends { choice, locale, clock12 }; nothing goes back but
+ * "ready". ART holds the pictures and fonts as data URLs, because a sandboxed
+ * page may not use files, even its own, in WebGL.
+ */
+(function () {
+    "use strict";
+    var screen = document.getElementById("screen"), page = screen.getContext("2d");
+    var clock = document.createElement("canvas"), ctx = clock.getContext("2d");   // the whole clock, hands and all
+    var CLOSE = 0.88;   // of the frame's height
+    var PACE = 8;       // the small screen drifts this much faster, or it would seem to stand still
+    var WEATHER = { condition: "partlycloudy", temp: 3, low: -2, high: 5 };
+    var d = decode(""), locale = "en-US", hour12 = false;
+    var along = { x: 0.62, y: 0.45, size: 0 }, last = Date.now();
+    var dial = document.createElement("canvas"), dialKey = "";
+
+    // ---- pictures, colored by the shaders of main.qml ------------------------
+
+    var images = {};
+    // The picture if it is ready; if not, it is fetched and all is drawn again.
+    function image(name) {
+        var i = images[name];
+        if (!i) {
+            i = images[name] = new Image();
+            i.onload = function () { i.ready = true; dialKey = ""; draw(); };
+            i.src = ART.pictures[name];
+        }
+        return i.ready ? i : null;
+    }
+
+    var board = document.createElement("canvas"), gl, programs = {}, textures = {}, painted = {};
+    board.width = board.height = 256;
+    gl = board.getContext("webgl2", { premultipliedAlpha: true }) || board.getContext("webgl", { premultipliedAlpha: true });
+    var HEAD = "precision highp float; varying vec2 at; uniform sampler2D source;\n";
+    var METAL = "vec3 metalOf(float l) { return l < 0.55 ? mix(dark, mid, l / 0.55) : mix(mid, shine, (l - 0.55) / 0.45); }\n";
+    var SHADERS = {
+        metal: "uniform vec3 dark, mid, shine, lume;\n" + METAL +
+            "void main() { vec4 t = texture2D(source, at); vec3 c = t.a > 0.0 ? t.rgb / t.a : vec3(0.0);" +
+            " gl_FragColor = vec4((metalOf(c.r) * min(c.g, 1.0) + lume * c.b) * t.a, t.a); }",
+        hand: "uniform vec3 dark, mid, shine, lume; uniform float leftLight, rightLight;\n" + METAL +
+            "void main() { vec4 t = texture2D(source, at); vec3 c = t.a > 0.0 ? t.rgb / t.a : vec3(0.0);" +
+            " float l = min(c.r * leftLight + c.g * rightLight, 1.0);" +
+            " gl_FragColor = vec4((metalOf(l) * min(c.r + c.g, 1.0) + lume * c.b) * t.a, t.a); }",
+        ground: "uniform vec3 first, second; uniform float edge, rim, below;\n" +
+            "void main() { vec3 c = texture2D(source, at).rgb; c *= 1.15 * pow(max(max(c.r, c.g), max(c.b, 0.004)), -0.2); vec2 p = (at - 0.5) * 2.0; float r = length(p);" +
+            " float k = mix(1.0, rim, smoothstep(edge - 0.002, edge + 0.002, r)) * (1.0 - below * smoothstep(0.22, 0.42, p.y));" +
+            " gl_FragColor = vec4((c.r * first + c.g * second + c.b) * k, 1.0) * step(r, 1.0); }",
+        moon: "uniform float edge, side;\n" +
+            "void main() { vec4 t = texture2D(source, at); vec2 p = (at - 0.5) * 2.0 / 0.957; float w = sqrt(max(0.0, 1.0 - p.y * p.y));" +
+            " float lit = smoothstep(-0.05, 0.13, p.x * side - edge * w);" +
+            " gl_FragColor = vec4(t.rgb * vec3(0.93, 0.90, 0.83) * (0.045 + 0.88 * lit), t.a); }"
+    };
+    function program(name) {
+        if (programs[name]) return programs[name];
+        var p = gl.createProgram();
+        [[gl.VERTEX_SHADER, "attribute vec2 corner; varying vec2 at; void main() { at = vec2(corner.x, 1.0 - corner.y); gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0); }"],
+         [gl.FRAGMENT_SHADER, HEAD + SHADERS[name]]].forEach(function (s) {
+            var o = gl.createShader(s[0]);
+            gl.shaderSource(o, s[1]); gl.compileShader(o); gl.attachShader(p, o);
+        });
+        gl.bindAttribLocation(p, 0, "corner");
+        gl.linkProgram(p);
+        return programs[name] = { program: p, places: {} };
+    }
+    if (gl) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    }
+    function texture(name, picture) {
+        if (textures[name]) { gl.bindTexture(gl.TEXTURE_2D, textures[name]); return; }
+        gl.bindTexture(gl.TEXTURE_2D, textures[name] = gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        // WebGL 1 cannot make smaller copies of pictures of any size.
+        var two = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
+        if (two) gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, two ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    }
+    function parts(color) { return rgb(color).map(function (v) { return v / 255; }); }
+
+    // Draws a picture through a shader into c, its upper left corner at x, y.
+    // Sizes are those of the full-size pictures, twice these.
+    function paint(c, name, shader, values, x, y, scale) {
+        var picture = image(name);
+        if (!picture || !gl) return;
+        var full = ART.sizes[name], w = full[0] * scale, h = full[1] * scale, m = c.getTransform();
+        var zoom = Math.sqrt(m.a * m.a + m.b * m.b);
+        var pw = Math.max(1, Math.min(board.width, Math.ceil(w * zoom))), ph = Math.max(1, Math.min(board.height, Math.ceil(h * zoom)));
+        // Painted once for its size and colors; the hands again as their light turns.
+        var key = [name, pw, ph, JSON.stringify(values)].join(), old = painted[name];
+        if (old && old.key === key) { c.drawImage(old.canvas, x, y, w, h); return; }
+        var p = program(shader);
+        gl.useProgram(p.program);
+        texture(name, picture);
+        for (var part in values) {
+            var at = part in p.places ? p.places[part] : (p.places[part] = gl.getUniformLocation(p.program, part)), v = values[part];
+            if (typeof v === "number") gl.uniform1f(at, v); else gl.uniform3f(at, v[0], v[1], v[2]);
+        }
+        gl.viewport(0, 0, pw, ph);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (!old) old = painted[name] = { canvas: document.createElement("canvas") };
+        old.key = key; old.canvas.width = pw; old.canvas.height = ph;
+        old.canvas.getContext("2d").drawImage(board, 0, board.height - ph, pw, ph, 0, 0, pw, ph);
+        c.drawImage(old.canvas, x, y, w, h);
+    }
+    function metalColors(lume) { var m = METALS[d.metal]; return { dark: parts(m[0]), mid: parts(m[1]), shine: parts(m[2]), lume: parts(lume || "#ffffff") }; }
+    function oneColor(color) { var p = parts(color); return { dark: p, mid: p, shine: p, lume: [1, 1, 1] }; }
+    function centered(c, name, shader, values, x, y, scale) {
+        var s = ART.sizes[name];
+        if (s) paint(c, name, shader, values, x - s[0] * scale / 2, y - s[1] * scale / 2, scale);
+    }
+
+    // ---- words ---------------------------------------------------------------
+
+    [["dial-sans", "DialSans"], ["dial-serif", "DialSerif"]].forEach(function (f) {
+        var face = new FontFace(f[1], "url(" + ART.fonts[f[0]] + ")");
+        face.load().then(function () { document.fonts.add(face); dialKey = ""; draw(); }, function () {});
+    });
+    function face(size) { return size + "px " + (serif(d) ? "DialSerif, serif" : "DialSans, sans-serif"); }
+    // Letters that join up, as in Arabic, must not be spaced apart.
+    function joined() { return /^(ar|fa|ur|he|hi|th)/.test(locale); }
+    function width(c, text, spacing) { return c.measureText(text).width + spacing * text.length; }
+    function line(c, text, x, y, size, color, space, spacing) {
+        spacing = spacing || 0;
+        c.font = face(size);
+        while (size > 14 && width(c, text, spacing) > space) c.font = face(--size);
+        c.fillStyle = color; c.textBaseline = "alphabetic"; c.textAlign = "left";
+        var m = c.measureText(text), base = y + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+        x -= width(c, text, spacing) / 2;
+        if (!spacing) { c.fillText(text, x, base); return; }
+        Array.from(text).forEach(function (letter) { c.fillText(letter, x, base); x += c.measureText(letter).width + spacing; });
+    }
+    function upper(s) { return s.toLocaleUpperCase(locale); }
+    function capital(s) { return upper(s.charAt(0)) + s.slice(1); }
+    function degrees(n) { return (n < 0 ? "\u2212" + (-n) : "" + n) + "\u00b0"; }
+
+    // The date in the order and with the marks of the language.
+    function dateWords(now) {
+        var name = new Intl.DateTimeFormat(locale, { weekday: "long" }).format(now), o = { weekday: name, day: "", month: "" };
+        var short = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" }).formatToParts(now);
+        short.forEach(function (p) { if (p.type === "day" || p.type === "month") { if (!o.day && !o.month) o.monthFirst = p.type === "month"; o[p.type] = p.value; } });
+        o.dayAndMonth = short.map(function (p) { return p.value; }).join("");
+        var kinds = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).formatToParts(now), at = 0;
+        kinds.forEach(function (p, i) { if (p.type === "weekday") at = i; });
+        var after = at > 1, mark = /[,\u060c]/.exec((kinds[after ? at - 1 : at + 1] || { value: "" }).value), gap = (mark ? mark[0] : "") + " ";
+        o.whole = after ? o.dayAndMonth + gap + name : name + gap + o.dayAndMonth;
+        return o;
+    }
+    function timeText(ms) {
+        return new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", hour12: hour12 }).format(new Date(ms));
+    }
+
+    // ---- the dial --------------------------------------------------------------
+
+    function bar(c, x, y, w, h, color, opacity) { c.globalAlpha = opacity === undefined ? 1 : opacity; c.fillStyle = color; c.fillRect(x, y, w, h); c.globalAlpha = 1; }
+    function disc(c, x, y, r, color, opacity) { c.globalAlpha = opacity === undefined ? 1 : opacity; c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.globalAlpha = 1; }
+    function turned(c, angle, what) { c.save(); c.rotate(angle * Math.PI / 180); what(); c.restore(); }
+    function icon(c, name, x, y, size) { centered(c, "wx-" + name, "metal", oneColor(ink(d)), x, y, size / 72); }
+
+    function drawInfo(c, what, place, now) {
+        var counter = place.how === "counter", big = place.big || place.how === "text", k = counter ? place.r / 90 : 1;
+        var main = ink(d), soft = inkSoft(d), mark = accent(d), i, w;
+        if (what === "none" || (what === "seconds" && !counter)) return;
+        c.save();
+        c.translate(place.x, place.y);
+        if (counter) { centered(c, "subdial", "metal", metalColors(), 0, 0, k); c.scale(k, k); }
+        if (place.how === "window") centered(c, "window", "metal", metalColors(LUME), 0, 0, 1);
+
+        if (what === "date") {
+            w = dateWords(now);
+            if (counter) {
+                line(c, w.monthFirst ? w.month : w.weekday, 0, -56, 25, soft, 128);
+                line(c, w.day, 0, 1, 72, main, 130);
+                line(c, w.monthFirst ? w.weekday : w.month, 0, 51, 25, soft, 128);
+            } else if (place.how === "text") {
+                line(c, upper(w.weekday), 0, -18, 35, main, room(d, place.y - 18), joined() ? 0 : 7);
+                line(c, w.dayAndMonth, 0, 26, 29, soft, 380, joined() ? 0 : 2);
+            } else if (place.how === "line") line(c, capital(w.whole), 0, 0, big ? 38 : 32, big ? main : soft, room(d, place.y), joined() ? 0 : 1);
+            else line(c, w.day, 0, 0, 54, "#14161a", 82);
+        } else if (what === "weather") {
+            var t = degrees(WEATHER.temp), warmth = (WEATHER.temp - WEATHER.low) / (WEATHER.high - WEATHER.low);
+            if (counter) {
+                icon(c, WEATHER.condition, 0, -44, 68);
+                c.font = face(56);
+                line(c, t, c.measureText("\u00b0").width / 2, 12, 56, main, 200);   // centered by its digits
+                for (i = 0; i <= 20; i++) turned(c, 230 - i * 5, function () { bar(c, -0.8, -78, 1.6, i % 10 ? 5 : 9, i / 20 <= warmth ? mark : soft, i / 20 <= warmth ? 1 : 0.55); });
+                turned(c, 230 - warmth * 100, function () { c.translate(0, -67); c.rotate(Math.PI / 4); bar(c, -4, -4, 8, 8, mark); });
+            } else if (place.how === "window") line(c, t, 0, 0, 46, "#14161a", 82);
+            else {
+                c.font = face(big ? 58 : 40);
+                w = c.measureText(t).width;
+                icon(c, WEATHER.condition, -(72 + 14 + w) / 2 + 36, 0, big ? 74 : 54);
+                line(c, t, 43, 0, big ? 58 : 40, main, 400);
+            }
+        } else if (what === "seconds") {
+            for (i = 0; i < 60; i++) turned(c, i * 6, function () { w = i % 5 ? 1 : 2.2; bar(c, -w / 2, -80, w, i % 15 ? (i % 5 ? 5 : 8) : 13, i % 5 ? soft : main); });
+        } else if (what === "moon") {
+            var phase = moonPhase(now.getTime());
+            centered(c, "moon", "moon", { edge: Math.cos(2 * Math.PI * phase), side: (phase < 0.5) === (d.lat === undefined || d.lat >= 0) ? 1 : -1 },
+                     0, 0, counter ? 0.98 : place.how === "window" ? 0.38 : place.how === "text" ? 0.7 : 0.5);
+        } else if (what === "sun" && d.lat !== undefined) {
+            var s = sun(now.getFullYear(), now.getMonth(), now.getDate(), d.lat, d.lon), none = s.rise === undefined;
+            var rise = none ? "\u2013" : timeText(s.rise), set = none ? "\u2013" : timeText(s.set);
+            var part = none ? (s.up ? 0.5 : -1) : (now.getTime() - s.rise) / (s.set - s.rise), up = part > 0 && part < 1;
+            if (counter) {
+                for (i = 0; i <= 24; i++) turned(c, -90 + i * 7.5, function () { disc(c, 0, -56.8, 1.2, i / 24 <= part ? mark : soft, i / 24 <= part ? 1 : 0.6); });
+                bar(c, -72, 5, 144, 1.4, soft, 0.7);
+                if (up) turned(c, -90 + part * 180, function () { disc(c, 0, -57, 7, mark); });
+                line(c, rise, 0, 27, 27, main, 128);
+                line(c, set, 0, 55, 27, soft, 96);
+                icon(c, up ? "sunny" : "clear-night", 0, -20, 40);
+            } else if (place.how === "window") line(c, part < 0 || part > 1 ? rise : set, 0, 0, 32, "#14161a", 82);
+            else {
+                c.font = face(big ? 38 : 32);
+                w = c.measureText(rise + " \u2013 " + set).width;
+                icon(c, "sunny", -(48 + 12 + w) / 2 + 24, 0, 50);
+                line(c, rise + " \u2013 " + set, 30, 0, big ? 38 : 32, main, 600);
+            }
+        }
+        c.restore();
+    }
+
+    // Everything but the hands, kept until the design, the size or the minute changes.
+    function drawDial(px, now) {
+        var key = [encode(d), px, locale, hour12, now.getMinutes()].join();
+        if (key === dialKey) return;
+        dialKey = key;
+        dial.width = dial.height = px;
+        var c = dial.getContext("2d"), f = field(d);
+        c.setTransform(px / FULL, 0, 0, px / FULL, px / 2, px / 2);
+        c.save();
+        c.scale(inner(d), inner(d));
+        if (d.ground !== "plain") paint(c, "ground-" + d.ground, "ground", { first: parts(TINTS[d.tint][0]), second: parts(TINTS[d.tint][1]), edge: f / 430, rim: rim(d), below: d.layout === "horizon" && !picture(d) ? 0.62 : 0 }, -430, -430, 1);
+        if (!picture(d) && d.marks !== "none" && f < 400) {
+            c.strokeStyle = mix("#000000", METALS[d.metal][1], 0.8); c.lineWidth = 1.5;
+            c.beginPath(); c.arc(0, 0, f - 0.75, 0, 7); c.stroke();
+        }
+        if (d.track !== "none") paint(c, "track-" + d.track, "metal", metalColors(), -430, -430, 1);
+        if (d.marks !== "none") paint(c, "marks-" + d.marks, "metal", metalColors(LUME), -430, -430, 1);
+        slots(d).forEach(function (what, i) { drawInfo(c, what, places(d)[i], now); });
+        c.restore();
+        if (d.bezel !== "none") paint(c, "bezel-" + d.bezel, "metal", metalColors(LUME), -430, -430, 1);
+    }
+
+    function drawHand(part, angle, depth) {
+        var name = "hand-" + d.hands + "-" + part, pivot = PIVOTS[d.hands][part === "hour" ? 0 : 1], half = ART.sizes[name][0] / 2;
+        var shadow = image(name + "-shadow"), size = ART.sizes[name + "-shadow"], v = metalColors(LUME);
+        ctx.save(); ctx.translate(depth * 0.7, depth); ctx.rotate(angle * Math.PI / 180);
+        if (shadow) ctx.drawImage(shadow, -size[0] / 2, -pivot, size[0], size[1]);
+        ctx.restore();
+        var lit = Math.round(light(angle) * 50) / 50;
+        v.leftLight = 0.6 + 0.4 * lit; v.rightLight = 0.6 - 0.4 * lit;
+        turned(ctx, angle, function () { paint(ctx, name, "hand", v, -half, -pivot, 1); });
+    }
+
+    // ---- movement ----------------------------------------------------------------
+
+    function draw() {
+        var ratio = Math.min(3, window.devicePixelRatio || 1), w = Math.round(window.innerWidth * ratio), h = Math.round(w * 9 / 16);
+        if (!w) return;
+        if (screen.width !== w || screen.height !== h) { screen.width = w; screen.height = h; }
+        var now = new Date();
+        var passed = Math.min(1, Math.max(0, (now.getTime() - last) / 1000));
+        last = now.getTime();
+        var place = move(d, along, passed * PACE);
+
+        var px = Math.max(2, Math.round(h * CLOSE)), room = Math.ceil(px / 256) * 256;
+        if (board.width !== room) board.width = board.height = room;
+        drawDial(px, now);
+        if (clock.width !== px) clock.width = clock.height = px;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, px, px);
+        ctx.drawImage(dial, 0, 0);
+
+        var s = now.getSeconds() + (d.beat === "tick" ? 0 : now.getMilliseconds() / 1000), m = now.getMinutes() + s / 60, hours = now.getHours() + m / 60;
+        var k = dial.width / FULL * inner(d), all = places(d), one = oneColor(accent(d));
+        ctx.setTransform(k, 0, 0, k, px / 2, px / 2);
+        if (d.bezel === "day") turned(ctx, hours * 15, function () { paint(ctx, "hand-day", "metal", one, -20, -340, 1); });
+        slots(d).forEach(function (what, i) {
+            var p = all[i];
+            if (what !== "seconds" || p.how !== "counter") return;
+            ctx.save(); ctx.translate(p.x, p.y);
+            turned(ctx, s * 6, function () { bar(ctx, -1.3, -p.r * 0.72, 2.6, p.r * 0.92, accent(d)); });
+            ctx.restore();
+        });
+        drawHand("hour", hours % 12 * 30, 4);
+        drawHand("minute", m * 6, 6.5);
+        if (d.second !== "none") turned(ctx, s * 6, function () { paint(ctx, "second-" + d.second, "metal", one, -14, -396, 1); });
+        paint(ctx, "cap", "metal", metalColors(), -12, -12, 1);
+
+        page.fillStyle = "#000"; page.fillRect(0, 0, w, h);
+        page.imageSmoothingQuality = "high";
+        page.drawImage(clock, Math.round((w - px) / 2), Math.round((h - px) / 2));
+        // The TV's screen, with the clock on it as large as it will be.
+        var tw = Math.round(w * 0.205), th = Math.round(tw * 9 / 16), edge = Math.round(w * 0.018), thin = Math.max(1, Math.round(ratio)), scale = tw / SCREEN_W;
+        var x = w - tw - edge, y = h - th - edge, size = diameter(d) * scale;
+        page.fillRect(x, y, tw, th);
+        page.drawImage(clock, x + place.x * scale, y + place.y * scale, size, size);
+        page.strokeStyle = "#5a5f66"; page.lineWidth = thin;
+        page.strokeRect(x - thin / 2, y - thin / 2, tw + thin, th + thin);
+    }
+
+    // Many changes can come between two frames: only the last one is drawn.
+    var waiting = false;
+    function soon() {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(function () { waiting = false; draw(); });
+    }
+    window.addEventListener("message", function (e) {
+        var m = e.data;
+        if (e.source !== window.parent || !m || typeof m !== "object") return;
+        d = decode(m.choice);
+        hour12 = !!m.clock12;
+        try { locale = Intl.getCanonicalLocales(String(m.locale || "en-US").replace(/_/g, "-"))[0] || "en-US"; } catch (err) { locale = "en-US"; }
+        soon();
+    });
+    window.addEventListener("resize", soon);
+    // About thirty times a second, and not at all while the page is hidden.
+    (function run() {
+        requestAnimationFrame(run);
+        if (Math.abs(Date.now() - last) >= 30) draw();
+    })();
+    draw();
+    if (window.parent !== window) window.parent.postMessage("ready", "*");
+})();
+</script>
+</body>
+</html>

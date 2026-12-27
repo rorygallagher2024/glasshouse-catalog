@@ -8,6 +8,7 @@ Item {
     property var look: null
     property string part: ""
     property real angle: 0
+    property real lit: angle // the angle its light is worked out for
     property int pivot: 0    // from the picture's top to the center of the dial
     property real depth: 4   // how far its shadow falls
     readonly property string name: "hand-" + look.style.hands + "-" + part
@@ -26,8 +27,8 @@ Item {
         property color mid: hand.look.metal[1]
         property color shine: hand.look.metal[2]
         property color lume: Design.LUME
-        property real leftLight: 0.6 + 0.4 * Design.light(hand.angle)
-        property real rightLight: 0.6 - 0.4 * Design.light(hand.angle)
+        property real leftLight: 0.6 + 0.4 * Design.light(hand.lit)
+        property real rightLight: 0.6 - 0.4 * Design.light(hand.lit)
         x: -width / 2
         y: -hand.pivot
         width: picture.implicitWidth

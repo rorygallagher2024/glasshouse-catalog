@@ -174,6 +174,9 @@ in 19 languages.
 
 For OLED, the background is black and the clock never stops drifting.
 
+In a Glasshouse with screen saver settings, the colors, parts, size and speed
+can also be changed one by one, with a preview beside them.
+
 ![All fifty dials](docs/analog-clock-dials.jpg)
 
 The dials are original drawings under the MIT licence. The fonts are subsets

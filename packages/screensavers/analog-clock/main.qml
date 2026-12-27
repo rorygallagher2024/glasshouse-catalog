@@ -8,7 +8,7 @@
  * and kept as one picture, so the TV only turns the hands.
  *
  * For OLED: black ground, no part brighter than it needs to be, and the whole
- * clock always drifting, a pixel at a time. No design can stop it, or be so
+ * clock always drifting. No design can stop it, or be so
  * large that it has nowhere to go.
  */
 import QtQuick 2.4
@@ -31,6 +31,8 @@ WebOSWindow {
     property string tvLocale: "__TVWEB_LOCALE__"
     property string design: "__TVWEB_CHOICE__"
     property string weatherUrl: "__TVWEB_HOME_WEATHER__"
+    // Where the design can be asked for again, in a Glasshouse that has it.
+    property string choiceUrl: "__TVWEB_CHOICE_URL__"
 
     // ---- the look, read by every part -------------------------------------
 
@@ -48,6 +50,8 @@ WebOSWindow {
     property real hourAngle: 0
     property real dayAngle: 0
     property real minuteAngle: 0
+    property int zone: 0            // minutes from here to UTC
+    property real minuteLight: 0    // the minute hand's angle for the light on it
     property real secondAngle: 0
     property int shownDay: -1
     property int shownMinute: -1
@@ -102,13 +106,31 @@ WebOSWindow {
     // Letters that join up, as in Arabic, must not be spaced apart.
     property bool joined: /^(ar|fa|ur|he|hi|th)/.test(win.tvLocale)
 
-    // Eight steps a second, the beat of a mechanical movement, or one.
+    /*
+     * The hands and the drift, thirty times a second and always from the time
+     * itself, so a late frame is not seen as a slower hand. An animation would
+     * have the TV draw the whole picture sixty times.
+     */
+    function glide() {
+        var ms = new Date().getTime();
+        var s = ms / 1000 % 60;
+        win.secondAngle = (win.style.beat === "tick" ? Math.floor(s) : s) * 6;
+        win.minuteAngle = (ms / 60000 - win.zone) % 60 * 6;
+        // A clock that is set right must not throw it across the screen.
+        var passed = Math.max(0, Math.min(1, (ms - win.movedAt) / 1000));
+        win.movedAt = ms;
+        var at = Design.move(win.style, win.along, passed);
+        clock.x = at.x;
+        clock.y = at.y;
+    }
+    Timer { interval: 33; running: true; repeat: true; onTriggered: win.glide() }
+
+    // The rest, once a second.
     function tick() {
         var now = new Date();
-        var s = now.getSeconds() + (win.style.beat === "tick" ? 0 : Math.floor(now.getMilliseconds() / 125) / 8);
-        var m = now.getMinutes() + s / 60;
-        win.secondAngle = s * 6;
-        win.minuteAngle = m * 6;
+        var m = now.getMinutes() + now.getSeconds() / 60;
+        win.zone = now.getTimezoneOffset();
+        win.minuteLight = m * 6;
         win.dayAngle = (now.getHours() + m / 60) * 15;
         win.hourAngle = (now.getHours() % 12 + m / 60) * 30;
         var day = now.getFullYear() * 400 + now.getMonth() * 32 + now.getDate();
@@ -126,14 +148,9 @@ WebOSWindow {
             win.shownMinute = now.getMinutes();
             win.moveSun(now.getTime());
         }
-        // A clock that is set right must not throw it across the screen.
-        var passed = Math.max(0, Math.min(1, (now.getTime() - win.movedAt) / 1000));
-        win.movedAt = now.getTime();
-        var at = Design.move(win.style, win.along, passed);
-        clock.x = Math.round(at.x);
-        clock.y = Math.round(at.y);
+        win.glide();
     }
-    Timer { interval: 125; running: true; repeat: true; onTriggered: win.tick() }
+    Timer { interval: 1000; running: true; repeat: true; onTriggered: win.tick() }
 
     // A random start, so no two runs light the same pixels in the same order.
     property var along: ({ x: Math.random() * 2, y: Math.random() * 2, size: 0 })
@@ -209,6 +226,36 @@ WebOSWindow {
     }
     Timer { interval: 300000; running: true; repeat: true; onTriggered: win.readWeather() }
 
+    // ---- changes made while it runs ---------------------------------------
+
+    property var asking: null
+    property int waited: 0
+
+    // Once a second, one at a time; every ten seconds while there is no answer.
+    function askChoice() {
+        if (win.asking) {
+            if (++win.waited < 10) return;
+            var old = win.asking;
+            win.asking = null;
+            old.abort();
+        }
+        var xhr = new XMLHttpRequest();
+        win.asking = xhr;
+        win.waited = 0;
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4 || win.asking !== xhr) return;
+            win.asking = null;
+            var d = null;
+            try { d = JSON.parse(xhr.responseText); } catch (e) {}
+            var good = !!d && d.ok === true && typeof d.choice === "string" && d.choice !== "";
+            choiceTimer.interval = good ? 1000 : 10000;
+            if (good && d.choice !== win.design) { win.design = d.choice; win.tick(); }
+        };
+        xhr.open("GET", win.choiceUrl, true);
+        xhr.send();
+    }
+    Timer { id: choiceTimer; interval: 1000; running: /^http/.test(win.choiceUrl); repeat: true; onTriggered: win.askChoice() }
+
     // ---- the clock --------------------------------------------------------
 
     Item {
@@ -216,14 +263,17 @@ WebOSWindow {
         width: Design.diameter(win.style)
         height: width
 
-        // Everything but the hands, drawn at the size it is shown and kept.
+        // Everything but the hands, drawn once and kept.
         Item {
             id: dial
             width: 860; height: 860
             scale: clock.width / 860
             transformOrigin: Item.TopLeft
             layer.enabled: true
-            layer.textureSize: Qt.size(clock.width, clock.height)
+            // It is mostly between two pixels. At half as large again its fine
+            // lines stay as sharp there as on a whole one.
+            layer.smooth: true
+            layer.textureSize: Qt.size(clock.width * 1.5, clock.height * 1.5)
 
             MetalPart { id: bezel; z: 2; from: win.style.bezel === "none" ? "" : "bezel-" + win.style.bezel + ".png"; dark: win.metal[0]; mid: win.metal[1]; shine: win.metal[2]; lume: Design.LUME }
             Item {
@@ -299,7 +349,7 @@ WebOSWindow {
                 }
             }
             Hand { look: win; part: "hour"; angle: win.hourAngle; pivot: Design.PIVOTS[win.style.hands][0]; depth: 4 }
-            Hand { look: win; part: "minute"; angle: win.minuteAngle; pivot: Design.PIVOTS[win.style.hands][1]; depth: 6.5 }
+            Hand { look: win; part: "minute"; angle: win.minuteAngle; lit: win.minuteLight; pivot: Design.PIVOTS[win.style.hands][1]; depth: 6.5 }
             MetalPart {
                 from: win.style.second === "none" ? "" : "second-" + win.style.second + ".png"
                 x: -14; y: -396
@@ -308,14 +358,14 @@ WebOSWindow {
             }
             MetalPart { from: "cap.png"; x: -12; y: -12; dark: win.metal[0]; mid: win.metal[1]; shine: win.metal[2] }
         }
-    }
 
-    // Dim is about two thirds of bright. Over the clock only: the rest is black.
-    Rectangle {
-        visible: win.level === 0
-        x: clock.x; y: clock.y; width: clock.width; height: clock.height
-        color: "black"
-        opacity: 0.35
+        // Dim is about two thirds of bright. Over the clock only: the rest is black.
+        Rectangle {
+            visible: win.level === 0
+            anchors.fill: parent
+            color: "black"
+            opacity: 0.35
+        }
     }
 
     Component.onCompleted: { readDateFormat(); tick(); readWeather(); }

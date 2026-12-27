@@ -1,6 +1,7 @@
 {
  "manifest": 1,
- "version": "1.0.0",
+ "version": "1.1.0",
+ "previewPage": "preview.html",
  "name": {
   "en": "Analogue clock",
   "ar": "ساعة عقارب",
@@ -118,7 +119,16 @@
      "tr": "Klasik",
      "vi": "Lịch lãm"
     },
-    "value": "t=champagne&m=gold&k=baton&r=pearls&h=dauphine&s=ring&b=thin"
+    "value": "t=champagne&m=gold&k=baton&r=pearls&h=dauphine&s=ring&b=thin",
+    "settings": {
+     "tint": "champagne",
+     "metal": "gold",
+     "marks": "baton",
+     "track": "pearls",
+     "hands": "dauphine",
+     "second": "ring",
+     "bezel": "thin"
+    }
    },
    {
     "id": "dress-silver-roman",
@@ -164,7 +174,17 @@
      "tr": "Klasik",
      "vi": "Lịch lãm"
     },
-    "value": "g=linen&k=roman&r=rail&h=leaf&s=none&b=coin&x=none&y=date"
+    "value": "g=linen&k=roman&r=rail&h=leaf&s=none&b=coin&x=none&y=date",
+    "settings": {
+     "ground": "linen",
+     "marks": "roman",
+     "track": "rail",
+     "hands": "leaf",
+     "second": "none",
+     "bezel": "coin",
+     "slot1": "none",
+     "slot2": "date"
+    }
    },
    {
     "id": "dress-rosegold",
@@ -210,7 +230,16 @@
      "tr": "Klasik",
      "vi": "Lịch lãm"
     },
-    "value": "t=copper&m=rosegold&r=none&h=stick&s=none&x=none&y=seconds"
+    "value": "t=copper&m=rosegold&r=none&h=stick&s=none&x=none&y=seconds",
+    "settings": {
+     "tint": "copper",
+     "metal": "rosegold",
+     "track": "none",
+     "hands": "stick",
+     "second": "none",
+     "slot1": "none",
+     "slot2": "seconds"
+    }
    },
    {
     "id": "dress-midnight",
@@ -256,7 +285,15 @@
      "tr": "Klasik",
      "vi": "Lịch lãm"
     },
-    "value": "t=midnight&k=wedge&r=rail&h=dauphine&s=ring&l=twin"
+    "value": "t=midnight&k=wedge&r=rail&h=dauphine&s=ring&l=twin",
+    "settings": {
+     "tint": "midnight",
+     "marks": "wedge",
+     "track": "rail",
+     "hands": "dauphine",
+     "second": "ring",
+     "layout": "twin"
+    }
    },
    {
     "id": "dress-burgundy",
@@ -302,7 +339,14 @@
      "tr": "Klasik",
      "vi": "Lịch lãm"
     },
-    "value": "t=burgundy&m=gold&r=pearls&h=leaf&b=thin"
+    "value": "t=burgundy&m=gold&r=pearls&h=leaf&b=thin",
+    "settings": {
+     "tint": "burgundy",
+     "metal": "gold",
+     "track": "pearls",
+     "hands": "leaf",
+     "bezel": "thin"
+    }
    },
    {
     "id": "engraved-gold",
@@ -348,7 +392,17 @@
      "tr": "Gravürlü",
      "vi": "Chạm khắc"
     },
-    "value": "g=rose&t=champagne&m=gold&k=baton&r=pearls&h=dauphine&s=ring&b=coin"
+    "value": "g=rose&t=champagne&m=gold&k=baton&r=pearls&h=dauphine&s=ring&b=coin",
+    "settings": {
+     "ground": "rose",
+     "tint": "champagne",
+     "metal": "gold",
+     "marks": "baton",
+     "track": "pearls",
+     "hands": "dauphine",
+     "second": "ring",
+     "bezel": "coin"
+    }
    },
    {
     "id": "engraved-silver",
@@ -394,7 +448,17 @@
      "tr": "Gravürlü",
      "vi": "Chạm khắc"
     },
-    "value": "g=pyramid&k=roman&r=rail&h=apple&s=ring&a=copper&b=coin&l=twin"
+    "value": "g=pyramid&k=roman&r=rail&h=apple&s=ring&a=copper&b=coin&l=twin",
+    "settings": {
+     "ground": "pyramid",
+     "marks": "roman",
+     "track": "rail",
+     "hands": "apple",
+     "second": "ring",
+     "accent": "copper",
+     "bezel": "coin",
+     "layout": "twin"
+    }
    },
    {
     "id": "engraved-emerald",
@@ -440,7 +504,18 @@
      "tr": "Gravürlü",
      "vi": "Chạm khắc"
     },
-    "value": "g=wave&t=emerald&m=gold&k=roman&r=numbers&h=apple&s=none&b=coin&y=seconds"
+    "value": "g=wave&t=emerald&m=gold&k=roman&r=numbers&h=apple&s=none&b=coin&y=seconds",
+    "settings": {
+     "ground": "wave",
+     "tint": "emerald",
+     "metal": "gold",
+     "marks": "roman",
+     "track": "numbers",
+     "hands": "apple",
+     "second": "none",
+     "bezel": "coin",
+     "slot2": "seconds"
+    }
    },
    {
     "id": "engraved-midnight",
@@ -486,7 +561,19 @@
      "tr": "Gravürlü",
      "vi": "Chạm khắc"
     },
-    "value": "g=wave&t=midnight&m=whitegold&k=wedge&h=leaf&a=ice&b=thin&l=horizon&x=weather&y=date"
+    "value": "g=wave&t=midnight&m=whitegold&k=wedge&h=leaf&a=ice&b=thin&l=horizon&x=weather&y=date",
+    "settings": {
+     "ground": "wave",
+     "tint": "midnight",
+     "metal": "whitegold",
+     "marks": "wedge",
+     "hands": "leaf",
+     "accent": "ice",
+     "bezel": "thin",
+     "layout": "horizon",
+     "slot1": "weather",
+     "slot2": "date"
+    }
    },
    {
     "id": "engraved-burgundy",
@@ -532,7 +619,17 @@
      "tr": "Gravürlü",
      "vi": "Chạm khắc"
     },
-    "value": "g=rose&t=burgundy&m=rosegold&k=italic&r=rail&h=apple&s=ring&x=none"
+    "value": "g=rose&t=burgundy&m=rosegold&k=italic&r=rail&h=apple&s=ring&x=none",
+    "settings": {
+     "ground": "rose",
+     "tint": "burgundy",
+     "metal": "rosegold",
+     "marks": "italic",
+     "track": "rail",
+     "hands": "apple",
+     "second": "ring",
+     "slot1": "none"
+    }
    },
    {
     "id": "moon-midnight",
@@ -578,7 +675,16 @@
      "tr": "Ay evresi",
      "vi": "Tuần trăng"
     },
-    "value": "g=snail&t=midnight&k=wedge&r=rail&h=dauphine&a=ice&y=moon"
+    "value": "g=snail&t=midnight&k=wedge&r=rail&h=dauphine&a=ice&y=moon",
+    "settings": {
+     "ground": "snail",
+     "tint": "midnight",
+     "marks": "wedge",
+     "track": "rail",
+     "hands": "dauphine",
+     "accent": "ice",
+     "slot2": "moon"
+    }
    },
    {
     "id": "moon-gold",
@@ -624,7 +730,18 @@
      "tr": "Ay evresi",
      "vi": "Tuần trăng"
     },
-    "value": "g=rose&t=champagne&m=gold&k=roman&r=rail&h=leaf&s=ring&b=coin&y=moon"
+    "value": "g=rose&t=champagne&m=gold&k=roman&r=rail&h=leaf&s=ring&b=coin&y=moon",
+    "settings": {
+     "ground": "rose",
+     "tint": "champagne",
+     "metal": "gold",
+     "marks": "roman",
+     "track": "rail",
+     "hands": "leaf",
+     "second": "ring",
+     "bezel": "coin",
+     "slot2": "moon"
+    }
    },
    {
     "id": "moon-starry",
@@ -670,7 +787,19 @@
      "tr": "Ay evresi",
      "vi": "Tuần trăng"
     },
-    "value": "g=night&t=midnight&m=whitegold&k=pearl&h=open&a=ice&b=thin&l=twin&x=moon&y=sun"
+    "value": "g=night&t=midnight&m=whitegold&k=pearl&h=open&a=ice&b=thin&l=twin&x=moon&y=sun",
+    "settings": {
+     "ground": "night",
+     "tint": "midnight",
+     "metal": "whitegold",
+     "marks": "pearl",
+     "hands": "open",
+     "accent": "ice",
+     "bezel": "thin",
+     "layout": "twin",
+     "slot1": "moon",
+     "slot2": "sun"
+    }
    },
    {
     "id": "moon-rosegold",
@@ -716,7 +845,16 @@
      "tr": "Ay evresi",
      "vi": "Tuần trăng"
     },
-    "value": "t=violet&m=rosegold&r=pearls&h=leaf&s=ring&l=trio&z=moon"
+    "value": "t=violet&m=rosegold&r=pearls&h=leaf&s=ring&l=trio&z=moon",
+    "settings": {
+     "tint": "violet",
+     "metal": "rosegold",
+     "track": "pearls",
+     "hands": "leaf",
+     "second": "ring",
+     "layout": "trio",
+     "slot3": "moon"
+    }
    },
    {
     "id": "moon-black",
@@ -762,7 +900,17 @@
      "tr": "Ay evresi",
      "vi": "Tuần trăng"
     },
-    "value": "g=plain&k=line&r=none&h=stick&s=none&b=thin&x=none&y=moon"
+    "value": "g=plain&k=line&r=none&h=stick&s=none&b=thin&x=none&y=moon",
+    "settings": {
+     "ground": "plain",
+     "marks": "line",
+     "track": "none",
+     "hands": "stick",
+     "second": "none",
+     "bezel": "thin",
+     "slot1": "none",
+     "slot2": "moon"
+    }
    },
    {
     "id": "diver-midnight",
@@ -808,7 +956,17 @@
      "tr": "Dalgıç",
      "vi": "Thợ lặn"
     },
-    "value": "t=midnight&k=lume&r=none&s=dot&a=white&b=diver&l=window&y=none"
+    "value": "t=midnight&k=lume&r=none&s=dot&a=white&b=diver&l=window&y=none",
+    "settings": {
+     "tint": "midnight",
+     "marks": "lume",
+     "track": "none",
+     "second": "dot",
+     "accent": "white",
+     "bezel": "diver",
+     "layout": "window",
+     "slot2": "none"
+    }
    },
    {
     "id": "diver-black",
@@ -854,7 +1012,16 @@
      "tr": "Dalgıç",
      "vi": "Thợ lặn"
     },
-    "value": "g=plain&k=lume&r=none&s=dot&a=white&b=diver&l=window"
+    "value": "g=plain&k=lume&r=none&s=dot&a=white&b=diver&l=window",
+    "settings": {
+     "ground": "plain",
+     "marks": "lume",
+     "track": "none",
+     "second": "dot",
+     "accent": "white",
+     "bezel": "diver",
+     "layout": "window"
+    }
    },
    {
     "id": "diver-emerald",
@@ -900,7 +1067,16 @@
      "tr": "Dalgıç",
      "vi": "Thợ lặn"
     },
-    "value": "t=emerald&m=gold&k=lume&r=none&s=dot&b=diver&l=window"
+    "value": "t=emerald&m=gold&k=lume&r=none&s=dot&b=diver&l=window",
+    "settings": {
+     "tint": "emerald",
+     "metal": "gold",
+     "marks": "lume",
+     "track": "none",
+     "second": "dot",
+     "bezel": "diver",
+     "layout": "window"
+    }
    },
    {
     "id": "diver-carbon",
@@ -946,7 +1122,19 @@
      "tr": "Dalgıç",
      "vi": "Thợ lặn"
     },
-    "value": "g=carbon&m=gunmetal&k=lume&r=none&h=pilot&s=dot&a=orange&b=diver&l=window&y=none"
+    "value": "g=carbon&m=gunmetal&k=lume&r=none&h=pilot&s=dot&a=orange&b=diver&l=window&y=none",
+    "settings": {
+     "ground": "carbon",
+     "metal": "gunmetal",
+     "marks": "lume",
+     "track": "none",
+     "hands": "pilot",
+     "second": "dot",
+     "accent": "orange",
+     "bezel": "diver",
+     "layout": "window",
+     "slot2": "none"
+    }
    },
    {
     "id": "diver-bronze",
@@ -992,7 +1180,17 @@
      "tr": "Dalgıç",
      "vi": "Thợ lặn"
     },
-    "value": "g=snail&t=copper&m=bronze&k=lume&h=pilot&s=dot&b=diver&l=window"
+    "value": "g=snail&t=copper&m=bronze&k=lume&h=pilot&s=dot&b=diver&l=window",
+    "settings": {
+     "ground": "snail",
+     "tint": "copper",
+     "metal": "bronze",
+     "marks": "lume",
+     "hands": "pilot",
+     "second": "dot",
+     "bezel": "diver",
+     "layout": "window"
+    }
    },
    {
     "id": "sport-emerald",
@@ -1038,7 +1236,13 @@
      "tr": "Lüks spor",
      "vi": "Thể thao sang trọng"
     },
-    "value": "t=emerald&k=lume&b=coin&l=window"
+    "value": "t=emerald&k=lume&b=coin&l=window",
+    "settings": {
+     "tint": "emerald",
+     "marks": "lume",
+     "bezel": "coin",
+     "layout": "window"
+    }
    },
    {
     "id": "sport-midnight-squares",
@@ -1084,7 +1288,13 @@
      "tr": "Lüks spor",
      "vi": "Thể thao sang trọng"
     },
-    "value": "g=squares&t=midnight&l=window&y=none"
+    "value": "g=squares&t=midnight&l=window&y=none",
+    "settings": {
+     "ground": "squares",
+     "tint": "midnight",
+     "layout": "window",
+     "slot2": "none"
+    }
    },
    {
     "id": "sport-champagne",
@@ -1130,7 +1340,15 @@
      "tr": "Lüks spor",
      "vi": "Thể thao sang trọng"
     },
-    "value": "t=champagne&m=gold&k=baton&h=stick&b=coin&l=window"
+    "value": "t=champagne&m=gold&k=baton&h=stick&b=coin&l=window",
+    "settings": {
+     "tint": "champagne",
+     "metal": "gold",
+     "marks": "baton",
+     "hands": "stick",
+     "bezel": "coin",
+     "layout": "window"
+    }
    },
    {
     "id": "sport-northern-stripes",
@@ -1176,7 +1394,15 @@
      "tr": "Lüks spor",
      "vi": "Thể thao sang trọng"
     },
-    "value": "g=stripes&t=northern&m=rosegold&k=baton&h=sword&l=window"
+    "value": "g=stripes&t=northern&m=rosegold&k=baton&h=sword&l=window",
+    "settings": {
+     "ground": "stripes",
+     "tint": "northern",
+     "metal": "rosegold",
+     "marks": "baton",
+     "hands": "sword",
+     "layout": "window"
+    }
    },
    {
     "id": "sport-silver-squares",
@@ -1222,7 +1448,13 @@
      "tr": "Lüks spor",
      "vi": "Thể thao sang trọng"
     },
-    "value": "g=squares&a=copper&l=window&y=seconds"
+    "value": "g=squares&a=copper&l=window&y=seconds",
+    "settings": {
+     "ground": "squares",
+     "accent": "copper",
+     "layout": "window",
+     "slot2": "seconds"
+    }
    },
    {
     "id": "pilot-black",
@@ -1268,7 +1500,16 @@
      "tr": "Pilot ve saha",
      "vi": "Phi công và dã chiến"
     },
-    "value": "g=plain&k=pilot&h=pilot&a=white&b=thin&x=none&y=date"
+    "value": "g=plain&k=pilot&h=pilot&a=white&b=thin&x=none&y=date",
+    "settings": {
+     "ground": "plain",
+     "marks": "pilot",
+     "hands": "pilot",
+     "accent": "white",
+     "bezel": "thin",
+     "slot1": "none",
+     "slot2": "date"
+    }
    },
    {
     "id": "pilot-bronze",
@@ -1314,7 +1555,17 @@
      "tr": "Pilot ve saha",
      "vi": "Phi công và dã chiến"
     },
-    "value": "g=linen&t=copper&m=bronze&k=pilot&r=rail&h=pilot&b=coin&x=none"
+    "value": "g=linen&t=copper&m=bronze&k=pilot&r=rail&h=pilot&b=coin&x=none",
+    "settings": {
+     "ground": "linen",
+     "tint": "copper",
+     "metal": "bronze",
+     "marks": "pilot",
+     "track": "rail",
+     "hands": "pilot",
+     "bezel": "coin",
+     "slot1": "none"
+    }
    },
    {
     "id": "pilot-midnight",
@@ -1360,7 +1611,15 @@
      "tr": "Pilot ve saha",
      "vi": "Phi công và dã chiến"
     },
-    "value": "t=midnight&k=pilot&h=pilot&a=orange&x=none&y=seconds"
+    "value": "t=midnight&k=pilot&h=pilot&a=orange&x=none&y=seconds",
+    "settings": {
+     "tint": "midnight",
+     "marks": "pilot",
+     "hands": "pilot",
+     "accent": "orange",
+     "slot1": "none",
+     "slot2": "seconds"
+    }
    },
    {
     "id": "pilot-carbon-field",
@@ -1406,7 +1665,18 @@
      "tr": "Pilot ve saha",
      "vi": "Phi công và dã chiến"
     },
-    "value": "g=carbon&m=gunmetal&k=field&h=pilot&a=orange&b=thin&l=horizon&x=weather&y=date"
+    "value": "g=carbon&m=gunmetal&k=field&h=pilot&a=orange&b=thin&l=horizon&x=weather&y=date",
+    "settings": {
+     "ground": "carbon",
+     "metal": "gunmetal",
+     "marks": "field",
+     "hands": "pilot",
+     "accent": "orange",
+     "bezel": "thin",
+     "layout": "horizon",
+     "slot1": "weather",
+     "slot2": "date"
+    }
    },
    {
     "id": "pilot-emerald-field",
@@ -1452,7 +1722,17 @@
      "tr": "Pilot ve saha",
      "vi": "Phi công và dã chiến"
     },
-    "value": "g=linen&t=emerald&k=field&h=sword&a=white&b=thin&x=none&y=date"
+    "value": "g=linen&t=emerald&k=field&h=sword&a=white&b=thin&x=none&y=date",
+    "settings": {
+     "ground": "linen",
+     "tint": "emerald",
+     "marks": "field",
+     "hands": "sword",
+     "accent": "white",
+     "bezel": "thin",
+     "slot1": "none",
+     "slot2": "date"
+    }
    },
    {
     "id": "chrono-black",
@@ -1498,7 +1778,16 @@
      "tr": "Kronograf",
      "vi": "Bấm giờ thể thao"
     },
-    "value": "g=snail&h=stick&a=red&b=tachy&l=trio&x=seconds&z=date"
+    "value": "g=snail&h=stick&a=red&b=tachy&l=trio&x=seconds&z=date",
+    "settings": {
+     "ground": "snail",
+     "hands": "stick",
+     "accent": "red",
+     "bezel": "tachy",
+     "layout": "trio",
+     "slot1": "seconds",
+     "slot3": "date"
+    }
    },
    {
     "id": "chrono-midnight",
@@ -1544,7 +1833,17 @@
      "tr": "Kronograf",
      "vi": "Bấm giờ thể thao"
     },
-    "value": "t=midnight&k=baton&h=sword&a=orange&b=tachy&l=trio&x=seconds&z=date"
+    "value": "t=midnight&k=baton&h=sword&a=orange&b=tachy&l=trio&x=seconds&z=date",
+    "settings": {
+     "tint": "midnight",
+     "marks": "baton",
+     "hands": "sword",
+     "accent": "orange",
+     "bezel": "tachy",
+     "layout": "trio",
+     "slot1": "seconds",
+     "slot3": "date"
+    }
    },
    {
     "id": "chrono-gold",
@@ -1590,7 +1889,17 @@
      "tr": "Kronograf",
      "vi": "Bấm giờ thể thao"
     },
-    "value": "t=champagne&m=gold&k=baton&r=rail&h=dauphine&l=trio&x=seconds&z=date"
+    "value": "t=champagne&m=gold&k=baton&r=rail&h=dauphine&l=trio&x=seconds&z=date",
+    "settings": {
+     "tint": "champagne",
+     "metal": "gold",
+     "marks": "baton",
+     "track": "rail",
+     "hands": "dauphine",
+     "layout": "trio",
+     "slot1": "seconds",
+     "slot3": "date"
+    }
    },
    {
     "id": "chrono-burgundy",
@@ -1636,7 +1945,18 @@
      "tr": "Kronograf",
      "vi": "Bấm giờ thể thao"
     },
-    "value": "g=snail&t=burgundy&r=rail&h=stick&a=white&b=tachy&l=twin&x=seconds&y=date"
+    "value": "g=snail&t=burgundy&r=rail&h=stick&a=white&b=tachy&l=twin&x=seconds&y=date",
+    "settings": {
+     "ground": "snail",
+     "tint": "burgundy",
+     "track": "rail",
+     "hands": "stick",
+     "accent": "white",
+     "bezel": "tachy",
+     "layout": "twin",
+     "slot1": "seconds",
+     "slot2": "date"
+    }
    },
    {
     "id": "chrono-meteorite",
@@ -1682,7 +2002,15 @@
      "tr": "Kronograf",
      "vi": "Bấm giờ thể thao"
     },
-    "value": "g=meteorite&k=baton&a=ice&l=trio&x=seconds&z=date"
+    "value": "g=meteorite&k=baton&a=ice&l=trio&x=seconds&z=date",
+    "settings": {
+     "ground": "meteorite",
+     "marks": "baton",
+     "accent": "ice",
+     "layout": "trio",
+     "slot1": "seconds",
+     "slot3": "date"
+    }
    },
    {
     "id": "minimal-black",
@@ -1728,7 +2056,18 @@
      "tr": "Sade",
      "vi": "Tối giản"
     },
-    "value": "g=plain&m=whitegold&k=line&h=stick&a=orange&b=none&l=horizon&x=weather&y=date"
+    "value": "g=plain&m=whitegold&k=line&h=stick&a=orange&b=none&l=horizon&x=weather&y=date",
+    "settings": {
+     "ground": "plain",
+     "metal": "whitegold",
+     "marks": "line",
+     "hands": "stick",
+     "accent": "orange",
+     "bezel": "none",
+     "layout": "horizon",
+     "slot1": "weather",
+     "slot2": "date"
+    }
    },
    {
     "id": "minimal-silver",
@@ -1774,7 +2113,16 @@
      "tr": "Sade",
      "vi": "Tối giản"
     },
-    "value": "g=linen&k=arabic&h=stick&a=red&b=thin&x=none&y=date"
+    "value": "g=linen&k=arabic&h=stick&a=red&b=thin&x=none&y=date",
+    "settings": {
+     "ground": "linen",
+     "marks": "arabic",
+     "hands": "stick",
+     "accent": "red",
+     "bezel": "thin",
+     "slot1": "none",
+     "slot2": "date"
+    }
    },
    {
     "id": "minimal-station",
@@ -1820,7 +2168,17 @@
      "tr": "Sade",
      "vi": "Tối giản"
     },
-    "value": "g=plain&k=block&h=block&a=red&b=none&x=none&y=none&q=tick"
+    "value": "g=plain&k=block&h=block&a=red&b=none&x=none&y=none&q=tick",
+    "settings": {
+     "ground": "plain",
+     "marks": "block",
+     "hands": "block",
+     "accent": "red",
+     "bezel": "none",
+     "slot1": "none",
+     "slot2": "none",
+     "beat": "tick"
+    }
    },
    {
     "id": "minimal-graphite",
@@ -1866,7 +2224,18 @@
      "tr": "Sade",
      "vi": "Tối giản"
     },
-    "value": "g=plain&m=gunmetal&k=none&h=sword&a=mint&b=none&l=horizon&x=weather&y=date"
+    "value": "g=plain&m=gunmetal&k=none&h=sword&a=mint&b=none&l=horizon&x=weather&y=date",
+    "settings": {
+     "ground": "plain",
+     "metal": "gunmetal",
+     "marks": "none",
+     "hands": "sword",
+     "accent": "mint",
+     "bezel": "none",
+     "layout": "horizon",
+     "slot1": "weather",
+     "slot2": "date"
+    }
    },
    {
     "id": "minimal-sector",
@@ -1912,7 +2281,19 @@
      "tr": "Sade",
      "vi": "Tối giản"
     },
-    "value": "g=sector&t=champagne&m=gold&k=arabic&r=rail&h=stick&a=copper&b=thin&x=none&y=seconds"
+    "value": "g=sector&t=champagne&m=gold&k=arabic&r=rail&h=stick&a=copper&b=thin&x=none&y=seconds",
+    "settings": {
+     "ground": "sector",
+     "tint": "champagne",
+     "metal": "gold",
+     "marks": "arabic",
+     "track": "rail",
+     "hands": "stick",
+     "accent": "copper",
+     "bezel": "thin",
+     "slot1": "none",
+     "slot2": "seconds"
+    }
    },
    {
     "id": "skeleton-gold",
@@ -1958,7 +2339,17 @@
      "tr": "İskelet",
      "vi": "Lộ máy"
     },
-    "value": "g=gears&t=champagne&m=gold&k=baton&r=rail&h=open&x=none&y=none"
+    "value": "g=gears&t=champagne&m=gold&k=baton&r=rail&h=open&x=none&y=none",
+    "settings": {
+     "ground": "gears",
+     "tint": "champagne",
+     "metal": "gold",
+     "marks": "baton",
+     "track": "rail",
+     "hands": "open",
+     "slot1": "none",
+     "slot2": "none"
+    }
    },
    {
     "id": "skeleton-silver",
@@ -2004,7 +2395,14 @@
      "tr": "İskelet",
      "vi": "Lộ máy"
     },
-    "value": "g=gears&a=red&b=coin&x=none&y=none"
+    "value": "g=gears&a=red&b=coin&x=none&y=none",
+    "settings": {
+     "ground": "gears",
+     "accent": "red",
+     "bezel": "coin",
+     "slot1": "none",
+     "slot2": "none"
+    }
    },
    {
     "id": "skeleton-rosegold",
@@ -2050,7 +2448,19 @@
      "tr": "İskelet",
      "vi": "Lộ máy"
     },
-    "value": "g=gears&t=copper&m=rosegold&k=wedge&r=pearls&h=open&s=ring&a=ice&x=none&y=seconds"
+    "value": "g=gears&t=copper&m=rosegold&k=wedge&r=pearls&h=open&s=ring&a=ice&x=none&y=seconds",
+    "settings": {
+     "ground": "gears",
+     "tint": "copper",
+     "metal": "rosegold",
+     "marks": "wedge",
+     "track": "pearls",
+     "hands": "open",
+     "second": "ring",
+     "accent": "ice",
+     "slot1": "none",
+     "slot2": "seconds"
+    }
    },
    {
     "id": "sky-northern",
@@ -2096,7 +2506,19 @@
      "tr": "Gökyüzü",
      "vi": "Bầu trời"
     },
-    "value": "g=aurora&t=northern&m=whitegold&h=sword&s=paddle&a=mint&b=thin&l=horizon&x=weather&y=date"
+    "value": "g=aurora&t=northern&m=whitegold&h=sword&s=paddle&a=mint&b=thin&l=horizon&x=weather&y=date",
+    "settings": {
+     "ground": "aurora",
+     "tint": "northern",
+     "metal": "whitegold",
+     "hands": "sword",
+     "second": "paddle",
+     "accent": "mint",
+     "bezel": "thin",
+     "layout": "horizon",
+     "slot1": "weather",
+     "slot2": "date"
+    }
    },
    {
     "id": "sky-starry",
@@ -2142,7 +2564,18 @@
      "tr": "Gökyüzü",
      "vi": "Bầu trời"
     },
-    "value": "g=night&t=midnight&k=pearl&h=leaf&a=ice&b=none&l=horizon&x=weather&y=date"
+    "value": "g=night&t=midnight&k=pearl&h=leaf&a=ice&b=none&l=horizon&x=weather&y=date",
+    "settings": {
+     "ground": "night",
+     "tint": "midnight",
+     "marks": "pearl",
+     "hands": "leaf",
+     "accent": "ice",
+     "bezel": "none",
+     "layout": "horizon",
+     "slot1": "weather",
+     "slot2": "date"
+    }
    },
    {
     "id": "sky-violet",
@@ -2188,7 +2621,19 @@
      "tr": "Gökyüzü",
      "vi": "Bầu trời"
     },
-    "value": "g=aurora&t=violet&k=line&r=none&h=stick&a=violet&b=none&l=horizon&x=weather&y=date"
+    "value": "g=aurora&t=violet&k=line&r=none&h=stick&a=violet&b=none&l=horizon&x=weather&y=date",
+    "settings": {
+     "ground": "aurora",
+     "tint": "violet",
+     "marks": "line",
+     "track": "none",
+     "hands": "stick",
+     "accent": "violet",
+     "bezel": "none",
+     "layout": "horizon",
+     "slot1": "weather",
+     "slot2": "date"
+    }
    },
    {
     "id": "sky-sunrise",
@@ -2234,7 +2679,17 @@
      "tr": "Gökyüzü",
      "vi": "Bầu trời"
     },
-    "value": "t=copper&m=rosegold&k=pearl&h=dauphine&a=orange&b=thin&l=twin&x=sun"
+    "value": "t=copper&m=rosegold&k=pearl&h=dauphine&a=orange&b=thin&l=twin&x=sun",
+    "settings": {
+     "tint": "copper",
+     "metal": "rosegold",
+     "marks": "pearl",
+     "hands": "dauphine",
+     "accent": "orange",
+     "bezel": "thin",
+     "layout": "twin",
+     "slot1": "sun"
+    }
    },
    {
     "id": "travel-midnight",
@@ -2280,7 +2735,15 @@
      "tr": "24 saat",
      "vi": "24 giờ"
     },
-    "value": "t=midnight&k=lume&a=red&b=day&l=window&y=none"
+    "value": "t=midnight&k=lume&a=red&b=day&l=window&y=none",
+    "settings": {
+     "tint": "midnight",
+     "marks": "lume",
+     "accent": "red",
+     "bezel": "day",
+     "layout": "window",
+     "slot2": "none"
+    }
    },
    {
     "id": "travel-black",
@@ -2326,7 +2789,17 @@
      "tr": "24 saat",
      "vi": "24 giờ"
     },
-    "value": "g=plain&k=arabic&h=pilot&a=orange&b=day&l=twin&x=sun&y=date"
+    "value": "g=plain&k=arabic&h=pilot&a=orange&b=day&l=twin&x=sun&y=date",
+    "settings": {
+     "ground": "plain",
+     "marks": "arabic",
+     "hands": "pilot",
+     "accent": "orange",
+     "bezel": "day",
+     "layout": "twin",
+     "slot1": "sun",
+     "slot2": "date"
+    }
    },
    {
     "id": "travel-meteorite",
@@ -2372,8 +2845,3231 @@
      "tr": "24 saat",
      "vi": "24 giờ"
     },
-    "value": "g=meteorite&k=lume&a=mint&b=day&l=window"
+    "value": "g=meteorite&k=lume&a=mint&b=day&l=window",
+    "settings": {
+     "ground": "meteorite",
+     "marks": "lume",
+     "accent": "mint",
+     "bezel": "day",
+     "layout": "window"
+    }
    }
   ]
- }
+ },
+ "settings": [
+  {
+   "key": "ground",
+   "type": "select",
+   "label": {
+    "en": "Surface",
+    "ar": "السطح",
+    "cs": "Povrch",
+    "de": "Oberfläche",
+    "es": "Superficie",
+    "fi": "Pinta",
+    "fr": "Surface",
+    "hu": "Felület",
+    "it": "Superficie",
+    "lt": "Paviršius",
+    "nl": "Oppervlak",
+    "pl": "Powierzchnia",
+    "pt": "Superfície",
+    "pt-br": "Superfície",
+    "ru": "Поверхность",
+    "sr": "Površina",
+    "sv": "Yta",
+    "tr": "Yüzey",
+    "vi": "Bề mặt"
+   },
+   "group": {
+    "en": "Dial",
+    "ar": "الميناء",
+    "cs": "Ciferník",
+    "de": "Zifferblatt",
+    "es": "Esfera",
+    "fi": "Kellotaulu",
+    "fr": "Cadran",
+    "hu": "Számlap",
+    "it": "Quadrante",
+    "lt": "Ciferblatas",
+    "nl": "Wijzerplaat",
+    "pl": "Tarcza",
+    "pt": "Mostrador",
+    "pt-br": "Mostrador",
+    "ru": "Циферблат",
+    "sr": "Brojčanik",
+    "sv": "Urtavla",
+    "tr": "Kadran",
+    "vi": "Mặt số"
+   },
+   "default": "sunray",
+   "options": [
+    {
+     "value": "plain",
+     "label": {
+      "en": "Plain",
+      "ar": "سادة",
+      "cs": "Hladký",
+      "de": "Glatt",
+      "es": "Liso",
+      "fi": "Sileä",
+      "fr": "Uni",
+      "hu": "Sima",
+      "it": "Liscio",
+      "lt": "Lygus",
+      "nl": "Effen",
+      "pl": "Gładka",
+      "pt": "Liso",
+      "pt-br": "Liso",
+      "ru": "Гладкая",
+      "sr": "Glatko",
+      "sv": "Slät",
+      "tr": "Düz",
+      "vi": "Trơn"
+     }
+    },
+    {
+     "value": "rose",
+     "label": {
+      "en": "Rosette",
+      "ar": "وردة محفورة",
+      "cs": "Rozeta",
+      "de": "Rosette",
+      "es": "Roseta",
+      "fi": "Ruusuke",
+      "fr": "Rosace",
+      "hu": "Rozetta",
+      "it": "Rosetta",
+      "lt": "Rozetė",
+      "nl": "Rozet",
+      "pl": "Rozeta",
+      "pt": "Roseta",
+      "pt-br": "Roseta",
+      "ru": "Розетка",
+      "sr": "Rozeta",
+      "sv": "Rosett",
+      "tr": "Rozet",
+      "vi": "Hoa văn hoa hồng"
+     }
+    },
+    {
+     "value": "wave",
+     "label": {
+      "en": "Waves",
+      "ar": "أمواج",
+      "cs": "Vlny",
+      "de": "Wellen",
+      "es": "Ondas",
+      "fi": "Aallot",
+      "fr": "Vagues",
+      "hu": "Hullámok",
+      "it": "Onde",
+      "lt": "Bangos",
+      "nl": "Golven",
+      "pl": "Fale",
+      "pt": "Ondas",
+      "pt-br": "Ondas",
+      "ru": "Волны",
+      "sr": "Talasi",
+      "sv": "Vågor",
+      "tr": "Dalgalar",
+      "vi": "Sóng"
+     }
+    },
+    {
+     "value": "pyramid",
+     "label": {
+      "en": "Pyramids",
+      "ar": "أهرام",
+      "cs": "Pyramidy",
+      "de": "Pyramiden",
+      "es": "Pirámides",
+      "fi": "Pyramidit",
+      "fr": "Pyramides",
+      "hu": "Piramisok",
+      "it": "Piramidi",
+      "lt": "Piramidės",
+      "nl": "Piramides",
+      "pl": "Piramidki",
+      "pt": "Pirâmides",
+      "pt-br": "Pirâmides",
+      "ru": "Пирамидки",
+      "sr": "Piramide",
+      "sv": "Pyramider",
+      "tr": "Piramitler",
+      "vi": "Kim tự tháp"
+     }
+    },
+    {
+     "value": "sunray",
+     "label": {
+      "en": "Sunray",
+      "ar": "أشعة الشمس",
+      "cs": "Sluneční paprsky",
+      "de": "Sonnenschliff",
+      "es": "Rayos de sol",
+      "fi": "Auringonsäteet",
+      "fr": "Soleillé",
+      "hu": "Napsugaras",
+      "it": "Soleil",
+      "lt": "Saulės spinduliai",
+      "nl": "Zonnestralen",
+      "pl": "Szlif słoneczny",
+      "pt": "Raios de sol",
+      "pt-br": "Raios de sol",
+      "ru": "Солнечные лучи",
+      "sr": "Sunčevi zraci",
+      "sv": "Solstrålar",
+      "tr": "Güneş ışınları",
+      "vi": "Tia nắng"
+     }
+    },
+    {
+     "value": "aurora",
+     "label": {
+      "en": "Northern lights",
+      "ar": "الشفق القطبي",
+      "cs": "Polární záře",
+      "de": "Polarlicht",
+      "es": "Aurora boreal",
+      "fi": "Revontulet",
+      "fr": "Aurore boréale",
+      "hu": "Sarki fény",
+      "it": "Aurora boreale",
+      "lt": "Šiaurės pašvaistė",
+      "nl": "Noorderlicht",
+      "pl": "Zorza polarna",
+      "pt": "Aurora boreal",
+      "pt-br": "Aurora boreal",
+      "ru": "Северное сияние",
+      "sr": "Polarna svetlost",
+      "sv": "Norrsken",
+      "tr": "Kuzey ışıkları",
+      "vi": "Cực quang"
+     }
+    },
+    {
+     "value": "night",
+     "label": {
+      "en": "Starry sky",
+      "ar": "سماء مرصعة بالنجوم",
+      "cs": "Hvězdná obloha",
+      "de": "Sternenhimmel",
+      "es": "Cielo estrellado",
+      "fi": "Tähtitaivas",
+      "fr": "Ciel étoilé",
+      "hu": "Csillagos ég",
+      "it": "Cielo stellato",
+      "lt": "Žvaigždėtas dangus",
+      "nl": "Sterrenhemel",
+      "pl": "Gwiaździste niebo",
+      "pt": "Céu estrelado",
+      "pt-br": "Céu estrelado",
+      "ru": "Звёздное небо",
+      "sr": "Zvezdano nebo",
+      "sv": "Stjärnhimmel",
+      "tr": "Yıldızlı gök",
+      "vi": "Trời sao"
+     }
+    },
+    {
+     "value": "meteorite",
+     "label": {
+      "en": "Meteorite",
+      "ar": "نيزك",
+      "cs": "Meteorit",
+      "de": "Meteorit",
+      "es": "Meteorito",
+      "fi": "Meteoriitti",
+      "fr": "Météorite",
+      "hu": "Meteorit",
+      "it": "Meteorite",
+      "lt": "Meteoritas",
+      "nl": "Meteoriet",
+      "pl": "Meteoryt",
+      "pt": "Meteorito",
+      "pt-br": "Meteorito",
+      "ru": "Метеорит",
+      "sr": "Meteorit",
+      "sv": "Meteorit",
+      "tr": "Göktaşı",
+      "vi": "Thiên thạch"
+     }
+    },
+    {
+     "value": "squares",
+     "label": {
+      "en": "Squares",
+      "ar": "مربعات",
+      "cs": "Čtverce",
+      "de": "Quadrate",
+      "es": "Cuadros",
+      "fi": "Ruudut",
+      "fr": "Carrés",
+      "hu": "Négyzetek",
+      "it": "Quadri",
+      "lt": "Kvadratai",
+      "nl": "Ruiten",
+      "pl": "Kwadraty",
+      "pt": "Quadrados",
+      "pt-br": "Quadrados",
+      "ru": "Квадраты",
+      "sr": "Kvadrati",
+      "sv": "Rutor",
+      "tr": "Kareler",
+      "vi": "Ô vuông"
+     }
+    },
+    {
+     "value": "stripes",
+     "label": {
+      "en": "Stripes",
+      "ar": "خطوط",
+      "cs": "Pruhy",
+      "de": "Streifen",
+      "es": "Rayas",
+      "fi": "Raidat",
+      "fr": "Rayures",
+      "hu": "Csíkok",
+      "it": "Righe",
+      "lt": "Juostelės",
+      "nl": "Strepen",
+      "pl": "Pasy",
+      "pt": "Riscas",
+      "pt-br": "Listras",
+      "ru": "Полосы",
+      "sr": "Pruge",
+      "sv": "Ränder",
+      "tr": "Çizgiler",
+      "vi": "Sọc"
+     }
+    },
+    {
+     "value": "carbon",
+     "label": {
+      "en": "Carbon fibre",
+      "ar": "ألياف الكربون",
+      "cs": "Karbon",
+      "de": "Karbon",
+      "es": "Fibra de carbono",
+      "fi": "Hiilikuitu",
+      "fr": "Carbone",
+      "hu": "Karbon",
+      "it": "Carbonio",
+      "lt": "Anglies pluoštas",
+      "nl": "Carbon",
+      "pl": "Karbon",
+      "pt": "Fibra de carbono",
+      "pt-br": "Fibra de carbono",
+      "ru": "Карбон",
+      "sr": "Karbon",
+      "sv": "Kolfiber",
+      "tr": "Karbon",
+      "vi": "Sợi carbon"
+     }
+    },
+    {
+     "value": "snail",
+     "label": {
+      "en": "Fine circles",
+      "ar": "دوائر دقيقة",
+      "cs": "Jemné kruhy",
+      "de": "Feine Kreise",
+      "es": "Círculos finos",
+      "fi": "Hienot kehät",
+      "fr": "Cercles fins",
+      "hu": "Finom körök",
+      "it": "Cerchi sottili",
+      "lt": "Smulkūs apskritimai",
+      "nl": "Fijne cirkels",
+      "pl": "Drobne kręgi",
+      "pt": "Círculos finos",
+      "pt-br": "Círculos finos",
+      "ru": "Тонкие круги",
+      "sr": "Fini krugovi",
+      "sv": "Fina cirklar",
+      "tr": "İnce halkalar",
+      "vi": "Vòng tròn mảnh"
+     }
+    },
+    {
+     "value": "sector",
+     "label": {
+      "en": "Sectors",
+      "ar": "قطاعات",
+      "cs": "Sektory",
+      "de": "Sektoren",
+      "es": "Sectores",
+      "fi": "Sektorit",
+      "fr": "Secteurs",
+      "hu": "Szektorok",
+      "it": "Settori",
+      "lt": "Sektoriai",
+      "nl": "Sectoren",
+      "pl": "Sektory",
+      "pt": "Setores",
+      "pt-br": "Setores",
+      "ru": "Секторы",
+      "sr": "Sektori",
+      "sv": "Sektorer",
+      "tr": "Sektörler",
+      "vi": "Phân vùng"
+     }
+    },
+    {
+     "value": "linen",
+     "label": {
+      "en": "Linen",
+      "ar": "كتان",
+      "cs": "Len",
+      "de": "Leinen",
+      "es": "Lino",
+      "fi": "Pellava",
+      "fr": "Lin",
+      "hu": "Vászon",
+      "it": "Lino",
+      "lt": "Linas",
+      "nl": "Linnen",
+      "pl": "Len",
+      "pt": "Linho",
+      "pt-br": "Linho",
+      "ru": "Лён",
+      "sr": "Lan",
+      "sv": "Linne",
+      "tr": "Keten",
+      "vi": "Vải lanh"
+     }
+    },
+    {
+     "value": "gears",
+     "label": {
+      "en": "Gears",
+      "ar": "تروس",
+      "cs": "Ozubená kola",
+      "de": "Zahnräder",
+      "es": "Engranajes",
+      "fi": "Rattaat",
+      "fr": "Engrenages",
+      "hu": "Fogaskerekek",
+      "it": "Ingranaggi",
+      "lt": "Krumpliaračiai",
+      "nl": "Tandwielen",
+      "pl": "Koła zębate",
+      "pt": "Engrenagens",
+      "pt-br": "Engrenagens",
+      "ru": "Шестерни",
+      "sr": "Zupčanici",
+      "sv": "Kugghjul",
+      "tr": "Dişliler",
+      "vi": "Bánh răng"
+     }
+    }
+   ]
+  },
+  {
+   "key": "tint",
+   "type": "select",
+   "label": {
+    "en": "Dial colour",
+    "ar": "لون الميناء",
+    "cs": "Barva ciferníku",
+    "de": "Zifferblattfarbe",
+    "es": "Color de la esfera",
+    "fi": "Taulun väri",
+    "fr": "Couleur du cadran",
+    "hu": "Számlap színe",
+    "it": "Colore del quadrante",
+    "lt": "Ciferblato spalva",
+    "nl": "Kleur wijzerplaat",
+    "pl": "Kolor tarczy",
+    "pt": "Cor do mostrador",
+    "pt-br": "Cor do mostrador",
+    "ru": "Цвет циферблата",
+    "sr": "Boja brojčanika",
+    "sv": "Urtavlans färg",
+    "tr": "Kadran rengi",
+    "vi": "Màu mặt số"
+   },
+   "group": {
+    "en": "Dial",
+    "ar": "الميناء",
+    "cs": "Ciferník",
+    "de": "Zifferblatt",
+    "es": "Esfera",
+    "fi": "Kellotaulu",
+    "fr": "Cadran",
+    "hu": "Számlap",
+    "it": "Quadrante",
+    "lt": "Ciferblatas",
+    "nl": "Wijzerplaat",
+    "pl": "Tarcza",
+    "pt": "Mostrador",
+    "pt-br": "Mostrador",
+    "ru": "Циферблат",
+    "sr": "Brojčanik",
+    "sv": "Urtavla",
+    "tr": "Kadran",
+    "vi": "Mặt số"
+   },
+   "default": "silver",
+   "options": [
+    {
+     "value": "champagne",
+     "label": {
+      "en": "Champagne",
+      "ar": "شمبانيا",
+      "cs": "Šampaňská",
+      "de": "Champagner",
+      "es": "Champán",
+      "fi": "Samppanja",
+      "fr": "Champagne",
+      "hu": "Pezsgő",
+      "it": "Champagne",
+      "lt": "Šampanas",
+      "nl": "Champagne",
+      "pl": "Szampan",
+      "pt": "Champanhe",
+      "pt-br": "Champanhe",
+      "ru": "Шампань",
+      "sr": "Šampanj",
+      "sv": "Champagne",
+      "tr": "Şampanya",
+      "vi": "Sâm panh"
+     }
+    },
+    {
+     "value": "silver",
+     "label": {
+      "en": "Silver",
+      "ar": "فضي",
+      "cs": "Stříbrná",
+      "de": "Silber",
+      "es": "Plata",
+      "fi": "Hopea",
+      "fr": "Argent",
+      "hu": "Ezüst",
+      "it": "Argento",
+      "lt": "Sidabras",
+      "nl": "Zilver",
+      "pl": "Srebro",
+      "pt": "Prata",
+      "pt-br": "Prata",
+      "ru": "Серебро",
+      "sr": "Srebro",
+      "sv": "Silver",
+      "tr": "Gümüş",
+      "vi": "Bạc"
+     }
+    },
+    {
+     "value": "midnight",
+     "label": {
+      "en": "Midnight blue",
+      "ar": "أزرق ليلي",
+      "cs": "Půlnoční modrá",
+      "de": "Mitternachtsblau",
+      "es": "Azul medianoche",
+      "fi": "Yönsininen",
+      "fr": "Bleu nuit",
+      "hu": "Éjkék",
+      "it": "Blu notte",
+      "lt": "Vidurnakčio mėlyna",
+      "nl": "Nachtblauw",
+      "pl": "Granat",
+      "pt": "Azul-noite",
+      "pt-br": "Azul-noturno",
+      "ru": "Полночный синий",
+      "sr": "Ponoćno plava",
+      "sv": "Midnattsblå",
+      "tr": "Gece mavisi",
+      "vi": "Xanh đêm"
+     }
+    },
+    {
+     "value": "emerald",
+     "label": {
+      "en": "Emerald",
+      "ar": "زمردي",
+      "cs": "Smaragdová",
+      "de": "Smaragd",
+      "es": "Esmeralda",
+      "fi": "Smaragdi",
+      "fr": "Émeraude",
+      "hu": "Smaragd",
+      "it": "Smeraldo",
+      "lt": "Smaragdas",
+      "nl": "Smaragd",
+      "pl": "Szmaragd",
+      "pt": "Esmeralda",
+      "pt-br": "Esmeralda",
+      "ru": "Изумруд",
+      "sr": "Smaragd",
+      "sv": "Smaragd",
+      "tr": "Zümrüt",
+      "vi": "Ngọc lục bảo"
+     }
+    },
+    {
+     "value": "burgundy",
+     "label": {
+      "en": "Burgundy",
+      "ar": "خمري",
+      "cs": "Vínová",
+      "de": "Burgunder",
+      "es": "Burdeos",
+      "fi": "Viininpunainen",
+      "fr": "Bordeaux",
+      "hu": "Burgundi",
+      "it": "Bordeaux",
+      "lt": "Bordo",
+      "nl": "Bordeauxrood",
+      "pl": "Burgund",
+      "pt": "Bordô",
+      "pt-br": "Bordô",
+      "ru": "Бордо",
+      "sr": "Bordo",
+      "sv": "Vinröd",
+      "tr": "Bordo",
+      "vi": "Đỏ rượu vang"
+     }
+    },
+    {
+     "value": "copper",
+     "label": {
+      "en": "Copper",
+      "ar": "نحاسي",
+      "cs": "Měděná",
+      "de": "Kupfer",
+      "es": "Cobre",
+      "fi": "Kupari",
+      "fr": "Cuivre",
+      "hu": "Réz",
+      "it": "Rame",
+      "lt": "Varis",
+      "nl": "Koper",
+      "pl": "Miedź",
+      "pt": "Cobre",
+      "pt-br": "Cobre",
+      "ru": "Медь",
+      "sr": "Bakar",
+      "sv": "Koppar",
+      "tr": "Bakır",
+      "vi": "Đồng đỏ"
+     }
+    },
+    {
+     "value": "violet",
+     "label": {
+      "en": "Violet",
+      "ar": "بنفسجي",
+      "cs": "Fialová",
+      "de": "Violett",
+      "es": "Violeta",
+      "fi": "Violetti",
+      "fr": "Violet",
+      "hu": "Ibolya",
+      "it": "Viola",
+      "lt": "Violetinė",
+      "nl": "Violet",
+      "pl": "Fiolet",
+      "pt": "Violeta",
+      "pt-br": "Violeta",
+      "ru": "Фиолетовый",
+      "sr": "Ljubičasta",
+      "sv": "Violett",
+      "tr": "Mor",
+      "vi": "Tím"
+     }
+    },
+    {
+     "value": "northern",
+     "label": {
+      "en": "Northern lights",
+      "ar": "الشفق القطبي",
+      "cs": "Polární záře",
+      "de": "Polarlicht",
+      "es": "Aurora boreal",
+      "fi": "Revontulet",
+      "fr": "Aurore boréale",
+      "hu": "Sarki fény",
+      "it": "Aurora boreale",
+      "lt": "Šiaurės pašvaistė",
+      "nl": "Noorderlicht",
+      "pl": "Zorza polarna",
+      "pt": "Aurora boreal",
+      "pt-br": "Aurora boreal",
+      "ru": "Северное сияние",
+      "sr": "Polarna svetlost",
+      "sv": "Norrsken",
+      "tr": "Kuzey ışıkları",
+      "vi": "Cực quang"
+     }
+    }
+   ]
+  },
+  {
+   "key": "metal",
+   "type": "select",
+   "label": {
+    "en": "Metal",
+    "ar": "المعدن",
+    "cs": "Kov",
+    "de": "Metall",
+    "es": "Metal",
+    "fi": "Metalli",
+    "fr": "Métal",
+    "hu": "Fém",
+    "it": "Metallo",
+    "lt": "Metalas",
+    "nl": "Metaal",
+    "pl": "Metal",
+    "pt": "Metal",
+    "pt-br": "Metal",
+    "ru": "Металл",
+    "sr": "Metal",
+    "sv": "Metall",
+    "tr": "Metal",
+    "vi": "Kim loại"
+   },
+   "group": {
+    "en": "Dial",
+    "ar": "الميناء",
+    "cs": "Ciferník",
+    "de": "Zifferblatt",
+    "es": "Esfera",
+    "fi": "Kellotaulu",
+    "fr": "Cadran",
+    "hu": "Számlap",
+    "it": "Quadrante",
+    "lt": "Ciferblatas",
+    "nl": "Wijzerplaat",
+    "pl": "Tarcza",
+    "pt": "Mostrador",
+    "pt-br": "Mostrador",
+    "ru": "Циферблат",
+    "sr": "Brojčanik",
+    "sv": "Urtavla",
+    "tr": "Kadran",
+    "vi": "Mặt số"
+   },
+   "default": "steel",
+   "options": [
+    {
+     "value": "gold",
+     "label": {
+      "en": "Gold",
+      "ar": "ذهبي",
+      "cs": "Zlatá",
+      "de": "Gold",
+      "es": "Oro",
+      "fi": "Kulta",
+      "fr": "Or",
+      "hu": "Arany",
+      "it": "Oro",
+      "lt": "Auksas",
+      "nl": "Goud",
+      "pl": "Złoto",
+      "pt": "Ouro",
+      "pt-br": "Ouro",
+      "ru": "Золото",
+      "sr": "Zlato",
+      "sv": "Guld",
+      "tr": "Altın",
+      "vi": "Vàng"
+     }
+    },
+    {
+     "value": "rosegold",
+     "label": {
+      "en": "Rose gold",
+      "ar": "ذهبي وردي",
+      "cs": "Růžové zlato",
+      "de": "Roségold",
+      "es": "Oro rosa",
+      "fi": "Ruusukulta",
+      "fr": "Or rose",
+      "hu": "Rozéarany",
+      "it": "Oro rosa",
+      "lt": "Rožinis auksas",
+      "nl": "Roségoud",
+      "pl": "Różowe złoto",
+      "pt": "Ouro rosa",
+      "pt-br": "Ouro rosé",
+      "ru": "Розовое золото",
+      "sr": "Ružičasto zlato",
+      "sv": "Roséguld",
+      "tr": "Pembe altın",
+      "vi": "Vàng hồng"
+     }
+    },
+    {
+     "value": "steel",
+     "label": {
+      "en": "Steel",
+      "ar": "فولاذ",
+      "cs": "Ocel",
+      "de": "Stahl",
+      "es": "Acero",
+      "fi": "Teräs",
+      "fr": "Acier",
+      "hu": "Acél",
+      "it": "Acciaio",
+      "lt": "Plienas",
+      "nl": "Staal",
+      "pl": "Stal",
+      "pt": "Aço",
+      "pt-br": "Aço",
+      "ru": "Сталь",
+      "sr": "Čelik",
+      "sv": "Stål",
+      "tr": "Çelik",
+      "vi": "Thép"
+     }
+    },
+    {
+     "value": "whitegold",
+     "label": {
+      "en": "White gold",
+      "ar": "ذهب أبيض",
+      "cs": "Bílé zlato",
+      "de": "Weißgold",
+      "es": "Oro blanco",
+      "fi": "Valkokulta",
+      "fr": "Or blanc",
+      "hu": "Fehérarany",
+      "it": "Oro bianco",
+      "lt": "Baltasis auksas",
+      "nl": "Witgoud",
+      "pl": "Białe złoto",
+      "pt": "Ouro branco",
+      "pt-br": "Ouro branco",
+      "ru": "Белое золото",
+      "sr": "Belo zlato",
+      "sv": "Vitguld",
+      "tr": "Beyaz altın",
+      "vi": "Vàng trắng"
+     }
+    },
+    {
+     "value": "gunmetal",
+     "label": {
+      "en": "Graphite",
+      "ar": "غرافيت",
+      "cs": "Grafitová",
+      "de": "Graphit",
+      "es": "Grafito",
+      "fi": "Grafiitti",
+      "fr": "Graphite",
+      "hu": "Grafit",
+      "it": "Grafite",
+      "lt": "Grafitas",
+      "nl": "Grafiet",
+      "pl": "Grafit",
+      "pt": "Grafite",
+      "pt-br": "Grafite",
+      "ru": "Графит",
+      "sr": "Grafit",
+      "sv": "Grafit",
+      "tr": "Grafit",
+      "vi": "Than chì"
+     }
+    },
+    {
+     "value": "bronze",
+     "label": {
+      "en": "Bronze",
+      "ar": "برونزي",
+      "cs": "Bronz",
+      "de": "Bronze",
+      "es": "Bronce",
+      "fi": "Pronssi",
+      "fr": "Bronze",
+      "hu": "Bronz",
+      "it": "Bronzo",
+      "lt": "Bronza",
+      "nl": "Brons",
+      "pl": "Brąz",
+      "pt": "Bronze",
+      "pt-br": "Bronze",
+      "ru": "Бронза",
+      "sr": "Bronza",
+      "sv": "Brons",
+      "tr": "Bronz",
+      "vi": "Đồng"
+     }
+    }
+   ]
+  },
+  {
+   "key": "marks",
+   "type": "select",
+   "label": {
+    "en": "Hour marks",
+    "ar": "علامات الساعات",
+    "cs": "Hodinové značky",
+    "de": "Stundenmarken",
+    "es": "Marcas de las horas",
+    "fi": "Tuntimerkit",
+    "fr": "Index des heures",
+    "hu": "Órajelek",
+    "it": "Indici delle ore",
+    "lt": "Valandų žymos",
+    "nl": "Uurmarkeringen",
+    "pl": "Znaczniki godzin",
+    "pt": "Marcas das horas",
+    "pt-br": "Marcas das horas",
+    "ru": "Часовые метки",
+    "sr": "Oznake sati",
+    "sv": "Timmarkeringar",
+    "tr": "Saat işaretleri",
+    "vi": "Vạch giờ"
+   },
+   "group": {
+    "en": "Dial",
+    "ar": "الميناء",
+    "cs": "Ciferník",
+    "de": "Zifferblatt",
+    "es": "Esfera",
+    "fi": "Kellotaulu",
+    "fr": "Cadran",
+    "hu": "Számlap",
+    "it": "Quadrante",
+    "lt": "Ciferblatas",
+    "nl": "Wijzerplaat",
+    "pl": "Tarcza",
+    "pt": "Mostrador",
+    "pt-br": "Mostrador",
+    "ru": "Циферблат",
+    "sr": "Brojčanik",
+    "sv": "Urtavla",
+    "tr": "Kadran",
+    "vi": "Mặt số"
+   },
+   "default": "slim",
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "en": "None",
+      "ar": "بدون",
+      "cs": "Žádné",
+      "de": "Keine",
+      "es": "Ninguno",
+      "fi": "Ei mitään",
+      "fr": "Aucun",
+      "hu": "Nincs",
+      "it": "Nessuno",
+      "lt": "Nėra",
+      "nl": "Geen",
+      "pl": "Brak",
+      "pt": "Nenhum",
+      "pt-br": "Nenhum",
+      "ru": "Нет",
+      "sr": "Nema",
+      "sv": "Ingen",
+      "tr": "Yok",
+      "vi": "Không có"
+     }
+    },
+    {
+     "value": "baton",
+     "label": {
+      "en": "Batons",
+      "ar": "قضبان",
+      "cs": "Tyčinky",
+      "de": "Stabindizes",
+      "es": "Bastones",
+      "fi": "Sauvat",
+      "fr": "Bâtons",
+      "hu": "Pálcák",
+      "it": "Bastoni",
+      "lt": "Lazdelės",
+      "nl": "Staafjes",
+      "pl": "Pałeczki",
+      "pt": "Bastões",
+      "pt-br": "Bastões",
+      "ru": "Палочки",
+      "sr": "Štapići",
+      "sv": "Stavar",
+      "tr": "Çubuklar",
+      "vi": "Vạch thanh"
+     }
+    },
+    {
+     "value": "slim",
+     "label": {
+      "en": "Slim batons",
+      "ar": "قضبان رفيعة",
+      "cs": "Tenké tyčinky",
+      "de": "Schmale Stäbe",
+      "es": "Bastones finos",
+      "fi": "Ohuet sauvat",
+      "fr": "Bâtons fins",
+      "hu": "Vékony pálcák",
+      "it": "Bastoni sottili",
+      "lt": "Plonos lazdelės",
+      "nl": "Dunne staafjes",
+      "pl": "Cienkie pałeczki",
+      "pt": "Bastões finos",
+      "pt-br": "Bastões finos",
+      "ru": "Тонкие палочки",
+      "sr": "Tanki štapići",
+      "sv": "Smala stavar",
+      "tr": "İnce çubuklar",
+      "vi": "Vạch thanh mảnh"
+     }
+    },
+    {
+     "value": "wedge",
+     "label": {
+      "en": "Wedges",
+      "ar": "أوتاد",
+      "cs": "Klíny",
+      "de": "Keile",
+      "es": "Cuñas",
+      "fi": "Kiilat",
+      "fr": "Coins",
+      "hu": "Ékek",
+      "it": "Cunei",
+      "lt": "Pleištai",
+      "nl": "Wiggen",
+      "pl": "Kliny",
+      "pt": "Cunhas",
+      "pt-br": "Cunhas",
+      "ru": "Клинья",
+      "sr": "Klinovi",
+      "sv": "Kilar",
+      "tr": "Kamalar",
+      "vi": "Hình nêm"
+     }
+    },
+    {
+     "value": "pearl",
+     "label": {
+      "en": "Pearls",
+      "ar": "لآلئ",
+      "cs": "Perličky",
+      "de": "Perlen",
+      "es": "Perlas",
+      "fi": "Helmet",
+      "fr": "Perles",
+      "hu": "Gyöngyök",
+      "it": "Perle",
+      "lt": "Perlai",
+      "nl": "Parels",
+      "pl": "Perełki",
+      "pt": "Pérolas",
+      "pt-br": "Pérolas",
+      "ru": "Жемчужины",
+      "sr": "Biseri",
+      "sv": "Pärlor",
+      "tr": "İnciler",
+      "vi": "Hạt ngọc"
+     }
+    },
+    {
+     "value": "roman",
+     "label": {
+      "en": "Roman numerals",
+      "ar": "أرقام رومانية",
+      "cs": "Římské číslice",
+      "de": "Römische Ziffern",
+      "es": "Números romanos",
+      "fi": "Roomalaiset numerot",
+      "fr": "Chiffres romains",
+      "hu": "Római számok",
+      "it": "Numeri romani",
+      "lt": "Romėniški skaitmenys",
+      "nl": "Romeinse cijfers",
+      "pl": "Cyfry rzymskie",
+      "pt": "Numeração romana",
+      "pt-br": "Algarismos romanos",
+      "ru": "Римские цифры",
+      "sr": "Rimski brojevi",
+      "sv": "Romerska siffror",
+      "tr": "Romen rakamları",
+      "vi": "Số La Mã"
+     }
+    },
+    {
+     "value": "arabic",
+     "label": {
+      "en": "Numerals",
+      "ar": "أرقام",
+      "cs": "Číslice",
+      "de": "Ziffern",
+      "es": "Números",
+      "fi": "Numerot",
+      "fr": "Chiffres",
+      "hu": "Számok",
+      "it": "Numeri",
+      "lt": "Skaitmenys",
+      "nl": "Cijfers",
+      "pl": "Cyfry",
+      "pt": "Números",
+      "pt-br": "Números",
+      "ru": "Цифры",
+      "sr": "Brojevi",
+      "sv": "Siffror",
+      "tr": "Rakamlar",
+      "vi": "Chữ số"
+     }
+    },
+    {
+     "value": "lume",
+     "label": {
+      "en": "Luminous",
+      "ar": "مضيئة",
+      "cs": "Svítící",
+      "de": "Leuchtend",
+      "es": "Luminosos",
+      "fi": "Itsevalaiseva",
+      "fr": "Luminescents",
+      "hu": "Világító",
+      "it": "Luminescenti",
+      "lt": "Šviečiantys",
+      "nl": "Lichtgevend",
+      "pl": "Luminescencyjne",
+      "pt": "Luminosos",
+      "pt-br": "Luminosos",
+      "ru": "Светящиеся",
+      "sr": "Svetleće",
+      "sv": "Självlysande",
+      "tr": "Fosforlu",
+      "vi": "Dạ quang"
+     }
+    },
+    {
+     "value": "pilot",
+     "label": {
+      "en": "Pilot",
+      "ar": "طيار",
+      "cs": "Letecké",
+      "de": "Flieger",
+      "es": "Aviador",
+      "fi": "Lentäjä",
+      "fr": "Aviateur",
+      "hu": "Pilóta",
+      "it": "Aviatore",
+      "lt": "Piloto",
+      "nl": "Piloot",
+      "pl": "Lotnicze",
+      "pt": "Aviador",
+      "pt-br": "Aviador",
+      "ru": "Авиационные",
+      "sr": "Pilotski",
+      "sv": "Flygare",
+      "tr": "Pilot",
+      "vi": "Phi công"
+     }
+    },
+    {
+     "value": "field",
+     "label": {
+      "en": "24 hours",
+      "ar": "24 ساعة",
+      "cs": "24 hodin",
+      "de": "24 Stunden",
+      "es": "24 horas",
+      "fi": "24 tuntia",
+      "fr": "24 heures",
+      "hu": "24 óra",
+      "it": "24 ore",
+      "lt": "24 valandos",
+      "nl": "24 uur",
+      "pl": "24 godziny",
+      "pt": "24 horas",
+      "pt-br": "24 horas",
+      "ru": "24 часа",
+      "sr": "24 sata",
+      "sv": "24 timmar",
+      "tr": "24 saat",
+      "vi": "24 giờ"
+     }
+    },
+    {
+     "value": "line",
+     "label": {
+      "en": "Lines",
+      "ar": "خطوط رفيعة",
+      "cs": "Čárky",
+      "de": "Striche",
+      "es": "Líneas",
+      "fi": "Viivat",
+      "fr": "Traits",
+      "hu": "Vonalak",
+      "it": "Linee",
+      "lt": "Linijos",
+      "nl": "Lijnen",
+      "pl": "Kreski",
+      "pt": "Linhas",
+      "pt-br": "Linhas",
+      "ru": "Линии",
+      "sr": "Crte",
+      "sv": "Streck",
+      "tr": "Çizgi",
+      "vi": "Đường kẻ"
+     }
+    },
+    {
+     "value": "block",
+     "label": {
+      "en": "Blocks",
+      "ar": "كتل",
+      "cs": "Bloky",
+      "de": "Balken",
+      "es": "Bloques",
+      "fi": "Palkit",
+      "fr": "Blocs",
+      "hu": "Tömbök",
+      "it": "Blocchi",
+      "lt": "Blokai",
+      "nl": "Blokken",
+      "pl": "Bloki",
+      "pt": "Blocos",
+      "pt-br": "Blocos",
+      "ru": "Блоки",
+      "sr": "Blokovi",
+      "sv": "Block",
+      "tr": "Bloklar",
+      "vi": "Khối"
+     }
+    },
+    {
+     "value": "italic",
+     "label": {
+      "en": "Italic numerals",
+      "ar": "أرقام مائلة",
+      "cs": "Kurzívní číslice",
+      "de": "Kursive Ziffern",
+      "es": "Números en cursiva",
+      "fi": "Kursiivinumerot",
+      "fr": "Chiffres italiques",
+      "hu": "Dőlt számok",
+      "it": "Numeri corsivi",
+      "lt": "Pasvirieji skaitmenys",
+      "nl": "Cursieve cijfers",
+      "pl": "Cyfry pochyłe",
+      "pt": "Números em itálico",
+      "pt-br": "Números em itálico",
+      "ru": "Курсивные цифры",
+      "sr": "Kurzivni brojevi",
+      "sv": "Kursiva siffror",
+      "tr": "İtalik rakamlar",
+      "vi": "Chữ số nghiêng"
+     }
+    }
+   ]
+  },
+  {
+   "key": "track",
+   "type": "select",
+   "label": {
+    "en": "Minute track",
+    "ar": "مسار الدقائق",
+    "cs": "Minutová stupnice",
+    "de": "Minutenskala",
+    "es": "Escala de minutos",
+    "fi": "Minuuttiasteikko",
+    "fr": "Minuterie",
+    "hu": "Percskála",
+    "it": "Scala dei minuti",
+    "lt": "Minučių skalė",
+    "nl": "Minutenschaal",
+    "pl": "Skala minutowa",
+    "pt": "Escala dos minutos",
+    "pt-br": "Escala dos minutos",
+    "ru": "Минутная шкала",
+    "sr": "Skala minuta",
+    "sv": "Minutskala",
+    "tr": "Dakika ölçeği",
+    "vi": "Vạch phút"
+   },
+   "group": {
+    "en": "Dial",
+    "ar": "الميناء",
+    "cs": "Ciferník",
+    "de": "Zifferblatt",
+    "es": "Esfera",
+    "fi": "Kellotaulu",
+    "fr": "Cadran",
+    "hu": "Számlap",
+    "it": "Quadrante",
+    "lt": "Ciferblatas",
+    "nl": "Wijzerplaat",
+    "pl": "Tarcza",
+    "pt": "Mostrador",
+    "pt-br": "Mostrador",
+    "ru": "Циферблат",
+    "sr": "Brojčanik",
+    "sv": "Urtavla",
+    "tr": "Kadran",
+    "vi": "Mặt số"
+   },
+   "default": "ticks",
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "en": "None",
+      "ar": "بدون",
+      "cs": "Žádné",
+      "de": "Keine",
+      "es": "Ninguno",
+      "fi": "Ei mitään",
+      "fr": "Aucun",
+      "hu": "Nincs",
+      "it": "Nessuno",
+      "lt": "Nėra",
+      "nl": "Geen",
+      "pl": "Brak",
+      "pt": "Nenhum",
+      "pt-br": "Nenhum",
+      "ru": "Нет",
+      "sr": "Nema",
+      "sv": "Ingen",
+      "tr": "Yok",
+      "vi": "Không có"
+     }
+    },
+    {
+     "value": "pearls",
+     "label": {
+      "en": "Pearls",
+      "ar": "لآلئ",
+      "cs": "Perličky",
+      "de": "Perlen",
+      "es": "Perlas",
+      "fi": "Helmet",
+      "fr": "Perles",
+      "hu": "Gyöngyök",
+      "it": "Perle",
+      "lt": "Perlai",
+      "nl": "Parels",
+      "pl": "Perełki",
+      "pt": "Pérolas",
+      "pt-br": "Pérolas",
+      "ru": "Жемчужины",
+      "sr": "Biseri",
+      "sv": "Pärlor",
+      "tr": "İnciler",
+      "vi": "Hạt ngọc"
+     }
+    },
+    {
+     "value": "rail",
+     "label": {
+      "en": "Railway",
+      "ar": "سكة حديد",
+      "cs": "Železnice",
+      "de": "Eisenbahn",
+      "es": "Ferrocarril",
+      "fi": "Rautatie",
+      "fr": "Chemin de fer",
+      "hu": "Vasúti",
+      "it": "Ferrovia",
+      "lt": "Geležinkelis",
+      "nl": "Spoorlijn",
+      "pl": "Torowa",
+      "pt": "Caminho de ferro",
+      "pt-br": "Ferrovia",
+      "ru": "Железная дорога",
+      "sr": "Pruga",
+      "sv": "Järnväg",
+      "tr": "Demiryolu",
+      "vi": "Đường ray"
+     }
+    },
+    {
+     "value": "ticks",
+     "label": {
+      "en": "Fine lines",
+      "ar": "خطوط دقيقة",
+      "cs": "Jemné čárky",
+      "de": "Feine Striche",
+      "es": "Líneas finas",
+      "fi": "Hienot viivat",
+      "fr": "Traits fins",
+      "hu": "Finom vonalak",
+      "it": "Linee sottili",
+      "lt": "Plonos linijos",
+      "nl": "Fijne streepjes",
+      "pl": "Cienkie kreski",
+      "pt": "Linhas finas",
+      "pt-br": "Linhas finas",
+      "ru": "Тонкие линии",
+      "sr": "Fine crte",
+      "sv": "Fina streck",
+      "tr": "İnce çizgiler",
+      "vi": "Vạch mảnh"
+     }
+    },
+    {
+     "value": "numbers",
+     "label": {
+      "en": "Numerals",
+      "ar": "أرقام",
+      "cs": "Číslice",
+      "de": "Ziffern",
+      "es": "Números",
+      "fi": "Numerot",
+      "fr": "Chiffres",
+      "hu": "Számok",
+      "it": "Numeri",
+      "lt": "Skaitmenys",
+      "nl": "Cijfers",
+      "pl": "Cyfry",
+      "pt": "Números",
+      "pt-br": "Números",
+      "ru": "Цифры",
+      "sr": "Brojevi",
+      "sv": "Siffror",
+      "tr": "Rakamlar",
+      "vi": "Chữ số"
+     }
+    }
+   ]
+  },
+  {
+   "key": "bezel",
+   "type": "select",
+   "label": {
+    "en": "Bezel",
+    "ar": "الإطار",
+    "cs": "Luneta",
+    "de": "Lünette",
+    "es": "Bisel",
+    "fi": "Kehys",
+    "fr": "Lunette",
+    "hu": "Lünetta",
+    "it": "Lunetta",
+    "lt": "Apvadas",
+    "nl": "Lunette",
+    "pl": "Luneta",
+    "pt": "Luneta",
+    "pt-br": "Luneta",
+    "ru": "Безель",
+    "sr": "Okvir",
+    "sv": "Boett",
+    "tr": "Çerçeve",
+    "vi": "Vành bezel"
+   },
+   "group": {
+    "en": "Dial",
+    "ar": "الميناء",
+    "cs": "Ciferník",
+    "de": "Zifferblatt",
+    "es": "Esfera",
+    "fi": "Kellotaulu",
+    "fr": "Cadran",
+    "hu": "Számlap",
+    "it": "Quadrante",
+    "lt": "Ciferblatas",
+    "nl": "Wijzerplaat",
+    "pl": "Tarcza",
+    "pt": "Mostrador",
+    "pt-br": "Mostrador",
+    "ru": "Циферблат",
+    "sr": "Brojčanik",
+    "sv": "Urtavla",
+    "tr": "Kadran",
+    "vi": "Mặt số"
+   },
+   "default": "polished",
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "en": "None",
+      "ar": "بدون",
+      "cs": "Žádné",
+      "de": "Keine",
+      "es": "Ninguno",
+      "fi": "Ei mitään",
+      "fr": "Aucun",
+      "hu": "Nincs",
+      "it": "Nessuno",
+      "lt": "Nėra",
+      "nl": "Geen",
+      "pl": "Brak",
+      "pt": "Nenhum",
+      "pt-br": "Nenhum",
+      "ru": "Нет",
+      "sr": "Nema",
+      "sv": "Ingen",
+      "tr": "Yok",
+      "vi": "Không có"
+     }
+    },
+    {
+     "value": "thin",
+     "label": {
+      "en": "Thin line",
+      "ar": "خط رفيع",
+      "cs": "Tenká linka",
+      "de": "Dünne Linie",
+      "es": "Línea fina",
+      "fi": "Ohut viiva",
+      "fr": "Ligne fine",
+      "hu": "Vékony vonal",
+      "it": "Linea sottile",
+      "lt": "Plona linija",
+      "nl": "Dunne lijn",
+      "pl": "Cienka linia",
+      "pt": "Linha fina",
+      "pt-br": "Linha fina",
+      "ru": "Тонкая линия",
+      "sr": "Tanka linija",
+      "sv": "Tunn linje",
+      "tr": "İnce çizgi",
+      "vi": "Viền mảnh"
+     }
+    },
+    {
+     "value": "coin",
+     "label": {
+      "en": "Coin edge",
+      "ar": "حافة العملة",
+      "cs": "Mincovní hrana",
+      "de": "Münzrand",
+      "es": "Borde de moneda",
+      "fi": "Kolikonreuna",
+      "fr": "Bord cannelé",
+      "hu": "Érmeperem",
+      "it": "Bordo zigrinato",
+      "lt": "Monetos kraštas",
+      "nl": "Muntrand",
+      "pl": "Rant monety",
+      "pt": "Borda de moeda",
+      "pt-br": "Borda de moeda",
+      "ru": "Рифлёный край",
+      "sr": "Ivica novčića",
+      "sv": "Myntkant",
+      "tr": "Madeni para kenarı",
+      "vi": "Viền đồng xu"
+     }
+    },
+    {
+     "value": "polished",
+     "label": {
+      "en": "Polished",
+      "ar": "مصقول",
+      "cs": "Leštěná",
+      "de": "Poliert",
+      "es": "Pulido",
+      "fi": "Kiillotettu",
+      "fr": "Polie",
+      "hu": "Polírozott",
+      "it": "Lucidata",
+      "lt": "Poliruotas",
+      "nl": "Gepolijst",
+      "pl": "Polerowana",
+      "pt": "Polida",
+      "pt-br": "Polida",
+      "ru": "Полированный",
+      "sr": "Poliran",
+      "sv": "Polerad",
+      "tr": "Parlak",
+      "vi": "Đánh bóng"
+     }
+    },
+    {
+     "value": "diver",
+     "label": {
+      "en": "Diver's scale",
+      "ar": "مقياس الغوص",
+      "cs": "Potápěčská stupnice",
+      "de": "Taucherskala",
+      "es": "Escala de buceo",
+      "fi": "Sukellusasteikko",
+      "fr": "Échelle de plongée",
+      "hu": "Búvárskála",
+      "it": "Scala subacquea",
+      "lt": "Nardymo skalė",
+      "nl": "Duikschaal",
+      "pl": "Skala nurkowa",
+      "pt": "Escala de mergulho",
+      "pt-br": "Escala de mergulho",
+      "ru": "Дайверская шкала",
+      "sr": "Ronilačka skala",
+      "sv": "Dykskala",
+      "tr": "Dalış ölçeği",
+      "vi": "Thang đo lặn"
+     }
+    },
+    {
+     "value": "tachy",
+     "label": {
+      "en": "Tachymeter",
+      "ar": "تاكيمتر",
+      "cs": "Tachymetr",
+      "de": "Tachymeter",
+      "es": "Taquímetro",
+      "fi": "Takymetri",
+      "fr": "Tachymètre",
+      "hu": "Tachyméter",
+      "it": "Tachimetro",
+      "lt": "Tachimetras",
+      "nl": "Tachymeter",
+      "pl": "Tachymetr",
+      "pt": "Taquímetro",
+      "pt-br": "Taquímetro",
+      "ru": "Тахиметр",
+      "sr": "Tahimetar",
+      "sv": "Takymeter",
+      "tr": "Takimetre",
+      "vi": "Thang tốc độ"
+     }
+    },
+    {
+     "value": "day",
+     "label": {
+      "en": "24 hours",
+      "ar": "24 ساعة",
+      "cs": "24 hodin",
+      "de": "24 Stunden",
+      "es": "24 horas",
+      "fi": "24 tuntia",
+      "fr": "24 heures",
+      "hu": "24 óra",
+      "it": "24 ore",
+      "lt": "24 valandos",
+      "nl": "24 uur",
+      "pl": "24 godziny",
+      "pt": "24 horas",
+      "pt-br": "24 horas",
+      "ru": "24 часа",
+      "sr": "24 sata",
+      "sv": "24 timmar",
+      "tr": "24 saat",
+      "vi": "24 giờ"
+     }
+    }
+   ]
+  },
+  {
+   "key": "hands",
+   "type": "select",
+   "label": {
+    "en": "Hour and minute hands",
+    "ar": "عقربا الساعات والدقائق",
+    "cs": "Hodinová a minutová ručička",
+    "de": "Stunden- und Minutenzeiger",
+    "es": "Agujas de hora y minuto",
+    "fi": "Tunti- ja minuuttiviisari",
+    "fr": "Aiguilles des heures et minutes",
+    "hu": "Óra- és percmutató",
+    "it": "Lancette di ore e minuti",
+    "lt": "Valandų ir minučių rodyklės",
+    "nl": "Uur- en minutenwijzer",
+    "pl": "Wskazówki godzin i minut",
+    "pt": "Ponteiros das horas e minutos",
+    "pt-br": "Ponteiros das horas e minutos",
+    "ru": "Часовая и минутная стрелки",
+    "sr": "Kazaljke sata i minuta",
+    "sv": "Tim- och minutvisare",
+    "tr": "Akrep ve yelkovan",
+    "vi": "Kim giờ và kim phút"
+   },
+   "group": {
+    "en": "Hands",
+    "ar": "العقارب",
+    "cs": "Ručičky",
+    "de": "Zeiger",
+    "es": "Agujas",
+    "fi": "Viisarit",
+    "fr": "Aiguilles",
+    "hu": "Mutatók",
+    "it": "Lancette",
+    "lt": "Rodyklės",
+    "nl": "Wijzers",
+    "pl": "Wskazówki",
+    "pt": "Ponteiros",
+    "pt-br": "Ponteiros",
+    "ru": "Стрелки",
+    "sr": "Kazaljke",
+    "sv": "Visare",
+    "tr": "Kollar",
+    "vi": "Kim"
+   },
+   "default": "lume",
+   "options": [
+    {
+     "value": "dauphine",
+     "label": {
+      "en": "Dauphine",
+      "ar": "دوفين",
+      "cs": "Dauphine",
+      "de": "Dauphine",
+      "es": "Dauphine",
+      "fi": "Dauphine",
+      "fr": "Dauphine",
+      "hu": "Dauphine",
+      "it": "Dauphine",
+      "lt": "Dauphine",
+      "nl": "Dauphine",
+      "pl": "Dauphine",
+      "pt": "Dauphine",
+      "pt-br": "Dauphine",
+      "ru": "Дофин",
+      "sr": "Dauphine",
+      "sv": "Dauphine",
+      "tr": "Dauphine",
+      "vi": "Dauphine"
+     }
+    },
+    {
+     "value": "leaf",
+     "label": {
+      "en": "Leaf",
+      "ar": "ورقة شجر",
+      "cs": "List",
+      "de": "Blatt",
+      "es": "Hoja",
+      "fi": "Lehti",
+      "fr": "Feuille",
+      "hu": "Levél",
+      "it": "Foglia",
+      "lt": "Lapas",
+      "nl": "Blad",
+      "pl": "Liść",
+      "pt": "Folha",
+      "pt-br": "Folha",
+      "ru": "Лист",
+      "sr": "List",
+      "sv": "Löv",
+      "tr": "Yaprak",
+      "vi": "Hình lá"
+     }
+    },
+    {
+     "value": "sword",
+     "label": {
+      "en": "Sword",
+      "ar": "سيف",
+      "cs": "Meč",
+      "de": "Schwert",
+      "es": "Espada",
+      "fi": "Miekka",
+      "fr": "Glaive",
+      "hu": "Kard",
+      "it": "Spada",
+      "lt": "Kardas",
+      "nl": "Zwaard",
+      "pl": "Miecz",
+      "pt": "Espada",
+      "pt-br": "Espada",
+      "ru": "Меч",
+      "sr": "Mač",
+      "sv": "Svärd",
+      "tr": "Kılıç",
+      "vi": "Hình kiếm"
+     }
+    },
+    {
+     "value": "open",
+     "label": {
+      "en": "Open centre",
+      "ar": "وسط مفتوح",
+      "cs": "Otevřený střed",
+      "de": "Durchbrochen",
+      "es": "Centro abierto",
+      "fi": "Avokeskinen",
+      "fr": "Ajourées",
+      "hu": "Áttört",
+      "it": "Scheletrate",
+      "lt": "Atviru viduriu",
+      "nl": "Opengewerkt",
+      "pl": "Ażurowe",
+      "pt": "Vazados",
+      "pt-br": "Vazados",
+      "ru": "Скелетонизированные",
+      "sr": "Prozirne",
+      "sv": "Genombrutna",
+      "tr": "Ortası açık",
+      "vi": "Rỗng giữa"
+     }
+    },
+    {
+     "value": "apple",
+     "label": {
+      "en": "Open ring",
+      "ar": "حلقة مفتوحة",
+      "cs": "Kroužek",
+      "de": "Ring",
+      "es": "Aro calado",
+      "fi": "Rengaspää",
+      "fr": "Pomme évidée",
+      "hu": "Gyűrűs",
+      "it": "Anello traforato",
+      "lt": "Žiedas",
+      "nl": "Open ring",
+      "pl": "Z pierścieniem",
+      "pt": "Anel vazado",
+      "pt-br": "Anel vazado",
+      "ru": "Кольцо",
+      "sr": "Prsten",
+      "sv": "Öppen ring",
+      "tr": "Açık halka",
+      "vi": "Vòng rỗng"
+     }
+    },
+    {
+     "value": "lume",
+     "label": {
+      "en": "Luminous",
+      "ar": "مضيئة",
+      "cs": "Svítící",
+      "de": "Leuchtend",
+      "es": "Luminosos",
+      "fi": "Itsevalaiseva",
+      "fr": "Luminescents",
+      "hu": "Világító",
+      "it": "Luminescenti",
+      "lt": "Šviečiantys",
+      "nl": "Lichtgevend",
+      "pl": "Luminescencyjne",
+      "pt": "Luminosos",
+      "pt-br": "Luminosos",
+      "ru": "Светящиеся",
+      "sr": "Svetleće",
+      "sv": "Självlysande",
+      "tr": "Fosforlu",
+      "vi": "Dạ quang"
+     }
+    },
+    {
+     "value": "stick",
+     "label": {
+      "en": "Stick",
+      "ar": "عصا",
+      "cs": "Tyčka",
+      "de": "Stab",
+      "es": "Bastón",
+      "fi": "Tikku",
+      "fr": "Bâton",
+      "hu": "Pálca",
+      "it": "Bastone",
+      "lt": "Lazdelė",
+      "nl": "Staaf",
+      "pl": "Pałeczka",
+      "pt": "Bastão",
+      "pt-br": "Bastão",
+      "ru": "Палочка",
+      "sr": "Štapić",
+      "sv": "Stav",
+      "tr": "Çubuk",
+      "vi": "Que thẳng"
+     }
+    },
+    {
+     "value": "block",
+     "label": {
+      "en": "Blocks",
+      "ar": "كتل",
+      "cs": "Bloky",
+      "de": "Balken",
+      "es": "Bloques",
+      "fi": "Palkit",
+      "fr": "Blocs",
+      "hu": "Tömbök",
+      "it": "Blocchi",
+      "lt": "Blokai",
+      "nl": "Blokken",
+      "pl": "Bloki",
+      "pt": "Blocos",
+      "pt-br": "Blocos",
+      "ru": "Блоки",
+      "sr": "Blokovi",
+      "sv": "Block",
+      "tr": "Bloklar",
+      "vi": "Khối"
+     }
+    },
+    {
+     "value": "pilot",
+     "label": {
+      "en": "Pilot",
+      "ar": "طيار",
+      "cs": "Letecké",
+      "de": "Flieger",
+      "es": "Aviador",
+      "fi": "Lentäjä",
+      "fr": "Aviateur",
+      "hu": "Pilóta",
+      "it": "Aviatore",
+      "lt": "Piloto",
+      "nl": "Piloot",
+      "pl": "Lotnicze",
+      "pt": "Aviador",
+      "pt-br": "Aviador",
+      "ru": "Авиационные",
+      "sr": "Pilotski",
+      "sv": "Flygare",
+      "tr": "Pilot",
+      "vi": "Phi công"
+     }
+    }
+   ]
+  },
+  {
+   "key": "second",
+   "type": "select",
+   "label": {
+    "en": "Second hand",
+    "ar": "عقرب الثواني",
+    "cs": "Vteřinová ručička",
+    "de": "Sekundenzeiger",
+    "es": "Segundero",
+    "fi": "Sekuntiviisari",
+    "fr": "Trotteuse",
+    "hu": "Másodpercmutató",
+    "it": "Lancetta dei secondi",
+    "lt": "Sekundžių rodyklė",
+    "nl": "Secondewijzer",
+    "pl": "Sekundnik",
+    "pt": "Ponteiro dos segundos",
+    "pt-br": "Ponteiro dos segundos",
+    "ru": "Секундная стрелка",
+    "sr": "Sekundara",
+    "sv": "Sekundvisare",
+    "tr": "Saniye kolu",
+    "vi": "Kim giây"
+   },
+   "group": {
+    "en": "Hands",
+    "ar": "العقارب",
+    "cs": "Ručičky",
+    "de": "Zeiger",
+    "es": "Agujas",
+    "fi": "Viisarit",
+    "fr": "Aiguilles",
+    "hu": "Mutatók",
+    "it": "Lancette",
+    "lt": "Rodyklės",
+    "nl": "Wijzers",
+    "pl": "Wskazówki",
+    "pt": "Ponteiros",
+    "pt-br": "Ponteiros",
+    "ru": "Стрелки",
+    "sr": "Kazaljke",
+    "sv": "Visare",
+    "tr": "Kollar",
+    "vi": "Kim"
+   },
+   "default": "needle",
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "en": "None",
+      "ar": "بدون",
+      "cs": "Žádné",
+      "de": "Keine",
+      "es": "Ninguno",
+      "fi": "Ei mitään",
+      "fr": "Aucun",
+      "hu": "Nincs",
+      "it": "Nessuno",
+      "lt": "Nėra",
+      "nl": "Geen",
+      "pl": "Brak",
+      "pt": "Nenhum",
+      "pt-br": "Nenhum",
+      "ru": "Нет",
+      "sr": "Nema",
+      "sv": "Ingen",
+      "tr": "Yok",
+      "vi": "Không có"
+     }
+    },
+    {
+     "value": "needle",
+     "label": {
+      "en": "Needle",
+      "ar": "إبرة",
+      "cs": "Jehla",
+      "de": "Nadel",
+      "es": "Aguja fina",
+      "fi": "Neula",
+      "fr": "Fine",
+      "hu": "Tű",
+      "it": "Ago",
+      "lt": "Adata",
+      "nl": "Naald",
+      "pl": "Igła",
+      "pt": "Agulha",
+      "pt-br": "Agulha",
+      "ru": "Игла",
+      "sr": "Igla",
+      "sv": "Nål",
+      "tr": "İğne",
+      "vi": "Kim mảnh"
+     }
+    },
+    {
+     "value": "ring",
+     "label": {
+      "en": "Ring",
+      "ar": "حلقة",
+      "cs": "Kroužek",
+      "de": "Ring",
+      "es": "Anillo",
+      "fi": "Rengas",
+      "fr": "Anneau",
+      "hu": "Gyűrű",
+      "it": "Anello",
+      "lt": "Žiedas",
+      "nl": "Ring",
+      "pl": "Pierścień",
+      "pt": "Anel",
+      "pt-br": "Anel",
+      "ru": "Кольцо",
+      "sr": "Prsten",
+      "sv": "Ring",
+      "tr": "Halka",
+      "vi": "Vòng"
+     }
+    },
+    {
+     "value": "paddle",
+     "label": {
+      "en": "Paddle",
+      "ar": "مجداف",
+      "cs": "Terčík",
+      "de": "Kelle",
+      "es": "Paleta",
+      "fi": "Lapa",
+      "fr": "Palette",
+      "hu": "Tárcsa",
+      "it": "Paletta",
+      "lt": "Mentelė",
+      "nl": "Schijf",
+      "pl": "Tarczka",
+      "pt": "Paleta",
+      "pt-br": "Paleta",
+      "ru": "Диск",
+      "sr": "Disk",
+      "sv": "Spade",
+      "tr": "Disk",
+      "vi": "Đĩa tròn"
+     }
+    },
+    {
+     "value": "dot",
+     "label": {
+      "en": "Dot",
+      "ar": "نقطة",
+      "cs": "Tečka",
+      "de": "Punkt",
+      "es": "Punto",
+      "fi": "Piste",
+      "fr": "Point",
+      "hu": "Pont",
+      "it": "Punto",
+      "lt": "Taškas",
+      "nl": "Stip",
+      "pl": "Kropka",
+      "pt": "Ponto",
+      "pt-br": "Ponto",
+      "ru": "Точка",
+      "sr": "Tačka",
+      "sv": "Prick",
+      "tr": "Nokta",
+      "vi": "Chấm"
+     }
+    }
+   ]
+  },
+  {
+   "key": "accent",
+   "type": "select",
+   "label": {
+    "en": "Accent colour",
+    "ar": "لون التمييز",
+    "cs": "Barva zvýraznění",
+    "de": "Akzentfarbe",
+    "es": "Color de acento",
+    "fi": "Korosteväri",
+    "fr": "Couleur d’accent",
+    "hu": "Kiemelőszín",
+    "it": "Colore d’accento",
+    "lt": "Akcento spalva",
+    "nl": "Accentkleur",
+    "pl": "Kolor akcentu",
+    "pt": "Cor de destaque",
+    "pt-br": "Cor de destaque",
+    "ru": "Акцентный цвет",
+    "sr": "Boja isticanja",
+    "sv": "Accentfärg",
+    "tr": "Vurgu rengi",
+    "vi": "Màu nhấn"
+   },
+   "group": {
+    "en": "Hands",
+    "ar": "العقارب",
+    "cs": "Ručičky",
+    "de": "Zeiger",
+    "es": "Agujas",
+    "fi": "Viisarit",
+    "fr": "Aiguilles",
+    "hu": "Mutatók",
+    "it": "Lancette",
+    "lt": "Rodyklės",
+    "nl": "Wijzers",
+    "pl": "Wskazówki",
+    "pt": "Ponteiros",
+    "pt-br": "Ponteiros",
+    "ru": "Стрелки",
+    "sr": "Kazaljke",
+    "sv": "Visare",
+    "tr": "Kollar",
+    "vi": "Kim"
+   },
+   "default": "metal",
+   "options": [
+    {
+     "value": "metal",
+     "label": {
+      "en": "Same as metal",
+      "ar": "مثل المعدن",
+      "cs": "Jako kov",
+      "de": "Wie das Metall",
+      "es": "Como el metal",
+      "fi": "Kuten metalli",
+      "fr": "Comme le métal",
+      "hu": "Mint a fém",
+      "it": "Come il metallo",
+      "lt": "Kaip metalas",
+      "nl": "Zoals het metaal",
+      "pl": "Jak metal",
+      "pt": "Igual ao metal",
+      "pt-br": "Igual ao metal",
+      "ru": "Как металл",
+      "sr": "Kao metal",
+      "sv": "Som metallen",
+      "tr": "Metalle aynı",
+      "vi": "Giống kim loại"
+     }
+    },
+    {
+     "value": "white",
+     "label": {
+      "en": "White",
+      "ar": "أبيض",
+      "cs": "Bílá",
+      "de": "Weiß",
+      "es": "Blanco",
+      "fi": "Valkoinen",
+      "fr": "Blanc",
+      "hu": "Fehér",
+      "it": "Bianco",
+      "lt": "Balta",
+      "nl": "Wit",
+      "pl": "Biel",
+      "pt": "Branco",
+      "pt-br": "Branco",
+      "ru": "Белый",
+      "sr": "Bela",
+      "sv": "Vit",
+      "tr": "Beyaz",
+      "vi": "Trắng"
+     }
+    },
+    {
+     "value": "copper",
+     "label": {
+      "en": "Copper",
+      "ar": "نحاسي",
+      "cs": "Měděná",
+      "de": "Kupfer",
+      "es": "Cobre",
+      "fi": "Kupari",
+      "fr": "Cuivre",
+      "hu": "Réz",
+      "it": "Rame",
+      "lt": "Varis",
+      "nl": "Koper",
+      "pl": "Miedź",
+      "pt": "Cobre",
+      "pt-br": "Cobre",
+      "ru": "Медь",
+      "sr": "Bakar",
+      "sv": "Koppar",
+      "tr": "Bakır",
+      "vi": "Đồng đỏ"
+     }
+    },
+    {
+     "value": "mint",
+     "label": {
+      "en": "Mint",
+      "ar": "نعناعي",
+      "cs": "Mátová",
+      "de": "Mint",
+      "es": "Menta",
+      "fi": "Mintunvihreä",
+      "fr": "Menthe",
+      "hu": "Menta",
+      "it": "Menta",
+      "lt": "Mėtinė",
+      "nl": "Mint",
+      "pl": "Mięta",
+      "pt": "Menta",
+      "pt-br": "Menta",
+      "ru": "Мятный",
+      "sr": "Menta",
+      "sv": "Mint",
+      "tr": "Nane yeşili",
+      "vi": "Xanh bạc hà"
+     }
+    },
+    {
+     "value": "ice",
+     "label": {
+      "en": "Ice blue",
+      "ar": "أزرق جليدي",
+      "cs": "Ledově modrá",
+      "de": "Eisblau",
+      "es": "Azul hielo",
+      "fi": "Jäänsininen",
+      "fr": "Bleu glacier",
+      "hu": "Jégkék",
+      "it": "Blu ghiaccio",
+      "lt": "Ledo mėlyna",
+      "nl": "IJsblauw",
+      "pl": "Lodowy błękit",
+      "pt": "Azul-gelo",
+      "pt-br": "Azul-gelo",
+      "ru": "Ледяной голубой",
+      "sr": "Ledeno plava",
+      "sv": "Isblå",
+      "tr": "Buz mavisi",
+      "vi": "Xanh băng"
+     }
+    },
+    {
+     "value": "red",
+     "label": {
+      "en": "Red",
+      "ar": "أحمر",
+      "cs": "Červená",
+      "de": "Rot",
+      "es": "Rojo",
+      "fi": "Punainen",
+      "fr": "Rouge",
+      "hu": "Piros",
+      "it": "Rosso",
+      "lt": "Raudona",
+      "nl": "Rood",
+      "pl": "Czerwień",
+      "pt": "Vermelho",
+      "pt-br": "Vermelho",
+      "ru": "Красный",
+      "sr": "Crvena",
+      "sv": "Röd",
+      "tr": "Kırmızı",
+      "vi": "Đỏ"
+     }
+    },
+    {
+     "value": "orange",
+     "label": {
+      "en": "Orange",
+      "ar": "برتقالي",
+      "cs": "Oranžová",
+      "de": "Orange",
+      "es": "Naranja",
+      "fi": "Oranssi",
+      "fr": "Orange",
+      "hu": "Narancs",
+      "it": "Arancione",
+      "lt": "Oranžinė",
+      "nl": "Oranje",
+      "pl": "Pomarańcz",
+      "pt": "Laranja",
+      "pt-br": "Laranja",
+      "ru": "Оранжевый",
+      "sr": "Narandžasta",
+      "sv": "Orange",
+      "tr": "Turuncu",
+      "vi": "Cam"
+     }
+    },
+    {
+     "value": "violet",
+     "label": {
+      "en": "Violet",
+      "ar": "بنفسجي",
+      "cs": "Fialová",
+      "de": "Violett",
+      "es": "Violeta",
+      "fi": "Violetti",
+      "fr": "Violet",
+      "hu": "Ibolya",
+      "it": "Viola",
+      "lt": "Violetinė",
+      "nl": "Violet",
+      "pl": "Fiolet",
+      "pt": "Violeta",
+      "pt-br": "Violeta",
+      "ru": "Фиолетовый",
+      "sr": "Ljubičasta",
+      "sv": "Violett",
+      "tr": "Mor",
+      "vi": "Tím"
+     }
+    }
+   ]
+  },
+  {
+   "key": "beat",
+   "type": "select",
+   "label": {
+    "en": "Second hand movement",
+    "ar": "حركة عقرب الثواني",
+    "cs": "Pohyb vteřinové ručičky",
+    "de": "Lauf des Sekundenzeigers",
+    "es": "Movimiento del segundero",
+    "fi": "Sekuntiviisarin liike",
+    "fr": "Mouvement de la trotteuse",
+    "hu": "Másodpercmutató mozgása",
+    "it": "Movimento dei secondi",
+    "lt": "Sekundžių rodyklės eiga",
+    "nl": "Beweging secondewijzer",
+    "pl": "Ruch sekundnika",
+    "pt": "Movimento dos segundos",
+    "pt-br": "Movimento dos segundos",
+    "ru": "Ход секундной стрелки",
+    "sr": "Kretanje sekundare",
+    "sv": "Sekundvisarens gång",
+    "tr": "Saniye kolu hareketi",
+    "vi": "Chuyển động kim giây"
+   },
+   "group": {
+    "en": "Hands",
+    "ar": "العقارب",
+    "cs": "Ručičky",
+    "de": "Zeiger",
+    "es": "Agujas",
+    "fi": "Viisarit",
+    "fr": "Aiguilles",
+    "hu": "Mutatók",
+    "it": "Lancette",
+    "lt": "Rodyklės",
+    "nl": "Wijzers",
+    "pl": "Wskazówki",
+    "pt": "Ponteiros",
+    "pt-br": "Ponteiros",
+    "ru": "Стрелки",
+    "sr": "Kazaljke",
+    "sv": "Visare",
+    "tr": "Kollar",
+    "vi": "Kim"
+   },
+   "default": "sweep",
+   "options": [
+    {
+     "value": "sweep",
+     "label": {
+      "en": "Smooth",
+      "ar": "سلسة",
+      "cs": "Plynulý",
+      "de": "Gleitend",
+      "es": "Continuo",
+      "fi": "Liukuva",
+      "fr": "Continu",
+      "hu": "Folyamatos",
+      "it": "Continuo",
+      "lt": "Tolygus",
+      "nl": "Vloeiend",
+      "pl": "Płynny",
+      "pt": "Contínuo",
+      "pt-br": "Contínuo",
+      "ru": "Плавный",
+      "sr": "Klizeće",
+      "sv": "Svepande",
+      "tr": "Akıcı",
+      "vi": "Mượt"
+     }
+    },
+    {
+     "value": "tick",
+     "label": {
+      "en": "Once a second",
+      "ar": "مرة كل ثانية",
+      "cs": "Jednou za sekundu",
+      "de": "Einmal pro Sekunde",
+      "es": "Una vez por segundo",
+      "fi": "Kerran sekunnissa",
+      "fr": "Une fois par seconde",
+      "hu": "Másodpercenként",
+      "it": "Una volta al secondo",
+      "lt": "Kartą per sekundę",
+      "nl": "Eens per seconde",
+      "pl": "Raz na sekundę",
+      "pt": "Uma vez por segundo",
+      "pt-br": "Uma vez por segundo",
+      "ru": "Раз в секунду",
+      "sr": "Jednom u sekundi",
+      "sv": "En gång i sekunden",
+      "tr": "Saniyede bir",
+      "vi": "Mỗi giây một lần"
+     }
+    }
+   ]
+  },
+  {
+   "key": "layout",
+   "type": "select",
+   "label": {
+    "en": "Layout",
+    "ar": "التخطيط",
+    "cs": "Rozvržení",
+    "de": "Anordnung",
+    "es": "Disposición",
+    "fi": "Asettelu",
+    "fr": "Disposition",
+    "hu": "Elrendezés",
+    "it": "Disposizione",
+    "lt": "Išdėstymas",
+    "nl": "Indeling",
+    "pl": "Układ",
+    "pt": "Disposição",
+    "pt-br": "Disposição",
+    "ru": "Расположение",
+    "sr": "Raspored",
+    "sv": "Layout",
+    "tr": "Yerleşim",
+    "vi": "Bố cục"
+   },
+   "group": {
+    "en": "Information",
+    "ar": "المعلومات",
+    "cs": "Informace",
+    "de": "Informationen",
+    "es": "Información",
+    "fi": "Tiedot",
+    "fr": "Informations",
+    "hu": "Információk",
+    "it": "Informazioni",
+    "lt": "Informacija",
+    "nl": "Informatie",
+    "pl": "Informacje",
+    "pt": "Informações",
+    "pt-br": "Informações",
+    "ru": "Информация",
+    "sr": "Informacije",
+    "sv": "Information",
+    "tr": "Bilgiler",
+    "vi": "Thông tin"
+   },
+   "default": "classic",
+   "options": [
+    {
+     "value": "classic",
+     "label": {
+      "en": "Text above, counter below",
+      "ar": "نص في الأعلى وعداد في الأسفل",
+      "cs": "Text nahoře, počítadlo dole",
+      "de": "Text oben, Hilfszifferblatt unten",
+      "es": "Texto arriba, subesfera abajo",
+      "fi": "Teksti ylhäällä, pikkutaulu alhaalla",
+      "fr": "Texte en haut, compteur en bas",
+      "hu": "Felül szöveg, alul kis számlap",
+      "it": "Testo sopra, contatore sotto",
+      "lt": "Tekstas viršuje, skaitiklis apačioje",
+      "nl": "Tekst boven, teller onder",
+      "pl": "Tekst u góry, tarczka na dole",
+      "pt": "Texto em cima, mostrador pequeno em baixo",
+      "pt-br": "Texto em cima, submostrador embaixo",
+      "ru": "Текст сверху, малый циферблат снизу",
+      "sr": "Tekst gore, mali brojčanik dole",
+      "sv": "Text ovan, liten tavla nedan",
+      "tr": "Üstte yazı, altta küçük kadran",
+      "vi": "Chữ ở trên, mặt phụ ở dưới"
+     }
+    },
+    {
+     "value": "twin",
+     "label": {
+      "en": "Two counters",
+      "ar": "عدادان",
+      "cs": "Dvě počítadla",
+      "de": "Zwei Hilfszifferblätter",
+      "es": "Dos subesferas",
+      "fi": "Kaksi pikkutaulua",
+      "fr": "Deux compteurs",
+      "hu": "Két kis számlap",
+      "it": "Due contatori",
+      "lt": "Du skaitikliai",
+      "nl": "Twee tellers",
+      "pl": "Dwie tarczki",
+      "pt": "Dois mostradores pequenos",
+      "pt-br": "Dois submostradores",
+      "ru": "Два малых циферблата",
+      "sr": "Dva mala brojčanika",
+      "sv": "Två små tavlor",
+      "tr": "İki küçük kadran",
+      "vi": "Hai mặt phụ"
+     }
+    },
+    {
+     "value": "trio",
+     "label": {
+      "en": "Three counters",
+      "ar": "ثلاثة عدادات",
+      "cs": "Tři počítadla",
+      "de": "Drei Hilfszifferblätter",
+      "es": "Tres subesferas",
+      "fi": "Kolme pikkutaulua",
+      "fr": "Trois compteurs",
+      "hu": "Három kis számlap",
+      "it": "Tre contatori",
+      "lt": "Trys skaitikliai",
+      "nl": "Drie tellers",
+      "pl": "Trzy tarczki",
+      "pt": "Três mostradores pequenos",
+      "pt-br": "Três submostradores",
+      "ru": "Три малых циферблата",
+      "sr": "Tri mala brojčanika",
+      "sv": "Tre små tavlor",
+      "tr": "Üç küçük kadran",
+      "vi": "Ba mặt phụ"
+     }
+    },
+    {
+     "value": "horizon",
+     "label": {
+      "en": "Two lines below",
+      "ar": "سطران في الأسفل",
+      "cs": "Dva řádky dole",
+      "de": "Zwei Zeilen unten",
+      "es": "Dos líneas abajo",
+      "fi": "Kaksi riviä alhaalla",
+      "fr": "Deux lignes en bas",
+      "hu": "Két sor alul",
+      "it": "Due righe sotto",
+      "lt": "Dvi eilutės apačioje",
+      "nl": "Twee regels onder",
+      "pl": "Dwa wiersze na dole",
+      "pt": "Duas linhas em baixo",
+      "pt-br": "Duas linhas embaixo",
+      "ru": "Две строки снизу",
+      "sr": "Dva reda dole",
+      "sv": "Två rader nedan",
+      "tr": "Altta iki satır",
+      "vi": "Hai dòng ở dưới"
+     }
+    },
+    {
+     "value": "window",
+     "label": {
+      "en": "Date window",
+      "ar": "نافذة التاريخ",
+      "cs": "Datumové okénko",
+      "de": "Datumsfenster",
+      "es": "Ventana de fecha",
+      "fi": "Päivämääräikkuna",
+      "fr": "Guichet de date",
+      "hu": "Dátumablak",
+      "it": "Finestrella della data",
+      "lt": "Datos langelis",
+      "nl": "Datumvenster",
+      "pl": "Okienko daty",
+      "pt": "Janela de data",
+      "pt-br": "Janela de data",
+      "ru": "Окно даты",
+      "sr": "Prozorčić za datum",
+      "sv": "Datumfönster",
+      "tr": "Tarih penceresi",
+      "vi": "Ô ngày"
+     }
+    }
+   ]
+  },
+  {
+   "key": "slot1",
+   "type": "select",
+   "label": {
+    "en": "First item",
+    "ar": "العنصر الأول",
+    "cs": "První údaj",
+    "de": "Erste Angabe",
+    "es": "Primer dato",
+    "fi": "Ensimmäinen tieto",
+    "fr": "Première information",
+    "hu": "Első adat",
+    "it": "Primo dato",
+    "lt": "Pirmasis elementas",
+    "nl": "Eerste onderdeel",
+    "pl": "Pierwsza informacja",
+    "pt": "Primeiro item",
+    "pt-br": "Primeiro item",
+    "ru": "Первый элемент",
+    "sr": "Prva stavka",
+    "sv": "Första uppgiften",
+    "tr": "Birinci öğe",
+    "vi": "Mục thứ nhất"
+   },
+   "group": {
+    "en": "Information",
+    "ar": "المعلومات",
+    "cs": "Informace",
+    "de": "Informationen",
+    "es": "Información",
+    "fi": "Tiedot",
+    "fr": "Informations",
+    "hu": "Információk",
+    "it": "Informazioni",
+    "lt": "Informacija",
+    "nl": "Informatie",
+    "pl": "Informacje",
+    "pt": "Informações",
+    "pt-br": "Informações",
+    "ru": "Информация",
+    "sr": "Informacije",
+    "sv": "Information",
+    "tr": "Bilgiler",
+    "vi": "Thông tin"
+   },
+   "default": "date",
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "en": "None",
+      "ar": "بدون",
+      "cs": "Žádné",
+      "de": "Keine",
+      "es": "Ninguno",
+      "fi": "Ei mitään",
+      "fr": "Aucun",
+      "hu": "Nincs",
+      "it": "Nessuno",
+      "lt": "Nėra",
+      "nl": "Geen",
+      "pl": "Brak",
+      "pt": "Nenhum",
+      "pt-br": "Nenhum",
+      "ru": "Нет",
+      "sr": "Nema",
+      "sv": "Ingen",
+      "tr": "Yok",
+      "vi": "Không có"
+     }
+    },
+    {
+     "value": "date",
+     "label": {
+      "en": "Date",
+      "ar": "التاريخ",
+      "cs": "Datum",
+      "de": "Datum",
+      "es": "Fecha",
+      "fi": "Päivämäärä",
+      "fr": "Date",
+      "hu": "Dátum",
+      "it": "Data",
+      "lt": "Data",
+      "nl": "Datum",
+      "pl": "Data",
+      "pt": "Data",
+      "pt-br": "Data",
+      "ru": "Дата",
+      "sr": "Datum",
+      "sv": "Datum",
+      "tr": "Tarih",
+      "vi": "Ngày"
+     }
+    },
+    {
+     "value": "weather",
+     "label": {
+      "en": "Weather",
+      "ar": "الطقس",
+      "cs": "Počasí",
+      "de": "Wetter",
+      "es": "Tiempo",
+      "fi": "Sää",
+      "fr": "Météo",
+      "hu": "Időjárás",
+      "it": "Meteo",
+      "lt": "Orai",
+      "nl": "Weer",
+      "pl": "Pogoda",
+      "pt": "Tempo",
+      "pt-br": "Clima",
+      "ru": "Погода",
+      "sr": "Vreme",
+      "sv": "Väder",
+      "tr": "Hava durumu",
+      "vi": "Thời tiết"
+     }
+    },
+    {
+     "value": "moon",
+     "label": {
+      "en": "Moon",
+      "ar": "القمر",
+      "cs": "Měsíc",
+      "de": "Mond",
+      "es": "Luna",
+      "fi": "Kuu",
+      "fr": "Lune",
+      "hu": "Hold",
+      "it": "Luna",
+      "lt": "Mėnulis",
+      "nl": "Maan",
+      "pl": "Księżyc",
+      "pt": "Lua",
+      "pt-br": "Lua",
+      "ru": "Луна",
+      "sr": "Mesec",
+      "sv": "Måne",
+      "tr": "Ay",
+      "vi": "Mặt trăng"
+     }
+    },
+    {
+     "value": "sun",
+     "label": {
+      "en": "Sunrise and sunset",
+      "ar": "الشروق والغروب",
+      "cs": "Východ a západ slunce",
+      "de": "Sonnenauf- und -untergang",
+      "es": "Salida y puesta del sol",
+      "fi": "Auringonnousu ja -lasku",
+      "fr": "Lever et coucher du soleil",
+      "hu": "Napkelte és napnyugta",
+      "it": "Alba e tramonto",
+      "lt": "Saulėtekis ir saulėlydis",
+      "nl": "Zonsopkomst en -ondergang",
+      "pl": "Wschód i zachód słońca",
+      "pt": "Nascer e pôr do sol",
+      "pt-br": "Nascer e pôr do sol",
+      "ru": "Восход и закат",
+      "sr": "Izlazak i zalazak sunca",
+      "sv": "Soluppgång och solnedgång",
+      "tr": "Gün doğumu ve batımı",
+      "vi": "Mặt trời mọc và lặn"
+     }
+    },
+    {
+     "value": "seconds",
+     "label": {
+      "en": "Seconds",
+      "ar": "الثواني",
+      "cs": "Sekundy",
+      "de": "Sekunden",
+      "es": "Segundos",
+      "fi": "Sekunnit",
+      "fr": "Secondes",
+      "hu": "Másodpercek",
+      "it": "Secondi",
+      "lt": "Sekundės",
+      "nl": "Seconden",
+      "pl": "Sekundy",
+      "pt": "Segundos",
+      "pt-br": "Segundos",
+      "ru": "Секунды",
+      "sr": "Sekunde",
+      "sv": "Sekunder",
+      "tr": "Saniye",
+      "vi": "Giây"
+     }
+    }
+   ]
+  },
+  {
+   "key": "slot2",
+   "type": "select",
+   "label": {
+    "en": "Second item",
+    "ar": "العنصر الثاني",
+    "cs": "Druhý údaj",
+    "de": "Zweite Angabe",
+    "es": "Segundo dato",
+    "fi": "Toinen tieto",
+    "fr": "Deuxième information",
+    "hu": "Második adat",
+    "it": "Secondo dato",
+    "lt": "Antrasis elementas",
+    "nl": "Tweede onderdeel",
+    "pl": "Druga informacja",
+    "pt": "Segundo item",
+    "pt-br": "Segundo item",
+    "ru": "Второй элемент",
+    "sr": "Druga stavka",
+    "sv": "Andra uppgiften",
+    "tr": "İkinci öğe",
+    "vi": "Mục thứ hai"
+   },
+   "group": {
+    "en": "Information",
+    "ar": "المعلومات",
+    "cs": "Informace",
+    "de": "Informationen",
+    "es": "Información",
+    "fi": "Tiedot",
+    "fr": "Informations",
+    "hu": "Információk",
+    "it": "Informazioni",
+    "lt": "Informacija",
+    "nl": "Informatie",
+    "pl": "Informacje",
+    "pt": "Informações",
+    "pt-br": "Informações",
+    "ru": "Информация",
+    "sr": "Informacije",
+    "sv": "Information",
+    "tr": "Bilgiler",
+    "vi": "Thông tin"
+   },
+   "default": "weather",
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "en": "None",
+      "ar": "بدون",
+      "cs": "Žádné",
+      "de": "Keine",
+      "es": "Ninguno",
+      "fi": "Ei mitään",
+      "fr": "Aucun",
+      "hu": "Nincs",
+      "it": "Nessuno",
+      "lt": "Nėra",
+      "nl": "Geen",
+      "pl": "Brak",
+      "pt": "Nenhum",
+      "pt-br": "Nenhum",
+      "ru": "Нет",
+      "sr": "Nema",
+      "sv": "Ingen",
+      "tr": "Yok",
+      "vi": "Không có"
+     }
+    },
+    {
+     "value": "date",
+     "label": {
+      "en": "Date",
+      "ar": "التاريخ",
+      "cs": "Datum",
+      "de": "Datum",
+      "es": "Fecha",
+      "fi": "Päivämäärä",
+      "fr": "Date",
+      "hu": "Dátum",
+      "it": "Data",
+      "lt": "Data",
+      "nl": "Datum",
+      "pl": "Data",
+      "pt": "Data",
+      "pt-br": "Data",
+      "ru": "Дата",
+      "sr": "Datum",
+      "sv": "Datum",
+      "tr": "Tarih",
+      "vi": "Ngày"
+     }
+    },
+    {
+     "value": "weather",
+     "label": {
+      "en": "Weather",
+      "ar": "الطقس",
+      "cs": "Počasí",
+      "de": "Wetter",
+      "es": "Tiempo",
+      "fi": "Sää",
+      "fr": "Météo",
+      "hu": "Időjárás",
+      "it": "Meteo",
+      "lt": "Orai",
+      "nl": "Weer",
+      "pl": "Pogoda",
+      "pt": "Tempo",
+      "pt-br": "Clima",
+      "ru": "Погода",
+      "sr": "Vreme",
+      "sv": "Väder",
+      "tr": "Hava durumu",
+      "vi": "Thời tiết"
+     }
+    },
+    {
+     "value": "moon",
+     "label": {
+      "en": "Moon",
+      "ar": "القمر",
+      "cs": "Měsíc",
+      "de": "Mond",
+      "es": "Luna",
+      "fi": "Kuu",
+      "fr": "Lune",
+      "hu": "Hold",
+      "it": "Luna",
+      "lt": "Mėnulis",
+      "nl": "Maan",
+      "pl": "Księżyc",
+      "pt": "Lua",
+      "pt-br": "Lua",
+      "ru": "Луна",
+      "sr": "Mesec",
+      "sv": "Måne",
+      "tr": "Ay",
+      "vi": "Mặt trăng"
+     }
+    },
+    {
+     "value": "sun",
+     "label": {
+      "en": "Sunrise and sunset",
+      "ar": "الشروق والغروب",
+      "cs": "Východ a západ slunce",
+      "de": "Sonnenauf- und -untergang",
+      "es": "Salida y puesta del sol",
+      "fi": "Auringonnousu ja -lasku",
+      "fr": "Lever et coucher du soleil",
+      "hu": "Napkelte és napnyugta",
+      "it": "Alba e tramonto",
+      "lt": "Saulėtekis ir saulėlydis",
+      "nl": "Zonsopkomst en -ondergang",
+      "pl": "Wschód i zachód słońca",
+      "pt": "Nascer e pôr do sol",
+      "pt-br": "Nascer e pôr do sol",
+      "ru": "Восход и закат",
+      "sr": "Izlazak i zalazak sunca",
+      "sv": "Soluppgång och solnedgång",
+      "tr": "Gün doğumu ve batımı",
+      "vi": "Mặt trời mọc và lặn"
+     }
+    },
+    {
+     "value": "seconds",
+     "label": {
+      "en": "Seconds",
+      "ar": "الثواني",
+      "cs": "Sekundy",
+      "de": "Sekunden",
+      "es": "Segundos",
+      "fi": "Sekunnit",
+      "fr": "Secondes",
+      "hu": "Másodpercek",
+      "it": "Secondi",
+      "lt": "Sekundės",
+      "nl": "Seconden",
+      "pl": "Sekundy",
+      "pt": "Segundos",
+      "pt-br": "Segundos",
+      "ru": "Секунды",
+      "sr": "Sekunde",
+      "sv": "Sekunder",
+      "tr": "Saniye",
+      "vi": "Giây"
+     }
+    }
+   ]
+  },
+  {
+   "key": "slot3",
+   "type": "select",
+   "label": {
+    "en": "Third item",
+    "ar": "العنصر الثالث",
+    "cs": "Třetí údaj",
+    "de": "Dritte Angabe",
+    "es": "Tercer dato",
+    "fi": "Kolmas tieto",
+    "fr": "Troisième information",
+    "hu": "Harmadik adat",
+    "it": "Terzo dato",
+    "lt": "Trečiasis elementas",
+    "nl": "Derde onderdeel",
+    "pl": "Trzecia informacja",
+    "pt": "Terceiro item",
+    "pt-br": "Terceiro item",
+    "ru": "Третий элемент",
+    "sr": "Treća stavka",
+    "sv": "Tredje uppgiften",
+    "tr": "Üçüncü öğe",
+    "vi": "Mục thứ ba"
+   },
+   "group": {
+    "en": "Information",
+    "ar": "المعلومات",
+    "cs": "Informace",
+    "de": "Informationen",
+    "es": "Información",
+    "fi": "Tiedot",
+    "fr": "Informations",
+    "hu": "Információk",
+    "it": "Informazioni",
+    "lt": "Informacija",
+    "nl": "Informatie",
+    "pl": "Informacje",
+    "pt": "Informações",
+    "pt-br": "Informações",
+    "ru": "Информация",
+    "sr": "Informacije",
+    "sv": "Information",
+    "tr": "Bilgiler",
+    "vi": "Thông tin"
+   },
+   "default": "none",
+   "options": [
+    {
+     "value": "none",
+     "label": {
+      "en": "None",
+      "ar": "بدون",
+      "cs": "Žádné",
+      "de": "Keine",
+      "es": "Ninguno",
+      "fi": "Ei mitään",
+      "fr": "Aucun",
+      "hu": "Nincs",
+      "it": "Nessuno",
+      "lt": "Nėra",
+      "nl": "Geen",
+      "pl": "Brak",
+      "pt": "Nenhum",
+      "pt-br": "Nenhum",
+      "ru": "Нет",
+      "sr": "Nema",
+      "sv": "Ingen",
+      "tr": "Yok",
+      "vi": "Không có"
+     }
+    },
+    {
+     "value": "date",
+     "label": {
+      "en": "Date",
+      "ar": "التاريخ",
+      "cs": "Datum",
+      "de": "Datum",
+      "es": "Fecha",
+      "fi": "Päivämäärä",
+      "fr": "Date",
+      "hu": "Dátum",
+      "it": "Data",
+      "lt": "Data",
+      "nl": "Datum",
+      "pl": "Data",
+      "pt": "Data",
+      "pt-br": "Data",
+      "ru": "Дата",
+      "sr": "Datum",
+      "sv": "Datum",
+      "tr": "Tarih",
+      "vi": "Ngày"
+     }
+    },
+    {
+     "value": "weather",
+     "label": {
+      "en": "Weather",
+      "ar": "الطقس",
+      "cs": "Počasí",
+      "de": "Wetter",
+      "es": "Tiempo",
+      "fi": "Sää",
+      "fr": "Météo",
+      "hu": "Időjárás",
+      "it": "Meteo",
+      "lt": "Orai",
+      "nl": "Weer",
+      "pl": "Pogoda",
+      "pt": "Tempo",
+      "pt-br": "Clima",
+      "ru": "Погода",
+      "sr": "Vreme",
+      "sv": "Väder",
+      "tr": "Hava durumu",
+      "vi": "Thời tiết"
+     }
+    },
+    {
+     "value": "moon",
+     "label": {
+      "en": "Moon",
+      "ar": "القمر",
+      "cs": "Měsíc",
+      "de": "Mond",
+      "es": "Luna",
+      "fi": "Kuu",
+      "fr": "Lune",
+      "hu": "Hold",
+      "it": "Luna",
+      "lt": "Mėnulis",
+      "nl": "Maan",
+      "pl": "Księżyc",
+      "pt": "Lua",
+      "pt-br": "Lua",
+      "ru": "Луна",
+      "sr": "Mesec",
+      "sv": "Måne",
+      "tr": "Ay",
+      "vi": "Mặt trăng"
+     }
+    },
+    {
+     "value": "sun",
+     "label": {
+      "en": "Sunrise and sunset",
+      "ar": "الشروق والغروب",
+      "cs": "Východ a západ slunce",
+      "de": "Sonnenauf- und -untergang",
+      "es": "Salida y puesta del sol",
+      "fi": "Auringonnousu ja -lasku",
+      "fr": "Lever et coucher du soleil",
+      "hu": "Napkelte és napnyugta",
+      "it": "Alba e tramonto",
+      "lt": "Saulėtekis ir saulėlydis",
+      "nl": "Zonsopkomst en -ondergang",
+      "pl": "Wschód i zachód słońca",
+      "pt": "Nascer e pôr do sol",
+      "pt-br": "Nascer e pôr do sol",
+      "ru": "Восход и закат",
+      "sr": "Izlazak i zalazak sunca",
+      "sv": "Soluppgång och solnedgång",
+      "tr": "Gün doğumu ve batımı",
+      "vi": "Mặt trời mọc và lặn"
+     }
+    },
+    {
+     "value": "seconds",
+     "label": {
+      "en": "Seconds",
+      "ar": "الثواني",
+      "cs": "Sekundy",
+      "de": "Sekunden",
+      "es": "Segundos",
+      "fi": "Sekunnit",
+      "fr": "Secondes",
+      "hu": "Másodpercek",
+      "it": "Secondi",
+      "lt": "Sekundės",
+      "nl": "Seconden",
+      "pl": "Sekundy",
+      "pt": "Segundos",
+      "pt-br": "Segundos",
+      "ru": "Секунды",
+      "sr": "Sekunde",
+      "sv": "Sekunder",
+      "tr": "Saniye",
+      "vi": "Giây"
+     }
+    }
+   ]
+  },
+  {
+   "key": "size",
+   "type": "number",
+   "label": {
+    "en": "Size",
+    "ar": "الحجم",
+    "cs": "Velikost",
+    "de": "Größe",
+    "es": "Tamaño",
+    "fi": "Koko",
+    "fr": "Taille",
+    "hu": "Méret",
+    "it": "Dimensioni",
+    "lt": "Dydis",
+    "nl": "Grootte",
+    "pl": "Rozmiar",
+    "pt": "Tamanho",
+    "pt-br": "Tamanho",
+    "ru": "Размер",
+    "sr": "Veličina",
+    "sv": "Storlek",
+    "tr": "Boyut",
+    "vi": "Kích thước"
+   },
+   "group": {
+    "en": "Size and movement",
+    "ar": "الحجم والحركة",
+    "cs": "Velikost a pohyb",
+    "de": "Größe und Bewegung",
+    "es": "Tamaño y movimiento",
+    "fi": "Koko ja liike",
+    "fr": "Taille et mouvement",
+    "hu": "Méret és mozgás",
+    "it": "Dimensioni e movimento",
+    "lt": "Dydis ir judėjimas",
+    "nl": "Grootte en beweging",
+    "pl": "Rozmiar i ruch",
+    "pt": "Tamanho e movimento",
+    "pt-br": "Tamanho e movimento",
+    "ru": "Размер и движение",
+    "sr": "Veličina i kretanje",
+    "sv": "Storlek och rörelse",
+    "tr": "Boyut ve hareket",
+    "vi": "Kích thước và chuyển động"
+   },
+   "default": 60,
+   "min": 40,
+   "max": 100,
+   "step": 1,
+   "slider": true,
+   "unit": "%"
+  },
+  {
+   "key": "speed",
+   "type": "number",
+   "label": {
+    "en": "Drift speed",
+    "ar": "سرعة الانسياب",
+    "cs": "Rychlost posunu",
+    "de": "Bewegungstempo",
+    "es": "Velocidad de desplazamiento",
+    "fi": "Liikkeen nopeus",
+    "fr": "Vitesse de déplacement",
+    "hu": "Mozgás sebessége",
+    "it": "Velocità di spostamento",
+    "lt": "Slinkimo greitis",
+    "nl": "Bewegingssnelheid",
+    "pl": "Prędkość przesuwu",
+    "pt": "Velocidade do movimento",
+    "pt-br": "Velocidade do movimento",
+    "ru": "Скорость движения",
+    "sr": "Brzina kretanja",
+    "sv": "Rörelsens hastighet",
+    "tr": "Kayma hızı",
+    "vi": "Tốc độ di chuyển"
+   },
+   "group": {
+    "en": "Size and movement",
+    "ar": "الحجم والحركة",
+    "cs": "Velikost a pohyb",
+    "de": "Größe und Bewegung",
+    "es": "Tamaño y movimiento",
+    "fi": "Koko ja liike",
+    "fr": "Taille et mouvement",
+    "hu": "Méret és mozgás",
+    "it": "Dimensioni e movimento",
+    "lt": "Dydis ir judėjimas",
+    "nl": "Grootte en beweging",
+    "pl": "Rozmiar i ruch",
+    "pt": "Tamanho e movimento",
+    "pt-br": "Tamanho e movimento",
+    "ru": "Размер и движение",
+    "sr": "Veličina i kretanje",
+    "sv": "Storlek och rörelse",
+    "tr": "Boyut ve hareket",
+    "vi": "Kích thước và chuyển động"
+   },
+   "default": 6,
+   "min": 1,
+   "max": 15,
+   "step": 1,
+   "slider": true,
+   "unit": " px/s"
+  }
+ ]
 }
