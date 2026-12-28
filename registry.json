@@ -459,7 +459,7 @@
       "requires": {
         "api": 2,
         "webos": 4,
-        "glasshouse": "0.197.0"
+        "glasshouse": "0.198.0"
       },
       "size": 21006
     }
