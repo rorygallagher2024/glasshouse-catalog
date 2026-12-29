@@ -27,7 +27,7 @@
   "license": "BSD-3-Clause",
   "homepage": "https://github.com/FerasArabiat/geiss-it-werks-on-a-mac",
   "uses": ["level", "choice", "audio"],
-  "requires": { "webos": 5 },
+  "requires": { "webos": 4 },
   "choices": {
     "label": "Look",
     "default": "all",
