@@ -1,0 +1,16 @@
+{
+  "api": 4,
+  "permissions": ["receiverVolume"],
+  "settings": [
+    {"type":"text","key":"receiverAddress","label":"Receiver IPv4 address","default":"","maxLength":15},
+    {"type":"toggle","key":"receiverEnabled","label":"Read main zone volume over the local network","default":false}
+  ],
+  "volumeSource": {
+    "port": 8080,
+    "path": "/goform/formMainZone_MainZoneXmlStatusLite.xml",
+    "volume": "MasterVolume",
+    "mute": "Mute",
+    "value": "value",
+    "offset": 80
+  }
+}
