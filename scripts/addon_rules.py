@@ -16,7 +16,7 @@ from pathlib import PurePosixPath
 from urllib.parse import urlparse
 
 # The add-on API level the current Glasshouse serves.
-API_LEVEL = 3
+API_LEVEL = 4
 APP_PREFIX = 'com.tvweb.addon.'
 MAX_IPK_BYTES = 30 * 1024 * 1024
 MAX_FILES = 5000
@@ -29,7 +29,7 @@ REQUIRES_KEYS = ('glasshouse', 'api', 'webos')
 # What an add-on can ask for beyond the open API, as Glasshouse knows them
 # (PERMISSIONS in server/lib/addons.js), each with the first Glasshouse that
 # has it, shows it to the owner and asks before installing.
-PERMISSIONS = {'screen': '0.182.0', 'screenImage': '0.182.0', 'messages': '0.189.0'}
+PERMISSIONS = {'screen': '0.182.0', 'screenImage': '0.182.0', 'messages': '0.189.0', 'receiverVolume': '0.203.91'}
 IPK_MEMBERS = ('debian-binary', 'control.tar.gz', 'data.tar.gz')
 
 
@@ -118,6 +118,8 @@ def check_entry(raw: dict, allow_http_localhost: bool = False) -> tuple[list[str
     errors.extend(r_err)
     warnings.extend(r_warn)
     perms = raw.get('permissions')
+    if isinstance(perms, list) and 'receiverVolume' in perms:
+        errors.append('receiverVolume is for a test build only and cannot be listed yet')
     errors.extend(check_permissions(perms, 'the entry\'s'))
     if isinstance(perms, list) and perms:
         req = raw.get('requires') if isinstance(raw.get('requires'), dict) else {}
