@@ -17,7 +17,7 @@ from pathlib import PurePosixPath
 from urllib.parse import urlparse
 
 # The add-on API level the current Glasshouse serves.
-API_LEVEL = 3
+API_LEVEL = 4
 APP_PREFIX = 'com.tvweb.addon.'
 MAX_IPK_BYTES = 30 * 1024 * 1024
 MAX_FILES = 5000
@@ -30,7 +30,7 @@ REQUIRES_KEYS = ('glasshouse', 'api', 'webos')
 # What an add-on can ask for beyond the open API, as Glasshouse knows them
 # (PERMISSIONS in server/lib/addons.js), each with the first Glasshouse that
 # has it, shows it to the owner and asks before installing.
-PERMISSIONS = {'screen': '0.182.0', 'screenImage': '0.182.0', 'messages': '0.189.0'}
+PERMISSIONS = {'screen': '0.182.0', 'screenImage': '0.182.0', 'messages': '0.189.0', 'sourceChanges': '0.192.0'}
 IPK_MEMBERS = ('debian-binary', 'control.tar.gz', 'data.tar.gz')
 
 
@@ -122,6 +122,8 @@ def check_entry(raw: dict, allow_http_localhost: bool = False) -> tuple[list[str
     errors.extend(check_permissions(perms, 'the entry\'s'))
     if isinstance(perms, list) and perms:
         req = raw.get('requires') if isinstance(raw.get('requires'), dict) else {}
+        if 'sourceChanges' in perms and req.get('api') != 4:
+            errors.append('sourceChanges requires API level 4 in the entry')
         gv = req.get('glasshouse')
         known = [p for p in perms if isinstance(p, str) and p in PERMISSIONS]
         since = max((PERMISSIONS[p] for p in known), key=_ver, default=min(PERMISSIONS.values(), key=_ver))
@@ -319,6 +321,8 @@ def inspect_ipk(raw: bytes, item_id: str) -> dict:
                 errors.extend(p_err)
                 result['manifest'] = m
                 perms = m.get('permissions') if isinstance(m.get('permissions'), list) else []
+                if 'sourceChanges' in perms and api < 4:
+                    errors.append('sourceChanges requires API level 4 in addon.json')
                 if perms and not p_err:
                     notes.append('addon.json: permissions ' + ', '.join(sorted(set(perms))))
                 settings = m.get('settings') if isinstance(m.get('settings'), list) else []
