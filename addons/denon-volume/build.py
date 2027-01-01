@@ -13,6 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+# 1 January 2015: webOS 5 refuses a package whose files are dated 1970.
+MTIME = 1420070400
+
 
 def tgz(files):
     raw = io.BytesIO()
@@ -20,11 +23,11 @@ def tgz(files):
         dirs = sorted({str(p) for name in files for p in Path(name).parents if str(p) != '.'})
         for d in dirs:
             ti = tarfile.TarInfo('./' + d)
-            ti.type, ti.mode = tarfile.DIRTYPE, 0o755
+            ti.type, ti.mode, ti.mtime = tarfile.DIRTYPE, 0o755, MTIME
             tf.addfile(ti)
         for name in sorted(files):
             ti = tarfile.TarInfo('./' + name)
-            ti.size, ti.mode = len(files[name]), 0o644
+            ti.size, ti.mode, ti.mtime = len(files[name]), 0o644, MTIME
             tf.addfile(ti, io.BytesIO(files[name]))
     return gzip.compress(raw.getvalue(), 9, mtime=0)
 
@@ -32,7 +35,7 @@ def tgz(files):
 def ar(members):
     out = b'!<arch>\n'
     for name, data in members:
-        out += b'%-16s%-12d%-6d%-6d%-8s%-10d`\n' % (name.encode(), 0, 0, 0, b'100644', len(data))
+        out += b'%-16s%-12d%-6d%-6d%-8s%-10d`\n' % (name.encode(), MTIME, 0, 0, b'100644', len(data))
         out += data + (b'\n' if len(data) % 2 else b'')
     return out
 
