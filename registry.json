@@ -467,6 +467,33 @@
         "glasshouse": "0.198.0"
       },
       "size": 21006
+    },
+    {
+      "kind": "addon",
+      "id": "sp8a-profiles",
+      "repo": "nevack/webos-toolkit",
+      "tag": "v1.1.0",
+      "downloadUrl": "https://github.com/nevack/webos-toolkit/releases/download/v1.1.0/com.tvweb.addon.sp8a-profiles_1.1.0_all.ipk",
+      "sha256": "30eff05ca59f2d812aead5789e1b136a3bffe8932d0b4def3aec1f408471dc42",
+      "sourceUrl": "https://github.com/nevack/webos-toolkit/tree/v1.1.0",
+      "author": "nevack",
+      "license": "MIT",
+      "version": "1.1.0",
+      "name": {
+        "en": "Soundbar Auto Profiles"
+      },
+      "description": {
+        "en": "Select Game for a chosen HDMI input, Cinema for Apple TV and optionally Standard elsewhere. Requires an LG SP8A connected in Audio → LG Wi-Fi soundbar. Leaves volume and speaker levels alone."
+      },
+      "permissions": [
+        "sourceChanges"
+      ],
+      "requires": {
+        "api": 4,
+        "webos": 5,
+        "glasshouse": "0.202.0"
+      },
+      "size": 2860
     }
   ]
 }
