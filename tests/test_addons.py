@@ -15,6 +15,7 @@ import sys
 import tarfile
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -37,16 +38,16 @@ build_catalog = load_script('build-catalog')
 ELF = b'\x7fELF\x01\x01\x01' + b'\x00' * 9 + b'\x02\x00\x28\x00' + b'\x00' * 40
 
 
-def tgz(files: dict[str, bytes], links: dict[str, str] | None = None) -> bytes:
+def tgz(files: dict[str, bytes], links: dict[str, str] | None = None, mtime: int = 1420070400) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode='w:gz') as tf:
         for name, data in files.items():
             info = tarfile.TarInfo(name)
-            info.size = len(data)
+            info.size, info.mtime = len(data), mtime
             tf.addfile(info, io.BytesIO(data))
         for name, target in (links or {}).items():
             info = tarfile.TarInfo(name)
-            info.type = tarfile.SYMTYPE
+            info.type, info.mtime = tarfile.SYMTYPE, mtime
             info.linkname = target
             tf.addfile(info)
     return buf.getvalue()
@@ -65,7 +66,7 @@ def ar(members: list[tuple[str, bytes]]) -> bytes:
 def make_ipk(item_id: str = 'glance', package: str | None = None, appinfo: dict | None = None,
              addon_json: object = None, extra: dict[str, bytes] | None = None,
              apps: list[str] | None = None, links: dict[str, str] | None = None,
-             drop: tuple[str, ...] = ()) -> bytes:
+             drop: tuple[str, ...] = (), control_date: int = 1420070400, data_date: int = 1420070400) -> bytes:
     app = addon_rules.app_id(item_id)
     package = package or app
     ai = appinfo if appinfo is not None else {
@@ -89,8 +90,8 @@ def make_ipk(item_id: str = 'glance', package: str | None = None, appinfo: dict 
     control = f'Package: {package}\nVersion: 1.0.0\nArchitecture: all\n'.encode()
     return ar([
         ('debian-binary', b'2.0\n'),
-        ('control.tar.gz', tgz({'./control': control})),
-        ('data.tar.gz', tgz(files, links)),
+        ('control.tar.gz', tgz({'./control': control}, mtime=control_date)),
+        ('data.tar.gz', tgz(files, links, data_date)),
     ])
 
 
@@ -226,6 +227,12 @@ class Package(unittest.TestCase):
     def test_links_and_unsafe_paths(self):
         self.assertError(make_ipk(links={'usr/palm/applications/com.tvweb.addon.glance/x': '/etc/passwd'}), 'links are not allowed')
         self.assertError(make_ipk(extra={'../evil': b'x'}), 'unsafe path')
+
+    def test_dates_webos_5_refuses(self):
+        self.assertError(make_ipk(control_date=0), 'control in control.tar.gz is dated 1 January 1970')
+        self.assertError(make_ipk(data_date=0), 'in data.tar.gz is dated 1 January 1970')
+        self.assertError(make_ipk(control_date=int(time.time()) + 7 * 86400), 'is dated in the future')
+        self.assertEqual(self.errors_of(make_ipk(control_date=int(time.time()))), [])
 
     def test_not_an_ipk(self):
         self.assertError(b'PK\x03\x04', 'not an .ipk')
