@@ -425,13 +425,13 @@
       "kind": "addon",
       "id": "burn-in-check",
       "repo": "rorygallagher2024/glasshouse-catalog",
-      "tag": "burn-in-check-v1.0.0",
-      "downloadUrl": "https://github.com/rorygallagher2024/glasshouse-catalog/releases/download/burn-in-check-v1.0.0/com.tvweb.addon.burn-in-check_1.0.0_all.ipk",
-      "sha256": "d3861d481944ce5d35049790ddd583abb3871ad05b638b7ee1720006bbff5594",
-      "sourceUrl": "https://github.com/rorygallagher2024/glasshouse-catalog/tree/burn-in-check-v1.0.0/addons/burn-in-check",
+      "tag": "burn-in-check-v1.0.1",
+      "downloadUrl": "https://github.com/rorygallagher2024/glasshouse-catalog/releases/download/burn-in-check-v1.0.1/com.tvweb.addon.burn-in-check_1.0.1_all.ipk",
+      "sha256": "7408d9dddb5c95ac0460f05029a9333a40075428d44312aa6ff7a68f6aee6476",
+      "sourceUrl": "https://github.com/rorygallagher2024/glasshouse-catalog/tree/burn-in-check-v1.0.1/addons/burn-in-check",
       "author": "rorygallagher2024",
       "license": "MIT",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": {
         "en": "Burn-in check"
       },
