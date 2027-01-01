@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Denon receiver volume</title>
+<style>
+body{background:#0c0d0e;color:white;font:32px/1.45 sans-serif;margin:0}
+main{margin:235px auto;width:970px;padding:66px 78px;border:2px solid #343537;border-radius:40px;background:#18191b}
+h1{font-size:60px;line-height:1.1;font-weight:500;margin:12px 0 32px}
+p{color:#c9cacc}small{letter-spacing:4px;font-size:22px;color:#bdbfc1}
+button{background:white;color:#101112;border:0;font:inherit;border-radius:50px;padding:10px 38px}
+</style>
+<main>
+<small>GLASSHOUSE &nbsp; / &nbsp; AUDIO</small>
+<h1>Denon receiver volume</h1>
+<p id="state">Checking settings…</p>
+<p>Use HDMI ARC and turn on the sound system volume display. The remote still controls the receiver over HDMI.</p>
+<button id="exit" autofocus>Close</button>
+</main>
+<script>
+var state = document.getElementById('state');
+var request = new XMLHttpRequest();
+function unavailable() { state.textContent = 'Open Apps → Add-ons in Glasshouse to check the receiver settings.'; }
+request.open('GET','http://localhost:8080/api/addons/settings?id=denon-volume',true);
+request.timeout = 3000;
+request.onerror = request.ontimeout = unavailable;
+request.onload = function () {
+  try {
+    var v = JSON.parse(request.responseText).values;
+    state.textContent = v.receiverEnabled && v.receiverAddress ?
+      'Configured for ' + v.receiverAddress + '. Close this page and press a volume button to try it.' :
+      'In Glasshouse, open Apps → Add-ons. Enter the receiver’s IP address and turn on main zone volume.';
+  } catch (e) { unavailable(); }
+};
+request.send();
+document.getElementById('exit').onclick = function () { window.close(); };
+document.onkeydown = function (e) {
+  if (e.keyCode === 461 || e.keyCode === 13) { e.preventDefault(); window.close(); }
+};
+</script>
+</html>
