@@ -12,6 +12,7 @@ import io
 import json
 import re
 import tarfile
+import time
 from pathlib import PurePosixPath
 from urllib.parse import urlparse
 
@@ -186,6 +187,19 @@ def _control_package(control_tgz: bytes) -> dict[str, str]:
     raise ValueError('the .ipk has no control file')
 
 
+def _check_dates(members: dict[str, bytes]) -> list[str]:
+    """webOS 5 treats any warning from tar as a failed check ("ipk verified
+    failed"), and its tar warns of a file dated 1970 or in the future."""
+    for part in ('control.tar.gz', 'data.tar.gz'):
+        with tarfile.open(fileobj=io.BytesIO(members[part]), mode='r:gz') as tf:
+            for member in tf.getmembers():
+                if member.mtime <= 0 or member.mtime > time.time() + 86400:
+                    when = 'in the future' if member.mtime > 0 else '1 January 1970'
+                    return [f'{member.name[:80]} in {part} is dated {when}, and webOS 5 refuses to install such a package: '
+                            'build the .ipk with a real date on every file']
+    return []
+
+
 def inspect_ipk(raw: bytes, item_id: str) -> dict:
     """Checks an add-on .ipk against the add-on package rules.
 
@@ -205,6 +219,7 @@ def inspect_ipk(raw: bytes, item_id: str) -> dict:
     try:
         members = _ar_members(raw)
         control = _control_package(members['control.tar.gz'])
+        errors.extend(_check_dates(members))
     except (ValueError, tarfile.TarError, EOFError, OSError) as exc:
         errors.append(str(exc))
         return result

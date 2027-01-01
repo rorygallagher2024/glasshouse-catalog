@@ -41,8 +41,8 @@ same source always gives the same file. It needs Python 3 and nothing else.
 To try it on a TV:
 
 ```bash
-scp dist/com.tvweb.addon.burn-in-check_1.0.0_all.ipk root@<tv-ip>:/tmp/
-ssh root@<tv-ip> /var/lib/tvweb/tvwebctl install-addon /tmp/com.tvweb.addon.burn-in-check_1.0.0_all.ipk
+scp dist/com.tvweb.addon.burn-in-check_1.0.1_all.ipk root@<tv-ip>:/tmp/
+ssh root@<tv-ip> /var/lib/tvweb/tvwebctl install-addon /tmp/com.tvweb.addon.burn-in-check_1.0.1_all.ipk
 ```
 
 It needs no permissions, and reads nothing but its own setting.
