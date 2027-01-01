@@ -154,9 +154,15 @@ class EntryFields(unittest.TestCase):
         self.assertTrue(any('0.189.0' in e for e in errors), errors)
         self.assertEqual(addon_rules.check_entry(good_entry(permissions=['screen', 'screenImage'], requires=newer)), ([], []))
 
+    def test_source_changes(self):
+        for api, version, valid in [(4, '0.192.0', True), (3, '0.192.0', False), (4, '0.191.0', False)]:
+            entry = good_entry(permissions=['sourceChanges'], requires={'glasshouse': version, 'api': api})
+            errors, _ = addon_rules.check_entry(entry)
+            self.assertEqual(not errors, valid, errors)
+
     def test_requires(self):
         bad = [
-            {'api': 4}, {'api': 0}, {'api': True}, {'api': '1'}, {'api': 1.5},
+            {'api': 5}, {'api': 0}, {'api': True}, {'api': '1'}, {'api': 1.5},
             {'glasshouse': 2}, {'glasshouse': 'latest'},
             {'webos': '4'}, {'webos': 0},
         ]
@@ -221,7 +227,8 @@ class Package(unittest.TestCase):
         for api in ('1', 1.5, True, 0):
             with self.subTest(api=api):
                 self.assertError(make_ipk(addon_json={'api': api}), '"api" must be a whole number')
-        self.assertError(make_ipk(addon_json={'api': 4}), 'API level 4')
+        self.assertError(make_ipk(addon_json={'api': 3, 'permissions': ['sourceChanges']}), 'sourceChanges requires')
+        self.assertError(make_ipk(addon_json={'api': 5}), 'API level 5')
         self.assertError(make_ipk(addon_json={}), '"api" must be a whole number')
 
     def test_links_and_unsafe_paths(self):
