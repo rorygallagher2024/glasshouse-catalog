@@ -85,6 +85,8 @@ version is reviewed again.
   `path`.
 - The `.ipk` holds exactly one web app. The package and the app are both
   named `com.tvweb.addon.<id>`, where `<id>` is the entry's `id`.
+- Every file in the `.ipk` has a real date. webOS 5 refuses a package whose
+  files are dated 1 January 1970, as some build tools do, or in the future.
 - `appinfo.json` names an `icon`. webOS installs an app without one but never
   lists or opens it.
 - An `addon.json` beside `appinfo.json` gives the add-on API level as a whole
