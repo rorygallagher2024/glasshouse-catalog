@@ -374,7 +374,7 @@ class BuildCatalog(unittest.TestCase):
     def test_addon_rules_fail_the_build(self):
         no_src = good_entry()
         del no_src['sourceUrl']
-        for entry in (no_src, good_entry(requires={'api': 4}), good_entry(id='Bad_Id')):
+        for entry in (no_src, good_entry(requires={'api': 5}), good_entry(id='Bad_Id')):
             with self.subTest(entry=entry.get('id')), self.assertRaises(SystemExit):
                 self.build([entry])
 
