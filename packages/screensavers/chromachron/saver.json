@@ -1,9 +1,10 @@
 {
   "manifest": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": { "en": "Chromachron" },
   "description": {
-    "en": "A Chromachron hour clock with colour sectors and a Pacman hour hand, drifting smoothly across the screen."
+    "en": "A Chromachron hour clock after Tian Harlan (1971): 12 colour sectors, one per hour, and a black Pacman hour hand that never shows the exact time — the anti-stress watch, drifting smoothly across the screen.",
+    "de": "Eine Chromachron-Stundenanzeige nach Tian Harlan (1971): 12 Farbsektoren, einer pro Stunde, und ein schwarzer Pacman-Stundenzeiger, der nie die genaue Uhrzeit zeigt — die Anti-Stress-Uhr, die sanft über den Bildschirm driftet."
   },
   "author": "Frank",
   "license": "MIT",
