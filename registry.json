@@ -499,6 +499,11 @@
         "glasshouse": "0.202.0"
       },
       "size": 2854
+    },
+    {
+      "kind": "screensaver",
+      "id": "chromaskop",
+      "path": "packages/screensavers/chromaskop"
     }
   ]
 }
