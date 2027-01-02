@@ -499,6 +499,24 @@
         "glasshouse": "0.202.0"
       },
       "size": 2854
+    },
+    {
+    "kind": "launcher",
+    "id": "xmb-glass",
+    "repo": "idlerahim/xmb-glass",
+    "tag": "v1.3.1",
+    "downloadUrl": "https://github.com/idlerahim/xmb-glass/releases/download/v1.3.1/xmb-glass.zip",
+    "sha256": "46DA64A24FCB70249159CCA2B360ECE48139BAF837755F4D8DA9CA8A60FC25C8",
+    "author": "idlerahim",
+    "license": "MIT",
+    "version": "1.3.1",
+    "name": {
+        "en": "XMB Glass"
+    },
+    "description": {
+        "en": "An XMB-inspired custom launcher for LG webOS TVs, featuring smooth navigation, customisation and a RetroArch-inspired interface."
+    },
+    "previewUrl": "https://raw.githubusercontent.com/idlerahim/xmb-glass/v1.3.1/preview.png"
     }
   ]
 }
