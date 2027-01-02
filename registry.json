@@ -138,6 +138,28 @@
     },
     {
       "kind": "addon",
+      "id": "sony-soundbar",
+      "repo": "henfiber/glasshouse-sony-soundbar",
+      "tag": "v0.2.1",
+      "downloadUrl": "https://github.com/henfiber/glasshouse-sony-soundbar/releases/download/v0.2.1/com.tvweb.addon.sony-soundbar_0.2.1_all.ipk",
+      "sha256": "48b7a789a7aefc25a30c7d4a0b3b0928be15ed809efbd879b2d1aa68fbaca79d",
+      "sourceUrl": "https://github.com/henfiber/glasshouse-sony-soundbar/tree/v0.2.1",
+      "author": "henfiber",
+      "license": "MIT",
+      "version": "0.2.1",
+      "name": {
+        "en": "Sony Soundbar"
+      },
+      "description": {
+        "en": "Adjust volume, sound modes and speaker levels on compatible Sony soundbars. Enter the receiver’s private IPv4 address for direct control. Optional shortcuts open Sony Soundbar Plus for discovery and remote keys."
+      },
+      "requires": {
+        "api": 1,
+        "webos": 5
+      }
+    },
+    {
+      "kind": "addon",
       "id": "hdmi-doctor",
       "repo": "Bigdazza18/glasshouse-hdmi-doctor",
       "tag": "v1.0.0",
