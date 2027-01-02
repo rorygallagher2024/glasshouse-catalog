@@ -147,16 +147,9 @@
       "author": "Bigdazza18",
       "license": "MIT",
       "version": "1.0.0",
-      "name": {
-        "en": "HDMI Doctor"
-      },
-      "description": {
-        "en": "Checks the active HDMI signal against console, film and PC targets and explains what to try when a reading differs. Opens over the picture from the Glasshouse dashboard or a remote shortcut."
-      },
-      "requires": {
-        "api": 2,
-        "glasshouse": "0.182.0"
-      },
+      "name": { "en": "HDMI Doctor" },
+      "description": { "en": "Checks the active HDMI signal against console, film and PC targets and explains what to try when a reading differs. Opens over the picture from the Glasshouse dashboard or a remote shortcut." },
+      "requires": { "api": 2, "glasshouse": "0.182.0" },
       "size": 9130
     },
     {
@@ -359,12 +352,8 @@
       "author": "Martin",
       "license": "MIT",
       "version": "1.0.2",
-      "name": {
-        "en": "Glass TV"
-      },
-      "description": {
-        "en": "A frosted Liquid Glass home screen with a floating dock that catches light as you move across your apps, inputs, and channels. Group similar apps together, adjust Home Assistant lights from Control Center, or let Scenic Mode fade everything softly into 11 bundled wallpapers."
-      },
+      "name": { "en": "Glass TV" },
+      "description": { "en": "A frosted Liquid Glass home screen with a floating dock that catches light as you move across your apps, inputs, and channels. Group similar apps together, adjust Home Assistant lights from Control Center, or let Scenic Mode fade everything softly into 11 bundled wallpapers." },
       "previewUrl": "https://raw.githubusercontent.com/BaNaNs1/glass-tv/v1.0.2/preview.png",
       "size": 11592469
     },
@@ -378,16 +367,10 @@
       "author": "udondondong",
       "license": "MIT",
       "version": "1.2.2",
-      "name": {
-        "en": "Frost Home"
-      },
-      "description": {
-        "en": "A translucent clock, seven app icons and grouped inputs over your Glasshouse wallpaper. Choose a layout, arrange Home Info readings and scan a QR code to open launcher settings. Requires Glasshouse 0.180.0 or later. Optional music controls need launcher kit 6 and Home Assistant."
-      },
+      "name": { "en": "Frost Home" },
+      "description": { "en": "A translucent clock, seven app icons and grouped inputs over your Glasshouse wallpaper. Choose a layout, arrange Home Info readings and scan a QR code to open launcher settings. Requires Glasshouse 0.180.0 or later. Optional music controls need launcher kit 6 and Home Assistant." },
       "previewUrl": "https://raw.githubusercontent.com/udondondong/frost-home/v1.2.2/preview.png",
-      "requires": {
-        "glasshouse": "0.180.0"
-      },
+      "requires": { "glasshouse": "0.180.0" },
       "size": 152459
     },
     {
@@ -400,17 +383,10 @@
       "author": "razas-mvp",
       "license": "MIT",
       "version": "1.3.0",
-      "name": {
-        "en": "Abyss"
-      },
-      "description": {
-        "en": "Apps and inputs as bubbles in the deep sea. The water follows the clock: near the sunlit surface at noon, down into the midnight zone at midnight, with glowing jellyfish, passing sea life and moonlight at night."
-      },
+      "name": { "en": "Abyss" },
+      "description": { "en": "Apps and inputs as bubbles in the deep sea. The water follows the clock: near the sunlit surface at noon, down into the midnight zone at midnight, with glowing jellyfish, passing sea life and moonlight at night." },
       "previewUrl": "https://raw.githubusercontent.com/razas-mvp/glasshouse-abyss/v1.3.0/preview.png",
-      "requires": {
-        "webos": 9,
-        "glasshouse": "0.184.0"
-      },
+      "requires": { "webos": 9, "glasshouse": "0.184.0" },
       "size": 1815195
     },
     {
@@ -424,20 +400,10 @@
       "author": "dizzysound",
       "license": "MIT",
       "version": "1.0.0",
-      "name": {
-        "en": "Signal overlay"
-      },
-      "description": {
-        "en": "A signal info strip, scopes (waveform, parade, histogram, vectorscope, CIE) and picture markers over the picture. Assign Signal info, Scopes and Markers to remote keys."
-      },
-      "permissions": [
-        "screen",
-        "screenImage"
-      ],
-      "requires": {
-        "glasshouse": "0.182.0",
-        "api": 2
-      },
+      "name": { "en": "Signal overlay" },
+      "description": { "en": "A signal info strip, scopes (waveform, parade, histogram, vectorscope, CIE) and picture markers over the picture. Assign Signal info, Scopes and Markers to remote keys." },
+      "permissions": ["screen", "screenImage"],
+      "requires": { "glasshouse": "0.182.0", "api": 2 },
       "size": 17888
     },
     {
@@ -451,21 +417,13 @@
       "author": "Kingcool88",
       "license": "MIT",
       "version": "1.0.2",
-      "name": {
-        "en": "Scoreboard",
-        "sv": "Resultattavla"
-      },
+      "name": { "en": "Scoreboard", "sv": "Resultattavla" },
       "description": {
         "en": "Today's matches, or a goal as it happens, in a corner over whatever is on screen, sent by your Home Assistant. A remote button opens the board. It fetches nothing itself: its README says what to send it, and has blueprints that do.",
         "sv": "Dagens matcher, eller ett mål när det görs, i ett hörn över det som visas, skickat av din Home Assistant. En knapp på fjärrkontrollen öppnar tavlan. Tillägget hämtar inget självt: dess README beskriver vad som ska skickas och har blueprints som gör det."
       },
-      "permissions": [
-        "messages"
-      ],
-      "requires": {
-        "api": 3,
-        "glasshouse": "0.189.0"
-      },
+      "permissions": ["messages"],
+      "requires": { "api": 3, "glasshouse": "0.189.0" },
       "size": 17940
     },
     {

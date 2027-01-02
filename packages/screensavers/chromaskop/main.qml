@@ -27,7 +27,7 @@ WebOSWindow {
     // Dim or bright, written in when the screen saver is staged.
     property int level: __TVWEB_LEVEL__
 
-    // Design units from chromachron.html: centre (500, 500), bezel r=548.
+    // Design units: centre (500, 500), bezel r=548.
     property real clockSize: 380
     property real scaleK: clockSize / 1116.0
 
@@ -134,9 +134,9 @@ WebOSWindow {
         ctx.restore();
     }
 
-    // Letters along an arc centred on the top (fromTop) or the bottom.
-    // phi is measured from the top, clockwise; at phi=PI the letter is
-    // upside down, which is right for the bottom arc.
+    // Letters along an arc centred on the top, or on the bottom with
+    // fromBottom, where they run the other way and are turned to stand
+    // upright. phi is measured from the top, clockwise.
     function drawArcText(ctx, text, radius, fontSize, color, spacingEm, fromBottom) {
         ctx.font = "bold " + fontSize + "px sans-serif";
         ctx.fillStyle = color;
@@ -156,12 +156,12 @@ WebOSWindow {
         for (var j = 0; j < chars.length; j++) {
             var mid = acc + advances[j] / 2;
             acc += advances[j];
-            var phi = mid / radius;               // radians from the top
+            var phi = fromBottom ? Math.PI - mid / radius : mid / radius;
             var x = radius * Math.sin(phi);
             var y = -radius * Math.cos(phi);
             ctx.save();
             ctx.translate(x, y);
-            ctx.rotate(phi);
+            ctx.rotate(fromBottom ? phi + Math.PI : phi);
             if (chars[j] === "▲") {
                 // Triangle, tip pointing outward.
                 var s = fontSize * 0.75;
