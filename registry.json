@@ -15,6 +15,11 @@
     },
     {
       "kind": "screensaver",
+      "id": "moon",
+      "path": "packages/screensavers/moon"
+    },
+    {
+      "kind": "screensaver",
       "id": "analog-clock",
       "path": "packages/screensavers/analog-clock"
     },

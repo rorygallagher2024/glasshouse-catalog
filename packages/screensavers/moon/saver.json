@@ -1,0 +1,104 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "name": {
+    "en": "Moon",
+    "ar": "القمر",
+    "cs": "Měsíc",
+    "de": "Mond",
+    "es": "Luna",
+    "fi": "Kuu",
+    "fr": "Lune",
+    "hu": "Hold",
+    "it": "Luna",
+    "lt": "Mėnulis",
+    "nl": "Maan",
+    "pl": "Księżyc",
+    "pt": "Lua",
+    "pt-br": "Lua",
+    "ru": "Луна",
+    "sr": "Mesec",
+    "sv": "Måne",
+    "tr": "Ay",
+    "vi": "Mặt trăng"
+  },
+  "description": {
+    "en": "Tonight's moon in its real phase, drifting over a few faint stars.",
+    "ar": "قمر الليلة بطوره الحقيقي، ينساب فوق بضع نجوم خافتة.",
+    "cs": "Dnešní Měsíc ve skutečné fázi, pluje nad několika slabými hvězdami.",
+    "de": "Der Mond von heute Nacht in seiner echten Phase, er zieht über ein paar schwache Sterne.",
+    "es": "La luna de esta noche en su fase real, a la deriva sobre unas pocas estrellas tenues.",
+    "fi": "Tämän illan kuu todellisessa vaiheessaan, lipumassa muutaman himmeän tähden yllä.",
+    "fr": "La lune de ce soir dans sa vraie phase, qui dérive sur quelques étoiles pâles.",
+    "hu": "A ma esti Hold valódi fázisában, néhány halvány csillag előtt úszva.",
+    "it": "La luna di stasera nella sua fase reale, che scivola su poche stelle tenui.",
+    "lt": "Šios nakties mėnulis tikroje fazėje, plaukiantis virš kelių blausių žvaigždžių.",
+    "nl": "De maan van vanavond in zijn echte fase, drijvend langs een paar zwakke sterren.",
+    "pl": "Dzisiejszy księżyc w prawdziwej fazie, płynący nad kilkoma bladymi gwiazdami.",
+    "pt": "A lua desta noite na sua fase real, a deslizar sobre algumas estrelas ténues.",
+    "pt-br": "A lua desta noite em sua fase real, deslizando sobre algumas estrelas tênues.",
+    "ru": "Сегодняшняя луна в её настоящей фазе плывёт над несколькими тусклыми звёздами.",
+    "sr": "Večerašnji mesec u stvarnoj fazi, kako plovi iznad nekoliko bledih zvezda.",
+    "sv": "Kvällens måne i sin verkliga fas, som driver över några svaga stjärnor.",
+    "tr": "Bu gecenin ayı gerçek evresinde, birkaç soluk yıldızın üzerinde süzülüyor.",
+    "vi": "Mặt trăng đêm nay đúng pha thật, trôi qua vài ngôi sao mờ."
+  },
+  "author": "rorygallagher2024",
+  "license": "MIT",
+  "uses": [
+    "level",
+    "choice"
+  ],
+  "choices": {
+    "label": {
+      "en": "Seen from",
+      "cs": "Pohled z",
+      "de": "Gesehen von der",
+      "es": "Visto desde",
+      "fr": "Vue depuis",
+      "it": "Vista da",
+      "nl": "Gezien vanaf",
+      "pl": "Widok z",
+      "pt": "Vista de",
+      "pt-br": "Vista de",
+      "sv": "Sedd från"
+    },
+    "default": "north",
+    "options": [
+      {
+        "id": "north",
+        "name": {
+          "en": "Northern hemisphere",
+          "cs": "Severní polokoule",
+          "de": "Nordhalbkugel",
+          "es": "Hemisferio norte",
+          "fr": "Hémisphère nord",
+          "it": "Emisfero nord",
+          "nl": "Noordelijk halfrond",
+          "pl": "Półkula północna",
+          "pt": "Hemisfério norte",
+          "pt-br": "Hemisfério norte",
+          "sv": "Norra halvklotet"
+        },
+        "value": "north"
+      },
+      {
+        "id": "south",
+        "name": {
+          "en": "Southern hemisphere",
+          "cs": "Jižní polokoule",
+          "de": "Südhalbkugel",
+          "es": "Hemisferio sur",
+          "fr": "Hémisphère sud",
+          "it": "Emisfero sud",
+          "nl": "Zuidelijk halfrond",
+          "pl": "Półkula południowa",
+          "pt": "Hemisfério sul",
+          "pt-br": "Hemisfério sul",
+          "sv": "Södra halvklotet"
+        },
+        "value": "south"
+      }
+    ]
+  }
+}
