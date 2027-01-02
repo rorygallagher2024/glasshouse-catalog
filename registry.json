@@ -544,8 +544,8 @@
     },
     {
       "kind": "screensaver",
-      "id": "chromachron",
-      "path": "packages/screensavers/chromachron"
+      "id": "chromaskop",
+      "path": "packages/screensavers/chromaskop"
     }
   ]
 }

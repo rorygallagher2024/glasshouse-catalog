@@ -1,0 +1,16 @@
+{
+  "manifest": 1,
+  "version": "1.2.0",
+  "name": {
+    "en": "Chromaskop"
+  },
+  "description": {
+    "en": "A colour hour clock: 12 colour sectors, one per hour, and a black disc with a slice cut out, drifting smoothly across the screen. It never shows the exact time.",
+    "de": "Eine Farbstunden-Uhr: 12 Farbsektoren, einer pro Stunde, und eine schwarze Scheibe mit Ausschnitt, die sanft über den Bildschirm driftet. Sie zeigt nie die genaue Uhrzeit."
+  },
+  "author": "Frank",
+  "license": "MIT",
+  "uses": [
+    "level"
+  ]
+}

@@ -1,13 +1,13 @@
 /*
- * Chromachron screen saver: the hour clock from chromachron.html / chromachron.py,
- * as a Glasshouse screen saver. 12 colour sectors, a Pacman hour hand with a
- * 30-degree mouth, a gold bezel, and the clock wandering to a new position
- * every minute or so (like Glasshouse's own clock).
+ * Chromaskop screen saver: a colour hour clock, as a Glasshouse screen
+ * saver. 12 colour sectors, a black disc with a slice cut out as the hour
+ * hand, a gold bezel and arc lettering, drifting smoothly across the
+ * screen.
  *
  * Three stacked canvases, all drawn in the original SVG design units
- * (centre 500,500; bezel radius 548) and scaled to a 760x760 item:
+ * (centre 500,500; bezel radius 548) and scaled to a 380x380 item:
  *   dial  - bezel, dial and colour sectors (drawn once)
- *   hand  - the Pacman hour hand and centre disc (redrawn every 33 ms)
+ *   hand  - the hour hand and centre disc (redrawn every 2 s)
  *   top   - the colour ring and arc lettering (drawn once)
  */
 import QtQuick 2.4
@@ -129,8 +129,8 @@ WebOSWindow {
             ctx.fill();
         }
 
-        drawArcText(ctx, "CHROM▲CHRON", 448, 33, "#4F83AB", 0.12, false);
-        drawArcText(ctx, "SWISS MADE", 450, 20, "#45708E", 0.32, true);
+        drawArcText(ctx, "CHROMA▲SKOP", 448, 33, "#4F83AB", 0.12, false);
+        drawArcText(ctx, "HOUR ONLY", 450, 20, "#45708E", 0.32, true);
         ctx.restore();
     }
 
@@ -189,15 +189,28 @@ WebOSWindow {
         ctx.save();
         ctx.translate(clockSize / 2, clockSize / 2);
         ctx.scale(scaleK, scaleK);
+        // Full black disc.
         ctx.beginPath();
-        ctx.arc(0, 0, 386, rad(angle + 15), rad(angle + 345));
-        ctx.lineTo(56 * Math.cos(rad(angle + 345)), 56 * Math.sin(rad(angle + 345)));
-        ctx.arc(0, 0, 56, rad(angle + 345), rad(angle + 15), true);
-        ctx.closePath();
+        ctx.arc(0, 0, 386, 0, Math.PI * 2);
         ctx.fillStyle = "#060608";
         ctx.fill();
+        // Punch the 30-degree mouth, centred on the hour direction.
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, 386, rad(angle - 15), rad(angle + 15));
+        ctx.closePath();
+        ctx.fill();
+        // Punch the centre hole.
+        ctx.beginPath();
+        ctx.arc(0, 0, 56, 0, Math.PI * 2);
+        ctx.fill();
         // Small centre disc.
-        ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.beginPath();
+        ctx.arc(0, 0, 44, 0, Math.PI * 2);
+        ctx.fillStyle = "#060608";
+        ctx.fill();
         ctx.restore();
     }
 
@@ -231,8 +244,9 @@ WebOSWindow {
         }
     }
 
+    // Hand: redrawn every 2 s — it moves only half a degree a minute.
     Timer {
-        interval: 33
+        interval: 2000
         running: true
         repeat: true
         onTriggered: handCanvas.requestPaint()
