@@ -446,13 +446,13 @@
       "kind": "addon",
       "id": "audio-companion-tv",
       "repo": "elforeign/glasshouse-audio-companion",
-      "tag": "v0.1.0",
-      "downloadUrl": "https://github.com/elforeign/glasshouse-audio-companion/releases/download/v0.1.0/com.tvweb.addon.audio-companion-tv_0.1.0_all.ipk",
-      "sha256": "e76ea44d96fbb3fcac9596b6ffad67abc1311ea82727d917dc056e1b1f94cd56",
-      "sourceUrl": "https://github.com/elforeign/glasshouse-audio-companion/tree/v0.1.0",
+      "tag": "v0.1.1",
+      "downloadUrl": "https://github.com/elforeign/glasshouse-audio-companion/releases/download/v0.1.1/com.tvweb.addon.audio-companion-tv_0.1.1_all.ipk",
+      "sha256": "0e25f011a50aeec921a4a797892339373670254cee508604fc803bcf453fa854",
+      "sourceUrl": "https://github.com/elforeign/glasshouse-audio-companion/tree/v0.1.1",
       "author": "elforeign",
       "license": "MIT",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "name": {
         "en": "Audio Companion TV",
         "es": "Audio Companion TV"
