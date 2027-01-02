@@ -440,7 +440,7 @@
   function clock() {
     var now = new Date();
     el('#time').textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
-    el('#date').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    el('#date').textContent = now.toLocaleDateString(navigator.language || undefined, { weekday: 'long', day: 'numeric', month: 'long' });
     clockTimer = setTimeout(clock, 60000 - now.getTime() % 60000);
   }
   function refresh() {
